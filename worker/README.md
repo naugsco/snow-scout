@@ -2,6 +2,59 @@
 
 Production: https://snow-scout-weather.nick-naugle.workers.dev
 
+## Independent resort refresh timer
+
+`refresh-schedule.mjs` dispatches `fetch-conditions.yml` on `main` at minute 47
+of every UTC hour. The native GitHub minute-17 schedule stays enabled. The
+Worker skips dispatch when a collection is queued/running or a successful run
+finished within 50 minutes. Runs pending/active for over an hour, invalid API
+responses, missing credentials and dispatch failures raise errors in the Cron
+invocation. The collection job has a 20-minute runtime limit; the separate
+archive job can hold their shared data queue for up to 30 minutes.
+
+This provides an independent trigger, not a guarantee of GitHub runner or
+weather-provider uptime. GitHub's scheduled events had 8–24 hour gaps in the
+December 2 diagnosis, while workflow dispatch started promptly. Changing only
+the native cron expression would not address those missed events.
+
+**Activation requires a new private secret before deploying the Worker:**
+
+1. Create a fine-grained GitHub personal access token owned by `naugsco`, limited
+   to the `snow-scout` repository, with **Actions: read and write** (Metadata read
+   is implicit). Choose an expiry and arrange renewal before it expires. No
+   Contents permission or access to other repositories is needed. Token setup:
+   https://github.com/settings/personal-access-tokens/new
+2. On Nick's Mac, use Wrangler's private interactive prompt (never paste a token
+   into a chat, command argument, frontend file or committed config):
+
+   ```sh
+   node /Users/nnaugle/Sites/nicknaugle/node_modules/wrangler/bin/wrangler.js secret put GITHUB_REFRESH_TOKEN --config worker/wrangler.jsonc
+   ```
+
+3. Publish the repository changes, then deploy using the command below. Confirm
+   secret **names only** with `wrangler secret list --config worker/wrangler.jsonc`.
+   Cron propagation can take up to 15 minutes. Watch a real scheduled invocation
+   with `wrangler tail --config worker/wrangler.jsonc` and check that an overdue
+   refresh produces a `workflow_dispatch` Actions run and then a successful Pages
+   deployment. A recent native/manual run should log `recent-success` instead.
+4. Check live `data/resort-forecasts.json` and `data/resort-conditions.json`
+   timestamps and coverage, including Heavenly and Northstar. A green workflow
+   can still contain per-resort provider failures; read the forecast summary and
+   source-health artifact. The forecast/season-check requests retry one transient
+   502/503/504 or connection/timeout error after one second; quota, auth,
+   certificate, JSON and schema failures are not retried. Failure never renews
+   an old report or invents weather/terrain values.
+
+The token is used only by the scheduled handler, against a fixed GitHub API
+repository/workflow URL. There is no public HTTP dispatch endpoint. Do not
+upload Nick's broad local `gh` login credential as a substitute. To disable the
+independent timer, remove `triggers.crons` and deploy; the native GitHub schedule
+remains available.
+
+References: [GitHub schedule limitations](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows),
+[workflow dispatch permissions](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event),
+[Cloudflare Cron triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/).
+
 This is a dedicated Cloudflare Worker on Nick's existing account. It leaves the GitHub Pages frontend in place. All weather requests use one SQLite-backed Durable Object named `openweather-account-v1`, which persists the account's rolling reservations and circuit-breaker state before upstream calls. Storage errors fail closed. A single object serializes state changes across all Worker instances/tabs/visitors; code restarts retain quota and cooldown state. Successful tile bytes are not persisted. The Worker is configured for the existing Free plan; no subscription upgrade was made.
 
 ## Public routes

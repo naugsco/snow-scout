@@ -1,5 +1,6 @@
 import { createWeatherTileGateway } from '../server/weather-tiles.mjs';
 import { ClickCounter, tokenMatches, MAX_BODY_BYTES } from './clicks.mjs';
+import { runRefreshSchedule } from './refresh-schedule.mjs';
 export { ClickCounter };
 // snowscout.ski is the public site; the github.io origin stays allowed until the custom-domain cutover is confirmed.
 const ORIGINS=new Set(['https://snowscout.ski','https://www.snowscout.ski','https://naugsco.github.io']);
@@ -37,6 +38,10 @@ async function clickCounter(env,request,origin){
   }catch{return json({error:'Click counter unavailable.'},503,origin);}
 }
 export default {
+  async scheduled(_controller, env) {
+    // Await failures so Cloudflare records a failed invocation; never log credentials.
+    console.log('Resort refresh schedule:', JSON.stringify(await runRefreshSchedule(env)));
+  },
   async fetch(request,env) {
     const url=new URL(request.url),origin=request.headers.get('Origin');
     if(url.pathname==='/health' && request.method==='GET')return json({service:'snow-scout-weather',version:'20261121-clicks',status:'ok'});

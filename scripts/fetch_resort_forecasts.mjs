@@ -4,6 +4,7 @@ import path from 'node:path';
 import { loadAllResorts } from './fetch_resort_conditions.mjs';
 import { weatherUrl, parseWeather } from '../js/weather-data.js';
 import { weatherLocation } from '../js/weather-location.js';
+import { fetchWeatherJson } from './weather-request.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT_PATH = path.join(ROOT_DIR, 'data', 'resort-forecasts.json');
@@ -30,18 +31,14 @@ export function parseSeasonCheck(payload, apiUrl) {
     from: days[0], through: days[days.length - 2], apiUrl };
 }
 
-export async function fetchSeasonCheck(resort) {
+export async function fetchSeasonCheck(resort, requestOptions) {
   const apiUrl = seasonCheckUrl(resort);
-  const response = await fetch(apiUrl, { signal: AbortSignal.timeout(30000) });
-  if (!response.ok) throw new Error(`Season check request failed (HTTP ${response.status}).`);
-  return parseSeasonCheck(await response.json(), apiUrl);
+  return parseSeasonCheck(await fetchWeatherJson(apiUrl, requestOptions), apiUrl);
 }
 
-export async function fetchForecast(resort) {
+export async function fetchForecast(resort, requestOptions) {
   const apiUrl = weatherUrl(resort);
-  const response = await fetch(apiUrl, { signal: AbortSignal.timeout(30000) });
-  if (!response.ok) throw new Error(`Forecast request failed (HTTP ${response.status}).`);
-  const parsed = parseWeather(await response.json(), apiUrl);
+  const parsed = parseWeather(await fetchWeatherJson(apiUrl, requestOptions), apiUrl);
   return { ...parsed.forecast, recentConditions: parsed.conditions, recentConditionsAt: parsed.observedThrough };
 }
 
@@ -70,6 +67,7 @@ async function main() {
   }
   await writeFile(OUTPUT_PATH, JSON.stringify({ schemaVersion: 2, generatedAt: new Date().toISOString(), summary, resorts }, null, 2) + '\n');
   process.stdout.write(`Saved ${OUTPUT_PATH}\n${JSON.stringify(summary)}\n`);
+  if (summary.error) process.stderr.write(`::warning::${summary.error} resort forecasts failed after collection; unavailable entries are recorded in resort-forecasts.json.\n`);
   if (!summary.ok) throw new Error('No current forecasts could be collected.');
 }
 

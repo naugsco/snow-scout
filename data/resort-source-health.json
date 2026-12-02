@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T06:24:24.346Z",
-  "conditionsGeneratedAt": "2026-12-02T06:24:24.277Z",
-  "forecastsGeneratedAt": "2026-12-02T06:23:33.199Z",
+  "generatedAt": "2026-12-02T06:28:31.936Z",
+  "conditionsGeneratedAt": "2026-12-02T06:28:31.865Z",
+  "forecastsGeneratedAt": "2026-12-02T06:26:57.858Z",
   "coverage": {
     "resorts": 105,
     "officialConfigured": 65,
-    "reportedSnow": 34,
-    "modeledSnow": 61,
-    "terrain": 56,
-    "forecast": 82,
+    "reportedSnow": 33,
+    "modeledSnow": 72,
+    "terrain": 55,
+    "forecast": 103,
     "fields": {
-      "snow24h": 93,
-      "snow48h": 90,
-      "snow72h": 78,
-      "baseDepth": 87,
-      "tempF": 82,
-      "runsOpen": 56,
-      "runsTotal": 55,
-      "groomedRuns": 41
+      "snow24h": 103,
+      "snow48h": 101,
+      "snow72h": 89,
+      "baseDepth": 97,
+      "tempF": 103,
+      "runsOpen": 55,
+      "runsTotal": 54,
+      "groomedRuns": 40
     }
   },
   "byAdapter": {
     "vail": {
       "resorts": 29,
       "snowReported": 13,
-      "snowModeled": 6,
+      "snowModeled": 16,
       "terrain": 28,
       "primaryErrors": 0
     },
@@ -89,8 +89,8 @@
       "resorts": 1,
       "snowReported": 0,
       "snowModeled": 1,
-      "terrain": 1,
-      "primaryErrors": 0
+      "terrain": 0,
+      "primaryErrors": 1
     },
     "revelstoke": {
       "resorts": 1,
@@ -108,10 +108,10 @@
     },
     "sugarbowl": {
       "resorts": 1,
-      "snowReported": 1,
-      "snowModeled": 0,
+      "snowReported": 0,
+      "snowModeled": 1,
       "terrain": 0,
-      "primaryErrors": 0
+      "primaryErrors": 1
     },
     "banffsunshine": {
       "resorts": 1,
@@ -132,34 +132,32 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:35.224Z",
+      "checkedAt": "2026-12-02T06:26:59.659Z",
       "snowReportedAt": "2026-12-01T12:31:00.000Z",
       "officialSnowReportedAt": "2026-12-01T12:31:00.000Z",
       "terrainReportedAt": "2026-12-02T06:21:45.429Z",
-      "forecastStatus": "unavailable",
+      "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
         "snow72h": null,
         "daysSinceSnow": null,
         "baseDepth": 18,
-        "tempF": null,
+        "tempF": 27.1,
         "runsOpen": 19,
         "runsTotal": 277,
         "groomedRuns": 19,
         "liftsOpen": null
       },
       "missingFields": [
-        "snow72h",
-        "tempF"
+        "snow72h"
       ],
       "sources": {
         "conditions": "https://www.vail.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+        "terrain": "https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=39.6138&longitude=-106.3656&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
-      "issues": [
-        "Resort season total 33\" withheld: no model snowfall check is available."
-      ]
+      "issues": []
     },
     "beaver creek": {
       "key": "beaver creek",
@@ -171,34 +169,32 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:36.239Z",
+      "checkedAt": "2026-12-02T06:27:00.892Z",
       "snowReportedAt": "2026-12-01T12:31:00.000Z",
       "officialSnowReportedAt": "2026-12-01T12:31:00.000Z",
       "terrainReportedAt": "2026-12-02T06:21:42.474Z",
-      "forecastStatus": "unavailable",
+      "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
         "snow72h": null,
         "daysSinceSnow": null,
         "baseDepth": 18,
-        "tempF": null,
+        "tempF": 30,
         "runsOpen": 3,
         "runsTotal": 182,
         "groomedRuns": 3,
         "liftsOpen": null
       },
       "missingFields": [
-        "snow72h",
-        "tempF"
+        "snow72h"
       ],
       "sources": {
         "conditions": "https://www.beavercreek.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.beavercreek.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+        "terrain": "https://www.beavercreek.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=39.5958&longitude=-106.5299&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
-      "issues": [
-        "Resort season total 30\" withheld: no model snowfall check is available."
-      ]
+      "issues": []
     },
     "breckenridge": {
       "key": "breckenridge",
@@ -210,18 +206,18 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:37.457Z",
+      "checkedAt": "2026-12-02T06:27:01.817Z",
       "snowReportedAt": "2026-12-01T12:49:00.000Z",
       "officialSnowReportedAt": "2026-12-01T12:49:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:20:09.034Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:23:04.085Z",
+      "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
         "snow72h": null,
         "daysSinceSnow": null,
         "baseDepth": 18,
-        "tempF": null,
+        "tempF": 29.9,
         "runsOpen": 8,
         "runsTotal": 226,
         "groomedRuns": null,
@@ -229,16 +225,14 @@
       },
       "missingFields": [
         "snow72h",
-        "tempF",
         "groomedRuns"
       ],
       "sources": {
         "conditions": "https://www.breckenridge.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+        "terrain": "https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=39.4726&longitude=-106.0723&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
-      "issues": [
-        "Resort season total 22\" withheld: no model snowfall check is available."
-      ]
+      "issues": []
     },
     "keystone": {
       "key": "keystone",
@@ -250,18 +244,18 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:38.620Z",
+      "checkedAt": "2026-12-02T06:27:03.127Z",
       "snowReportedAt": "2026-12-01T12:58:00.000Z",
       "officialSnowReportedAt": "2026-12-01T12:58:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:14:03.917Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:23:04.046Z",
+      "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
         "snow72h": null,
         "daysSinceSnow": null,
         "baseDepth": 18,
-        "tempF": null,
+        "tempF": 27,
         "runsOpen": 14,
         "runsTotal": 144,
         "groomedRuns": null,
@@ -269,16 +263,14 @@
       },
       "missingFields": [
         "snow72h",
-        "tempF",
         "groomedRuns"
       ],
       "sources": {
         "conditions": "https://www.keystoneresort.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.keystoneresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+        "terrain": "https://www.keystoneresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=39.5719&longitude=-105.9415&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
-      "issues": [
-        "Resort season total 30\" withheld: no model snowfall check is available."
-      ]
+      "issues": []
     },
     "crested butte": {
       "key": "crested butte",
@@ -290,18 +282,18 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:39.878Z",
+      "checkedAt": "2026-12-02T06:27:04.769Z",
       "snowReportedAt": "2026-12-01T12:31:00.000Z",
       "officialSnowReportedAt": "2026-12-01T12:31:00.000Z",
       "terrainReportedAt": "2026-12-02T06:19:32.455Z",
-      "forecastStatus": "unavailable",
+      "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
         "snow72h": null,
         "daysSinceSnow": null,
         "baseDepth": 19,
-        "tempF": null,
+        "tempF": 25.8,
         "runsOpen": 9,
         "runsTotal": 168,
         "groomedRuns": null,
@@ -309,15 +301,15 @@
       },
       "missingFields": [
         "snow72h",
-        "tempF",
         "groomedRuns"
       ],
       "sources": {
         "conditions": "https://www.skicb.com/the-mountain/mountain-conditions/weather-report.aspx",
-        "terrain": "https://www.skicb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+        "terrain": "https://www.skicb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=38.8991&longitude=-106.9460&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Resort season total 38\" withheld: no model snowfall check is available."
+        "Resort season total 38\" withheld: far above the model's 5.3\" since 2026-09-01; likely last season's counter."
       ]
     },
     "park city": {
@@ -330,18 +322,18 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:41.915Z",
+      "checkedAt": "2026-12-02T06:27:06.892Z",
       "snowReportedAt": "2026-12-01T12:09:00.000Z",
       "officialSnowReportedAt": "2026-12-01T12:09:00.000Z",
       "terrainReportedAt": "2026-12-02T06:20:02.476Z",
-      "forecastStatus": "unavailable",
+      "forecastStatus": "ready",
       "metrics": {
         "snow24h": 2,
         "snow48h": 2,
         "snow72h": null,
         "daysSinceSnow": 0,
         "baseDepth": 22,
-        "tempF": null,
+        "tempF": 32.7,
         "runsOpen": 6,
         "runsTotal": 349,
         "groomedRuns": null,
@@ -349,16 +341,14 @@
       },
       "missingFields": [
         "snow72h",
-        "tempF",
         "groomedRuns"
       ],
       "sources": {
         "conditions": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+        "terrain": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=40.6533&longitude=-111.5519&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
-      "issues": [
-        "Resort season total 52\" withheld: no model snowfall check is available."
-      ]
+      "issues": []
     },
     "kirkwood": {
       "key": "kirkwood",
@@ -370,18 +360,18 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:42.868Z",
+      "checkedAt": "2026-12-02T06:27:08.230Z",
       "snowReportedAt": "2026-12-01T14:57:00.000Z",
       "officialSnowReportedAt": "2026-12-01T14:57:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:14:05.890Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:23:24.924Z",
+      "forecastStatus": "ready",
       "metrics": {
         "snow24h": 1,
         "snow48h": 3,
         "snow72h": null,
         "daysSinceSnow": 0,
         "baseDepth": 29,
-        "tempF": null,
+        "tempF": 27.5,
         "runsOpen": 48,
         "runsTotal": 84,
         "groomedRuns": null,
@@ -389,16 +379,14 @@
       },
       "missingFields": [
         "snow72h",
-        "tempF",
         "groomedRuns"
       ],
       "sources": {
         "conditions": "https://www.kirkwood.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.kirkwood.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+        "terrain": "https://www.kirkwood.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=38.6794&longitude=-120.0666&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
-      "issues": [
-        "Resort season total 79\" withheld: no model snowfall check is available."
-      ]
+      "issues": []
     },
     "heavenly": {
       "key": "heavenly",
@@ -410,7 +398,7 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:43.790Z",
+      "checkedAt": "2026-12-02T06:27:09.346Z",
       "snowReportedAt": "2026-12-01T14:44:00.000Z",
       "officialSnowReportedAt": "2026-12-01T14:44:00.000Z",
       "terrainReportedAt": "2026-12-02T06:21:09.150Z",
@@ -450,10 +438,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:44.839Z",
+      "checkedAt": "2026-12-02T06:27:10.620Z",
       "snowReportedAt": "2026-12-01T14:41:00.000Z",
       "officialSnowReportedAt": "2026-12-01T14:41:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:15:37.739Z",
+      "terrainReportedAt": "2026-12-02T06:24:49.883Z",
       "forecastStatus": "unavailable",
       "metrics": {
         "snow24h": 2,
@@ -485,42 +473,36 @@
       "resort": "Stowe",
       "adapter": "vail",
       "officialConfigured": true,
-      "snowStatus": "stale",
-      "snowKind": "reported",
+      "snowStatus": "ready",
+      "snowKind": "model",
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:45.920Z",
-      "snowReportedAt": "2026-11-29T21:00:00.000Z",
+      "checkedAt": "2026-12-02T06:27:11.890Z",
+      "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-11-29T21:00:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:23:01.685Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:23:01.725Z",
+      "forecastStatus": "ready",
       "metrics": {
-        "snow24h": null,
-        "snow48h": null,
-        "snow72h": null,
-        "daysSinceSnow": null,
-        "baseDepth": null,
-        "tempF": null,
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": 0.11,
+        "daysSinceSnow": 2,
+        "baseDepth": 0,
+        "tempF": 20.4,
         "runsOpen": 0,
         "runsTotal": 130,
         "groomedRuns": 0,
         "liftsOpen": null
       },
-      "missingFields": [
-        "snow24h",
-        "snow48h",
-        "snow72h",
-        "baseDepth",
-        "tempF"
-      ],
+      "missingFields": [],
       "sources": {
         "conditions": "https://www.stowe.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+        "terrain": "https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=44.5287&longitude=-72.7904&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Snow report stale: Updated November 29, 2026 at 4:00 PM EST.",
-        "Resort season total 13\" withheld: no model snowfall check is available."
+        "Snow report stale: Updated November 29, 2026 at 4:00 PM EST."
       ]
     },
     "okemo": {
@@ -528,42 +510,36 @@
       "resort": "Okemo",
       "adapter": "vail",
       "officialConfigured": true,
-      "snowStatus": "stale",
-      "snowKind": "reported",
+      "snowStatus": "ready",
+      "snowKind": "model",
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:47.138Z",
-      "snowReportedAt": "2026-06-23T22:24:00.000Z",
+      "checkedAt": "2026-12-02T06:27:13.067Z",
+      "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-06-23T22:24:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:23:34.831Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:24:12.810Z",
+      "forecastStatus": "ready",
       "metrics": {
-        "snow24h": null,
-        "snow48h": null,
-        "snow72h": null,
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": 0,
         "daysSinceSnow": null,
-        "baseDepth": null,
-        "tempF": null,
+        "baseDepth": 0,
+        "tempF": 23,
         "runsOpen": 5,
         "runsTotal": 130,
         "groomedRuns": 5,
         "liftsOpen": null
       },
-      "missingFields": [
-        "snow24h",
-        "snow48h",
-        "snow72h",
-        "baseDepth",
-        "tempF"
-      ],
+      "missingFields": [],
       "sources": {
         "conditions": "https://www.okemo.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.okemo.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+        "terrain": "https://www.okemo.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=43.4091&longitude=-72.7339&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Snow report stale: Updated June 23, 2026 at 6:24 PM EDT.",
-        "Resort season total 0\" withheld: no model snowfall check is available."
+        "Snow report stale: Updated June 23, 2026 at 6:24 PM EDT."
       ]
     },
     "mount sunapee": {
@@ -571,42 +547,36 @@
       "resort": "Mount Sunapee",
       "adapter": "vail",
       "officialConfigured": true,
-      "snowStatus": "stale",
-      "snowKind": "reported",
+      "snowStatus": "ready",
+      "snowKind": "model",
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:48.402Z",
-      "snowReportedAt": "2026-11-13T14:06:00.000Z",
+      "checkedAt": "2026-12-02T06:27:14.461Z",
+      "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-11-13T14:06:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:17:27.072Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:26:49.958Z",
+      "forecastStatus": "ready",
       "metrics": {
-        "snow24h": null,
-        "snow48h": null,
-        "snow72h": null,
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": 0,
         "daysSinceSnow": null,
-        "baseDepth": null,
-        "tempF": null,
+        "baseDepth": 0,
+        "tempF": 21.7,
         "runsOpen": 0,
         "runsTotal": 19,
         "groomedRuns": 0,
         "liftsOpen": null
       },
-      "missingFields": [
-        "snow24h",
-        "snow48h",
-        "snow72h",
-        "baseDepth",
-        "tempF"
-      ],
+      "missingFields": [],
       "sources": {
         "conditions": "https://www.mountsunapee.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.mountsunapee.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+        "terrain": "https://www.mountsunapee.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=43.3225&longitude=-72.0758&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Snow report stale: Updated November 13, 2026 at 9:06 AM EST.",
-        "Resort season total 1\" withheld: no model snowfall check is available."
+        "Snow report stale: Updated November 13, 2026 at 9:06 AM EST."
       ]
     },
     "stevens pass": {
@@ -619,18 +589,18 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:49.551Z",
+      "checkedAt": "2026-12-02T06:27:16.224Z",
       "snowReportedAt": "2026-12-01T19:53:00.000Z",
       "officialSnowReportedAt": "2026-12-01T19:53:00.000Z",
       "terrainReportedAt": "2026-12-02T06:21:12.392Z",
-      "forecastStatus": "unavailable",
+      "forecastStatus": "ready",
       "metrics": {
         "snow24h": 4,
         "snow48h": 8,
         "snow72h": null,
         "daysSinceSnow": 0,
         "baseDepth": 19,
-        "tempF": null,
+        "tempF": 29.4,
         "runsOpen": 0,
         "runsTotal": null,
         "groomedRuns": 0,
@@ -638,16 +608,14 @@
       },
       "missingFields": [
         "snow72h",
-        "tempF",
         "runsTotal"
       ],
       "sources": {
         "conditions": "https://www.stevenspass.com/the-mountain/mountain-conditions/weather-report.aspx",
-        "terrain": "https://www.stevenspass.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+        "terrain": "https://www.stevenspass.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=47.7392&longitude=-121.0911&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
-      "issues": [
-        "Resort season total 22\" withheld: no model snowfall check is available."
-      ]
+      "issues": []
     },
     "whistler blackcomb": {
       "key": "whistler blackcomb",
@@ -659,18 +627,18 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:50.789Z",
+      "checkedAt": "2026-12-02T06:27:17.468Z",
       "snowReportedAt": "2026-12-01T22:01:00.000Z",
       "officialSnowReportedAt": "2026-12-01T22:01:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:16:22.672Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:27:16.815Z",
+      "forecastStatus": "ready",
       "metrics": {
         "snow24h": 3,
         "snow48h": 5,
         "snow72h": null,
         "daysSinceSnow": 0,
         "baseDepth": 40,
-        "tempF": null,
+        "tempF": 18.2,
         "runsOpen": 46,
         "runsTotal": 297,
         "groomedRuns": null,
@@ -678,16 +646,14 @@
       },
       "missingFields": [
         "snow72h",
-        "tempF",
         "groomedRuns"
       ],
       "sources": {
         "conditions": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+        "terrain": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=50.0693&longitude=-122.9462&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime&elevation=1850"
       },
-      "issues": [
-        "Resort season total 58\" withheld: no model snowfall check is available."
-      ]
+      "issues": []
     },
     "afton alps": {
       "key": "afton alps",
@@ -699,76 +665,68 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:52.315Z",
+      "checkedAt": "2026-12-02T06:27:18.675Z",
       "snowReportedAt": "2026-12-01T20:59:00.000Z",
       "officialSnowReportedAt": "2026-12-01T20:59:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:23:51.529Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:22:35.847Z",
+      "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
         "snow72h": null,
         "daysSinceSnow": null,
         "baseDepth": 0,
-        "tempF": null,
+        "tempF": 34.5,
         "runsOpen": 0,
         "runsTotal": 35,
         "groomedRuns": 0,
         "liftsOpen": null
       },
       "missingFields": [
-        "snow72h",
-        "tempF"
+        "snow72h"
       ],
       "sources": {
         "conditions": "https://www.aftonalps.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.aftonalps.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+        "terrain": "https://www.aftonalps.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=44.8546&longitude=-92.7844&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
-      "issues": [
-        "Resort season total 0\" withheld: no model snowfall check is available."
-      ]
+      "issues": []
     },
     "mt brighton": {
       "key": "mt brighton",
       "resort": "Mt. Brighton",
       "adapter": "vail",
       "officialConfigured": true,
-      "snowStatus": "stale",
-      "snowKind": "reported",
+      "snowStatus": "ready",
+      "snowKind": "model",
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:53.342Z",
-      "snowReportedAt": "2026-03-04T20:10:00.000Z",
+      "checkedAt": "2026-12-02T06:27:20.133Z",
+      "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-03-04T20:10:00.000Z",
       "terrainReportedAt": "2026-12-02T06:23:41.448Z",
-      "forecastStatus": "unavailable",
+      "forecastStatus": "ready",
       "metrics": {
-        "snow24h": null,
-        "snow48h": null,
-        "snow72h": null,
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": 0,
         "daysSinceSnow": null,
-        "baseDepth": null,
-        "tempF": null,
+        "baseDepth": 0,
+        "tempF": 32.1,
         "runsOpen": 0,
         "runsTotal": 26,
         "groomedRuns": 0,
         "liftsOpen": null
       },
-      "missingFields": [
-        "snow24h",
-        "snow48h",
-        "snow72h",
-        "baseDepth",
-        "tempF"
-      ],
+      "missingFields": [],
       "sources": {
         "conditions": "https://www.mtbrighton.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.mtbrighton.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+        "terrain": "https://www.mtbrighton.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=42.5400&longitude=-83.8092&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Snow report stale: Updated March 04, 2026 at 3:10 PM EST.",
-        "Resort season total 0\" withheld: no model snowfall check is available."
+        "Snow report stale: Updated March 04, 2026 at 3:10 PM EST."
       ]
     },
     "wilmot mountain": {
@@ -776,42 +734,36 @@
       "resort": "Wilmot Mountain",
       "adapter": "vail",
       "officialConfigured": true,
-      "snowStatus": "stale",
-      "snowKind": "reported",
+      "snowStatus": "ready",
+      "snowKind": "model",
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:54.441Z",
-      "snowReportedAt": "2026-03-04T14:32:00.000Z",
+      "checkedAt": "2026-12-02T06:27:21.132Z",
+      "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-03-04T14:32:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:17:21.229Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:27:20.575Z",
+      "forecastStatus": "ready",
       "metrics": {
-        "snow24h": null,
-        "snow48h": null,
-        "snow72h": null,
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": 0,
         "daysSinceSnow": null,
-        "baseDepth": null,
-        "tempF": null,
+        "baseDepth": 0,
+        "tempF": 31.6,
         "runsOpen": 0,
         "runsTotal": 26,
         "groomedRuns": 0,
         "liftsOpen": null
       },
-      "missingFields": [
-        "snow24h",
-        "snow48h",
-        "snow72h",
-        "baseDepth",
-        "tempF"
-      ],
+      "missingFields": [],
       "sources": {
         "conditions": "https://www.wilmotmountain.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.wilmotmountain.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+        "terrain": "https://www.wilmotmountain.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=42.4974&longitude=-88.1909&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Snow report stale: Updated March 04, 2026 at 8:32 AM CST.",
-        "Resort season total 0\" withheld: no model snowfall check is available."
+        "Snow report stale: Updated March 04, 2026 at 8:32 AM CST."
       ]
     },
     "attitash": {
@@ -819,42 +771,36 @@
       "resort": "Attitash",
       "adapter": "vail",
       "officialConfigured": true,
-      "snowStatus": "stale",
-      "snowKind": "reported",
+      "snowStatus": "ready",
+      "snowKind": "model",
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:55.710Z",
-      "snowReportedAt": "2026-04-05T19:35:00.000Z",
+      "checkedAt": "2026-12-02T06:27:22.708Z",
+      "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-04-05T19:35:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:18:11.401Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:27:22.047Z",
+      "forecastStatus": "ready",
       "metrics": {
-        "snow24h": null,
-        "snow48h": null,
-        "snow72h": null,
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": 0,
         "daysSinceSnow": null,
-        "baseDepth": null,
-        "tempF": null,
+        "baseDepth": 0,
+        "tempF": 29.7,
         "runsOpen": 0,
         "runsTotal": 76,
         "groomedRuns": 0,
         "liftsOpen": null
       },
-      "missingFields": [
-        "snow24h",
-        "snow48h",
-        "snow72h",
-        "baseDepth",
-        "tempF"
-      ],
+      "missingFields": [],
       "sources": {
         "conditions": "https://www.attitash.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+        "terrain": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=44.0759&longitude=-71.2358&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Snow report stale: Updated April 05, 2026 at 3:35 PM EDT.",
-        "Resort season total 0\" withheld: no model snowfall check is available."
+        "Snow report stale: Updated April 05, 2026 at 3:35 PM EDT."
       ]
     },
     "wildcat": {
@@ -862,42 +808,36 @@
       "resort": "Wildcat Mountain",
       "adapter": "vail",
       "officialConfigured": true,
-      "snowStatus": "stale",
-      "snowKind": "reported",
+      "snowStatus": "ready",
+      "snowKind": "model",
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:57.240Z",
-      "snowReportedAt": "2026-06-23T22:24:00.000Z",
+      "checkedAt": "2026-12-02T06:27:24.259Z",
+      "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-06-23T22:24:00.000Z",
       "terrainReportedAt": "2026-12-02T06:22:24.906Z",
-      "forecastStatus": "unavailable",
+      "forecastStatus": "ready",
       "metrics": {
-        "snow24h": null,
-        "snow48h": null,
-        "snow72h": null,
-        "daysSinceSnow": null,
-        "baseDepth": null,
-        "tempF": null,
+        "snow24h": 0,
+        "snow48h": 0.11,
+        "snow72h": 0.22,
+        "daysSinceSnow": 1,
+        "baseDepth": 0,
+        "tempF": 23.6,
         "runsOpen": 0,
         "runsTotal": 48,
         "groomedRuns": 0,
         "liftsOpen": null
       },
-      "missingFields": [
-        "snow24h",
-        "snow48h",
-        "snow72h",
-        "baseDepth",
-        "tempF"
-      ],
+      "missingFields": [],
       "sources": {
         "conditions": "https://www.skiwildcat.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.skiwildcat.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+        "terrain": "https://www.skiwildcat.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=44.2579&longitude=-71.2325&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Snow report stale: Updated June 23, 2026 at 6:24 PM EDT.",
-        "Resort season total 0\" withheld: no model snowfall check is available."
+        "Snow report stale: Updated June 23, 2026 at 6:24 PM EDT."
       ]
     },
     "crotched mountain": {
@@ -905,42 +845,36 @@
       "resort": "Crotched Mountain",
       "adapter": "vail",
       "officialConfigured": true,
-      "snowStatus": "stale",
-      "snowKind": "reported",
+      "snowStatus": "ready",
+      "snowKind": "model",
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:58.386Z",
-      "snowReportedAt": "2026-06-23T22:22:00.000Z",
+      "checkedAt": "2026-12-02T06:27:25.668Z",
+      "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-06-23T22:22:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:20:13.641Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:26:32.861Z",
+      "forecastStatus": "ready",
       "metrics": {
-        "snow24h": null,
-        "snow48h": null,
-        "snow72h": null,
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": 0,
         "daysSinceSnow": null,
-        "baseDepth": null,
-        "tempF": null,
+        "baseDepth": 0,
+        "tempF": 28.6,
         "runsOpen": 0,
         "runsTotal": 26,
         "groomedRuns": 0,
         "liftsOpen": null
       },
-      "missingFields": [
-        "snow24h",
-        "snow48h",
-        "snow72h",
-        "baseDepth",
-        "tempF"
-      ],
+      "missingFields": [],
       "sources": {
         "conditions": "https://www.crotchedmtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.crotchedmtn.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+        "terrain": "https://www.crotchedmtn.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=43.0066&longitude=-71.8792&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Snow report stale: Updated June 23, 2026 at 6:22 PM EDT.",
-        "Resort season total 0\" withheld: no model snowfall check is available."
+        "Snow report stale: Updated June 23, 2026 at 6:22 PM EDT."
       ]
     },
     "hunter": {
@@ -948,42 +882,36 @@
       "resort": "Hunter Mountain",
       "adapter": "vail",
       "officialConfigured": true,
-      "snowStatus": "stale",
-      "snowKind": "reported",
+      "snowStatus": "ready",
+      "snowKind": "model",
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:23:59.847Z",
-      "snowReportedAt": "2026-06-23T22:22:00.000Z",
+      "checkedAt": "2026-12-02T06:27:27.198Z",
+      "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-06-23T22:22:00.000Z",
       "terrainReportedAt": "2026-12-02T06:19:18.237Z",
-      "forecastStatus": "unavailable",
+      "forecastStatus": "ready",
       "metrics": {
-        "snow24h": null,
-        "snow48h": null,
-        "snow72h": null,
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": 0,
         "daysSinceSnow": null,
-        "baseDepth": null,
-        "tempF": null,
+        "baseDepth": 0,
+        "tempF": 27,
         "runsOpen": 0,
         "runsTotal": 7,
         "groomedRuns": 0,
         "liftsOpen": null
       },
-      "missingFields": [
-        "snow24h",
-        "snow48h",
-        "snow72h",
-        "baseDepth",
-        "tempF"
-      ],
+      "missingFields": [],
       "sources": {
         "conditions": "https://www.huntermtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.huntermtn.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx"
+        "terrain": "https://www.huntermtn.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=42.2018&longitude=-74.2210&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Snow report stale: Updated June 23, 2026 at 6:22 PM EDT.",
-        "Resort season total 0\" withheld: no model snowfall check is available."
+        "Snow report stale: Updated June 23, 2026 at 6:22 PM EDT."
       ]
     },
     "mount snow": {
@@ -996,76 +924,68 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:01.182Z",
+      "checkedAt": "2026-12-02T06:27:28.310Z",
       "snowReportedAt": "2026-12-01T13:50:00.000Z",
       "officialSnowReportedAt": "2026-12-01T13:50:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:20:28.287Z",
-      "forecastStatus": "unavailable",
+      "terrainReportedAt": "2026-12-02T06:20:17.989Z",
+      "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
         "snow72h": null,
         "daysSinceSnow": null,
         "baseDepth": 0,
-        "tempF": null,
+        "tempF": 24.2,
         "runsOpen": 0,
         "runsTotal": 86,
         "groomedRuns": 0,
         "liftsOpen": null
       },
       "missingFields": [
-        "snow72h",
-        "tempF"
+        "snow72h"
       ],
       "sources": {
         "conditions": "https://www.mountsnow.com/the-mountain/mountain-conditions/weather-report.aspx",
-        "terrain": "https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+        "terrain": "https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=42.9608&longitude=-72.9105&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
-      "issues": [
-        "Resort season total 5\" withheld: no model snowfall check is available."
-      ]
+      "issues": []
     },
     "jack frost": {
       "key": "jack frost",
       "resort": "Jack Frost / Big Boulder",
       "adapter": "vail",
       "officialConfigured": true,
-      "snowStatus": "stale",
-      "snowKind": "reported",
+      "snowStatus": "ready",
+      "snowKind": "model",
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:02.535Z",
-      "snowReportedAt": "2026-07-29T20:21:00.000Z",
+      "checkedAt": "2026-12-02T06:27:29.465Z",
+      "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-07-29T20:21:00.000Z",
       "terrainReportedAt": "2026-12-02T06:20:00.364Z",
-      "forecastStatus": "unavailable",
+      "forecastStatus": "ready",
       "metrics": {
-        "snow24h": null,
-        "snow48h": null,
-        "snow72h": null,
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": 0,
         "daysSinceSnow": null,
-        "baseDepth": null,
-        "tempF": null,
+        "baseDepth": 0,
+        "tempF": 29.9,
         "runsOpen": 0,
         "runsTotal": 37,
         "groomedRuns": 0,
         "liftsOpen": null
       },
-      "missingFields": [
-        "snow24h",
-        "snow48h",
-        "snow72h",
-        "baseDepth",
-        "tempF"
-      ],
+      "missingFields": [],
       "sources": {
         "conditions": "https://www.jfbb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-        "terrain": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+        "terrain": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=41.1079&longitude=-75.6461&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Snow report stale: Updated July 29, 2026 at 4:21 PM EDT.",
-        "Resort season total 0\" withheld: no model snowfall check is available."
+        "Snow report stale: Updated July 29, 2026 at 4:21 PM EDT."
       ]
     },
     "roundtop": {
@@ -1078,10 +998,10 @@
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:03.721Z",
+      "checkedAt": "2026-12-02T06:27:30.686Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-03-19T12:39:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:21:25.529Z",
+      "terrainReportedAt": "2026-12-02T06:27:30.110Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -1115,7 +1035,7 @@
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:04.928Z",
+      "checkedAt": "2026-12-02T06:27:31.990Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-02-23T18:53:00.000Z",
       "terrainReportedAt": "2026-12-02T06:19:20.180Z",
@@ -1152,10 +1072,10 @@
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:06.294Z",
+      "checkedAt": "2026-12-02T06:27:33.569Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-02-23T18:55:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:14:54.077Z",
+      "terrainReportedAt": "2026-12-02T06:25:13.581Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -1189,10 +1109,10 @@
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:07.573Z",
+      "checkedAt": "2026-12-02T06:27:35.031Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-06-23T22:23:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:23:41.762Z",
+      "terrainReportedAt": "2026-12-02T06:27:34.194Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -1226,7 +1146,7 @@
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:08.936Z",
+      "checkedAt": "2026-12-02T06:27:36.481Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-03-24T13:19:00.000Z",
       "terrainReportedAt": "2026-12-02T06:22:59.822Z",
@@ -1263,7 +1183,7 @@
       "primarySnowStatus": "stale",
       "terrainStatus": "error",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.071Z",
+      "checkedAt": "2026-12-02T06:27:37.668Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-03-09T04:07:00.000Z",
       "terrainReportedAt": null,
@@ -1306,7 +1226,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.072Z",
+      "checkedAt": "2026-12-02T06:27:37.669Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1342,7 +1262,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.072Z",
+      "checkedAt": "2026-12-02T06:27:37.669Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1378,7 +1298,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.072Z",
+      "checkedAt": "2026-12-02T06:27:37.669Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1414,7 +1334,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.072Z",
+      "checkedAt": "2026-12-02T06:27:37.669Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1450,7 +1370,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.072Z",
+      "checkedAt": "2026-12-02T06:27:37.670Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1486,7 +1406,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.073Z",
+      "checkedAt": "2026-12-02T06:27:37.670Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1522,7 +1442,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.073Z",
+      "checkedAt": "2026-12-02T06:27:37.670Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1558,7 +1478,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.073Z",
+      "checkedAt": "2026-12-02T06:27:37.671Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1594,7 +1514,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.073Z",
+      "checkedAt": "2026-12-02T06:27:37.671Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1630,7 +1550,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.073Z",
+      "checkedAt": "2026-12-02T06:27:37.671Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1666,7 +1586,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.073Z",
+      "checkedAt": "2026-12-02T06:27:37.671Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1702,7 +1622,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:10.073Z",
+      "checkedAt": "2026-12-02T06:27:37.672Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1738,10 +1658,10 @@
       "primarySnowStatus": "unverified",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:12.824Z",
+      "checkedAt": "2026-12-02T06:27:40.398Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:24:12.824Z",
+      "terrainReportedAt": "2026-12-02T06:27:40.398Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -1775,7 +1695,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:12.825Z",
+      "checkedAt": "2026-12-02T06:27:40.398Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -1811,10 +1731,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "unverified",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:13.156Z",
+      "checkedAt": "2026-12-02T06:27:40.720Z",
       "snowReportedAt": "2026-12-01T12:28:10.000Z",
       "officialSnowReportedAt": "2026-12-01T12:28:10.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 1,
@@ -1856,10 +1776,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:13.478Z",
+      "checkedAt": "2026-12-02T06:27:41.136Z",
       "snowReportedAt": "2026-12-01T12:11:27.000Z",
       "officialSnowReportedAt": "2026-12-01T12:11:27.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -1895,10 +1815,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:13.681Z",
+      "checkedAt": "2026-12-02T06:27:41.602Z",
       "snowReportedAt": "2026-12-01T12:00:00.000Z",
       "officialSnowReportedAt": "2026-12-01T12:00:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:24:13.681Z",
+      "terrainReportedAt": "2026-12-02T06:27:41.602Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -1932,10 +1852,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:13.875Z",
+      "checkedAt": "2026-12-02T06:27:41.998Z",
       "snowReportedAt": "2026-12-01T12:13:53.000Z",
       "officialSnowReportedAt": "2026-12-01T12:13:53.000Z",
-      "terrainReportedAt": "2026-12-02T06:24:13.875Z",
+      "terrainReportedAt": "2026-12-02T06:27:41.998Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -1969,7 +1889,7 @@
       "primarySnowStatus": "error",
       "terrainStatus": "error",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:14.360Z",
+      "checkedAt": "2026-12-02T06:27:42.343Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -2010,10 +1930,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:16.086Z",
+      "checkedAt": "2026-12-02T06:27:42.728Z",
       "snowReportedAt": "2026-12-02T00:00:03Z",
       "officialSnowReportedAt": "2026-12-02T00:00:03Z",
-      "terrainReportedAt": "2026-12-02T06:24:16.086Z",
+      "terrainReportedAt": "2026-12-02T06:27:42.728Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 2,
@@ -2046,7 +1966,7 @@
       "primarySnowStatus": "unverified",
       "terrainStatus": "ready",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:16.224Z",
+      "checkedAt": "2026-12-02T06:27:43.035Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "terrainReportedAt": "2026-12-01T13:01:00.000Z",
@@ -2084,10 +2004,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:16.495Z",
+      "checkedAt": "2026-12-02T06:27:43.358Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:24:16.495Z",
+      "terrainReportedAt": "2026-12-02T06:27:43.358Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 1,
@@ -2122,10 +2042,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:16.752Z",
+      "checkedAt": "2026-12-02T06:27:43.858Z",
       "snowReportedAt": "2026-12-01T12:45:00.000Z",
       "officialSnowReportedAt": "2026-12-01T12:45:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:24:16.752Z",
+      "terrainReportedAt": "2026-12-02T06:27:43.858Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 1,
@@ -2159,10 +2079,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:16.901Z",
+      "checkedAt": "2026-12-02T06:27:44.032Z",
       "snowReportedAt": "2026-12-01T12:45:18.000Z",
       "officialSnowReportedAt": "2026-12-01T12:45:18.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": null,
@@ -2203,10 +2123,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:17.060Z",
+      "checkedAt": "2026-12-02T06:27:44.521Z",
       "snowReportedAt": "2026-12-01T23:00:04Z",
       "officialSnowReportedAt": "2026-12-01T23:00:04Z",
-      "terrainReportedAt": "2026-12-02T06:24:17.060Z",
+      "terrainReportedAt": "2026-12-02T06:27:44.521Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 3,
@@ -2239,10 +2159,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "unverified",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:17.196Z",
+      "checkedAt": "2026-12-02T06:27:44.625Z",
       "snowReportedAt": "2026-12-01T12:11:46.000Z",
       "officialSnowReportedAt": "2026-12-01T12:11:46.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 2,
@@ -2283,10 +2203,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:17.239Z",
+      "checkedAt": "2026-12-02T06:27:44.721Z",
       "snowReportedAt": "2026-12-01T23:52:46.000Z",
       "officialSnowReportedAt": "2026-12-01T23:52:46.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 4,
@@ -2323,10 +2243,10 @@
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:17.412Z",
+      "checkedAt": "2026-12-02T06:27:44.902Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-11-25T18:02:32.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 2.12,
@@ -2362,10 +2282,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "unverified",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:17.555Z",
+      "checkedAt": "2026-12-02T06:27:45.011Z",
       "snowReportedAt": "2026-12-02T00:12:14.000Z",
       "officialSnowReportedAt": "2026-12-02T00:12:14.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -2407,10 +2327,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:17.872Z",
+      "checkedAt": "2026-12-02T06:27:45.440Z",
       "snowReportedAt": "2026-12-01T15:09:31.000Z",
       "officialSnowReportedAt": "2026-12-01T15:09:31.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 1,
@@ -2445,13 +2365,12 @@
       "officialConfigured": true,
       "snowStatus": "ready",
       "snowKind": "model",
-      "primarySnowStatus": "unverified",
-      "terrainStatus": "ready",
-      "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:18.334Z",
+      "primarySnowStatus": "error",
+      "terrainStatus": "error",
+      "terrainTimestampKind": "reported",
+      "checkedAt": "2026-12-02T06:28:05.442Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:24:18.334Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -2460,19 +2379,24 @@
         "daysSinceSnow": 1,
         "baseDepth": 0,
         "tempF": 22.3,
-        "runsOpen": 8,
-        "runsTotal": 155,
-        "groomedRuns": 8,
+        "runsOpen": null,
+        "runsTotal": null,
+        "groomedRuns": null,
         "liftsOpen": null
       },
-      "missingFields": [],
+      "missingFields": [
+        "runsOpen",
+        "runsTotal",
+        "groomedRuns"
+      ],
       "sources": {
         "conditions": "https://killington.com/mountain-report",
         "terrain": "https://killington.com/lifts-and-trails-status",
         "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=43.6112&longitude=-72.8029&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Snow report unverified: no verified report timestamp."
+        "Official source failed: The operation was aborted due to timeout",
+        "The operation was aborted due to timeout"
       ]
     },
     "sugarbush": {
@@ -2485,10 +2409,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:18.464Z",
+      "checkedAt": "2026-12-02T06:28:05.773Z",
       "snowReportedAt": "2026-12-01T17:56:57.000Z",
       "officialSnowReportedAt": "2026-12-01T17:56:57.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -2524,10 +2448,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:18.588Z",
+      "checkedAt": "2026-12-02T06:28:05.873Z",
       "snowReportedAt": "2026-12-01T14:57:21.000Z",
       "officialSnowReportedAt": "2026-12-01T14:57:21.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -2563,7 +2487,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:18.589Z",
+      "checkedAt": "2026-12-02T06:28:05.873Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -2599,10 +2523,10 @@
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:19.351Z",
+      "checkedAt": "2026-12-02T06:28:06.385Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-11-30T15:03:59.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -2638,7 +2562,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:19.352Z",
+      "checkedAt": "2026-12-02T06:28:06.385Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -2674,7 +2598,7 @@
       "primarySnowStatus": "unverified",
       "terrainStatus": "stale",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:19.778Z",
+      "checkedAt": "2026-12-02T06:28:06.855Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "terrainReportedAt": "2026-10-28T17:48:05.000Z",
@@ -2717,10 +2641,10 @@
       "primarySnowStatus": "stale",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:19.939Z",
+      "checkedAt": "2026-12-02T06:28:07.166Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-11-19T23:04:32Z",
-      "terrainReportedAt": "2026-12-02T06:24:19.938Z",
+      "terrainReportedAt": "2026-12-02T06:28:07.166Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -2755,7 +2679,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:19.939Z",
+      "checkedAt": "2026-12-02T06:28:07.167Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -2791,7 +2715,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:19.939Z",
+      "checkedAt": "2026-12-02T06:28:07.167Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -2827,10 +2751,10 @@
       "primarySnowStatus": "unavailable",
       "terrainStatus": "ready",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:19.999Z",
+      "checkedAt": "2026-12-02T06:28:07.260Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-01T22:46:12.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0.3,
@@ -2867,10 +2791,10 @@
       "primarySnowStatus": "unavailable",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:20.190Z",
+      "checkedAt": "2026-12-02T06:28:08.553Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-01T16:29:11Z",
-      "terrainReportedAt": "2026-12-02T06:24:20.190Z",
+      "terrainReportedAt": "2026-12-02T06:28:08.553Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -2905,10 +2829,10 @@
       "primarySnowStatus": "unavailable",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:20.355Z",
+      "checkedAt": "2026-12-02T06:28:08.920Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-01T22:43:27Z",
-      "terrainReportedAt": "2026-12-02T06:24:20.355Z",
+      "terrainReportedAt": "2026-12-02T06:28:08.920Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -2943,10 +2867,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:20.853Z",
+      "checkedAt": "2026-12-02T06:28:09.259Z",
       "snowReportedAt": "2026-12-01T20:48:45Z",
       "officialSnowReportedAt": "2026-12-01T20:48:45Z",
-      "terrainReportedAt": "2026-12-02T06:24:20.853Z",
+      "terrainReportedAt": "2026-12-02T06:28:09.259Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -2979,10 +2903,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:21.424Z",
+      "checkedAt": "2026-12-02T06:28:09.393Z",
       "snowReportedAt": "2026-12-01T19:57:08Z",
       "officialSnowReportedAt": "2026-12-01T19:57:08Z",
-      "terrainReportedAt": "2026-12-02T06:24:21.424Z",
+      "terrainReportedAt": "2026-12-02T06:28:09.393Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -3015,10 +2939,10 @@
       "primarySnowStatus": "unavailable",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:21.879Z",
+      "checkedAt": "2026-12-02T06:28:09.692Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-11-25T20:23:25Z",
-      "terrainReportedAt": "2026-12-02T06:24:21.879Z",
+      "terrainReportedAt": "2026-12-02T06:28:09.692Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -3053,10 +2977,10 @@
       "primarySnowStatus": "unavailable",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:22.280Z",
+      "checkedAt": "2026-12-02T06:28:10.606Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-11-30T21:33:55Z",
-      "terrainReportedAt": "2026-12-02T06:24:22.280Z",
+      "terrainReportedAt": "2026-12-02T06:28:10.606Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -3091,7 +3015,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.281Z",
+      "checkedAt": "2026-12-02T06:28:10.606Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3127,10 +3051,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "ready",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:22.572Z",
+      "checkedAt": "2026-12-02T06:28:10.703Z",
       "snowReportedAt": "2026-12-01T20:16:50.000Z",
       "officialSnowReportedAt": "2026-12-01T20:16:50.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -3166,7 +3090,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.573Z",
+      "checkedAt": "2026-12-02T06:28:10.703Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3202,7 +3126,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.573Z",
+      "checkedAt": "2026-12-02T06:28:10.703Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3238,7 +3162,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.573Z",
+      "checkedAt": "2026-12-02T06:28:10.703Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3274,7 +3198,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.573Z",
+      "checkedAt": "2026-12-02T06:28:10.703Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3310,7 +3234,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.573Z",
+      "checkedAt": "2026-12-02T06:28:10.704Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3346,7 +3270,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.573Z",
+      "checkedAt": "2026-12-02T06:28:10.704Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3382,7 +3306,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.573Z",
+      "checkedAt": "2026-12-02T06:28:10.704Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3418,7 +3342,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.574Z",
+      "checkedAt": "2026-12-02T06:28:10.705Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3454,7 +3378,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.574Z",
+      "checkedAt": "2026-12-02T06:28:10.705Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3490,7 +3414,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.574Z",
+      "checkedAt": "2026-12-02T06:28:10.705Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3526,7 +3450,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.574Z",
+      "checkedAt": "2026-12-02T06:28:10.705Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3562,7 +3486,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:22.574Z",
+      "checkedAt": "2026-12-02T06:28:10.705Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3598,10 +3522,10 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "unverified",
       "terrainTimestampKind": "feed",
-      "checkedAt": "2026-12-02T06:24:22.710Z",
+      "checkedAt": "2026-12-02T06:28:10.797Z",
       "snowReportedAt": "2026-12-01T23:30:08.000Z",
       "officialSnowReportedAt": "2026-12-01T23:30:08.000Z",
-      "terrainReportedAt": "2026-12-02T06:19:35.000Z",
+      "terrainReportedAt": "2026-12-02T06:22:34.000Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -3643,10 +3567,10 @@
       "primarySnowStatus": "unverified",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:23.190Z",
+      "checkedAt": "2026-12-02T06:28:11.335Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:24:23.180Z",
+      "terrainReportedAt": "2026-12-02T06:28:11.323Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0.39,
@@ -3682,10 +3606,10 @@
       "primarySnowStatus": "unverified",
       "terrainStatus": "ready",
       "terrainTimestampKind": "checked",
-      "checkedAt": "2026-12-02T06:24:23.623Z",
+      "checkedAt": "2026-12-02T06:28:11.704Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
-      "terrainReportedAt": "2026-12-02T06:24:23.616Z",
+      "terrainReportedAt": "2026-12-02T06:28:11.696Z",
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 0,
@@ -3721,7 +3645,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:23.623Z",
+      "checkedAt": "2026-12-02T06:28:11.704Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3753,40 +3677,39 @@
       "adapter": "sugarbowl",
       "officialConfigured": true,
       "snowStatus": "ready",
-      "snowKind": "reported",
-      "primarySnowStatus": "ready",
-      "terrainStatus": "unavailable",
+      "snowKind": "model",
+      "primarySnowStatus": "error",
+      "terrainStatus": "error",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:24.173Z",
-      "snowReportedAt": "2026-12-01T17:13:00.000Z",
-      "officialSnowReportedAt": "2026-12-01T17:13:00.000Z",
-      "terrainReportedAt": null,
+      "checkedAt": "2026-12-02T06:28:31.706Z",
+      "snowReportedAt": "2026-12-02T06:00:00.000Z",
+      "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
       "metrics": {
-        "snow24h": 4,
-        "snow48h": null,
-        "snow72h": null,
+        "snow24h": 1.74,
+        "snow48h": 3.14,
+        "snow72h": 6.42,
         "daysSinceSnow": 0,
-        "baseDepth": 33,
-        "tempF": 26,
+        "baseDepth": 12.2,
+        "tempF": 31,
         "runsOpen": null,
         "runsTotal": null,
         "groomedRuns": null,
         "liftsOpen": null
       },
       "missingFields": [
-        "snow48h",
-        "snow72h",
         "runsOpen",
         "runsTotal",
         "groomedRuns"
       ],
       "sources": {
         "conditions": "https://www.sugarbowl.com/conditions",
-        "terrain": null
+        "terrain": null,
+        "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=39.2990&longitude=-120.3313&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
       },
       "issues": [
-        "Terrain report unavailable."
+        "Official source failed: The operation was aborted due to timeout",
+        "The operation was aborted due to timeout"
       ]
     },
     "whiteface": {
@@ -3799,7 +3722,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:24.173Z",
+      "checkedAt": "2026-12-02T06:28:31.706Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3835,7 +3758,7 @@
       "primarySnowStatus": "ready",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:24.276Z",
+      "checkedAt": "2026-12-02T06:28:31.864Z",
       "snowReportedAt": "2026-12-01T15:16:00.000Z",
       "officialSnowReportedAt": "2026-12-01T15:16:00.000Z",
       "terrainReportedAt": null,
@@ -3879,7 +3802,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:24.276Z",
+      "checkedAt": "2026-12-02T06:28:31.864Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3915,7 +3838,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:24.276Z",
+      "checkedAt": "2026-12-02T06:28:31.864Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3951,7 +3874,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:24.276Z",
+      "checkedAt": "2026-12-02T06:28:31.864Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -3987,7 +3910,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:24.277Z",
+      "checkedAt": "2026-12-02T06:28:31.865Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -4023,7 +3946,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:24.277Z",
+      "checkedAt": "2026-12-02T06:28:31.865Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -4059,7 +3982,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:24.277Z",
+      "checkedAt": "2026-12-02T06:28:31.865Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -4095,7 +4018,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:24.277Z",
+      "checkedAt": "2026-12-02T06:28:31.865Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",
@@ -4131,7 +4054,7 @@
       "primarySnowStatus": "not-configured",
       "terrainStatus": "unavailable",
       "terrainTimestampKind": "reported",
-      "checkedAt": "2026-12-02T06:24:24.277Z",
+      "checkedAt": "2026-12-02T06:28:31.865Z",
       "snowReportedAt": "2026-12-02T06:00:00.000Z",
       "officialSnowReportedAt": "2026-12-02T06:00:00.000Z",
       "forecastStatus": "ready",

@@ -12,7 +12,9 @@ export async function runRefreshSchedule(env, { fetchImpl = fetch, now = Date.no
     'User-Agent': 'SnowScoutRefreshScheduler/1.0'
   };
   const response = await fetchImpl(`${WORKFLOW}/runs?branch=main&per_page=5`, {
-    headers, redirect: 'error', signal: AbortSignal.timeout(15000)
+    // Older Workers compatibility dates do not support redirect: 'error'.
+    // Return redirects without following them; the status check below rejects them.
+    headers, redirect: 'manual', signal: AbortSignal.timeout(15000)
   });
   if (!response.ok) throw new Error(`Refresh schedule could not read GitHub runs (HTTP ${response.status}).`);
   const { workflow_runs: runs } = await response.json();
@@ -32,7 +34,7 @@ export async function runRefreshSchedule(env, { fetchImpl = fetch, now = Date.no
 
   const dispatched = await fetchImpl(`${WORKFLOW}/dispatches`, {
     method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ref: 'main' }), redirect: 'error', signal: AbortSignal.timeout(15000)
+    body: JSON.stringify({ ref: 'main' }), redirect: 'manual', signal: AbortSignal.timeout(15000)
   });
   if (dispatched.status !== 204) throw new Error(`Refresh schedule dispatch failed (HTTP ${dispatched.status}).`);
   return { status: 'dispatched' };

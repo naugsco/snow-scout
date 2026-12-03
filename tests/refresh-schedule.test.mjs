@@ -26,7 +26,7 @@ test('independent timer dispatches only the fixed refresh workflow on main when 
   assert.equal(dispatch.options.method, 'POST');
   assert.deepEqual(JSON.parse(dispatch.options.body), { ref: 'main' });
   assert.equal(dispatch.options.headers.Authorization, 'Bearer test-only-token');
-  assert.equal(dispatch.options.redirect, 'error');
+  assert.ok(mock.calls.every(call => call.options.redirect === 'manual'));
   assert.ok(mock.calls.every(call => call.options.signal instanceof AbortSignal));
 });
 
@@ -48,13 +48,14 @@ test('recent successful native/manual runs and active runs suppress duplicate di
 test('missing credentials, stuck runs, API/schema failures and failed dispatches surface errors', async () => {
   await assert.rejects(runRefreshSchedule({}, { fetchImpl() { assert.fail('must not request'); } }), /GITHUB_REFRESH_TOKEN/);
   await assert.rejects(runRefreshSchedule(env, { ...api([run(90, { status: 'queued' })]), now }), /more than one hour/);
-  for (const status of [401, 403, 429, 502]) {
+  for (const status of [301, 302, 307, 401, 403, 429, 502]) {
     await assert.rejects(runRefreshSchedule(env, { fetchImpl: async () => new Response(null, { status }), now }), new RegExp(`HTTP ${status}`));
   }
   for (const payload of [{}, { workflow_runs: [{}] }, { workflow_runs: 'bad' }]) {
     await assert.rejects(runRefreshSchedule(env, { fetchImpl: async () => Response.json(payload), now }), /invalid GitHub/);
   }
   await assert.rejects(runRefreshSchedule(env, { ...api([], 403), now }), /dispatch failed \(HTTP 403\)/);
+  await assert.rejects(runRefreshSchedule(env, { ...api([], 302), now }), /dispatch failed \(HTTP 302\)/);
   await assert.rejects(worker.scheduled({}, {}), /GITHUB_REFRESH_TOKEN/);
 });
 

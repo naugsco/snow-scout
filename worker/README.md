@@ -4,6 +4,16 @@ Production: https://snow-scout-weather.nick-naugle.workers.dev
 
 ## Independent resort refresh timer
 
+Activated December 3, 2026 in **nick.naugle@gmail.com's account**
+(`7b101566461676467044e9fdcd02b36b`), not the separate `naugs.co@gmail.com`
+account. `GITHUB_REFRESH_TOKEN` is an encrypted production secret, limited to
+Actions read/write on `naugsco/snow-scout`; renew it before **March 3, 2027**.
+Production Worker version: `8d989c78-4022-4b7a-a802-cce4fbe519f9`.
+A cloud-hosted scheduled-handler test using the stored secret dispatched
+[refresh run 47163299309](https://github.com/naugsco/snow-scout/actions/runs/47163299309).
+This verifies a real cloud-to-GitHub dispatch separately from the hourly Cron
+registration; it is not a claim that a natural hourly tick was observed.
+
 `refresh-schedule.mjs` dispatches `fetch-conditions.yml` on `main` at minute 47
 of every UTC hour. The native GitHub minute-17 schedule stays enabled. The
 Worker skips dispatch when a collection is queued/running or a successful run
@@ -17,7 +27,7 @@ weather-provider uptime. GitHub's scheduled events had 8–24 hour gaps in the
 December 2 diagnosis, while workflow dispatch started promptly. Changing only
 the native cron expression would not address those missed events.
 
-**Activation requires a new private secret before deploying the Worker:**
+**Credential setup and renewal:**
 
 1. Create a fine-grained GitHub personal access token owned by `naugsco`, limited
    to the `snow-scout` repository, with **Actions: read and write** (Metadata read
@@ -50,6 +60,16 @@ repository/workflow URL. There is no public HTTP dispatch endpoint. Do not
 upload Nick's broad local `gh` login credential as a substitute. To disable the
 independent timer, remove `triggers.crons` and deploy; the native GitHub schedule
 remains available.
+
+Runtime gotcha: the Worker's `2026-11-06` compatibility date rejects Fetch
+`redirect: 'error'` without an additional compatibility flag, although Node's
+tests accept it. The scheduler uses `redirect: 'manual'` and rejects every
+non-success HTTP status, so credentials are never followed to a redirect
+destination. Verify changes with Wrangler's cloud-hosted runtime as well as
+Node tests. `wrangler dev --remote --test-scheduled --config worker/wrangler.jsonc`
+uses the stored secret without exposing its value; invoking `/__scheduled`
+can dispatch a real refresh. The SQLite warning from remote development does
+not affect this handler, which never calls the weather or click Durable Objects.
 
 References: [GitHub schedule limitations](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows),
 [workflow dispatch permissions](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event),

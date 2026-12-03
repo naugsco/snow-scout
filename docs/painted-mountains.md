@@ -94,6 +94,12 @@ mask. Paper-backed trail labels use sampled terrain heights and fixed world
 positions; ground clamping split the glyphs and backgrounds apart. GLSL reserves
 `input`, so the material argument is `materialInput`.
 
+Cesium 1.138 loads imagery ImageBitmaps with `flipY: true` for WebGL. When
+converting them to canvases in `paintImagery`, undo that flip before reading or
+painting pixels; canvas texture uploads apply their own flip. Otherwise every
+tile is vertically mirrored, breaking coastlines into bands and reversing
+forest placement within each tile. HTML image and canvas inputs stay north-up.
+
 The original local Vite prototype remains in `output/painted-trail-map` for
 design reference; production runs the promoted static modules above. Design
 comparisons and browser evidence are under its `qa/release/` folder.

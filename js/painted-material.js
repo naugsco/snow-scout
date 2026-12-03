@@ -93,6 +93,12 @@ export function paintImagery(provider, onForestTile) {
       const canvas = document.createElement('canvas');
       canvas.width = image.width; canvas.height = image.height;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      // Cesium decodes ImageBitmap tiles with flipY for direct WebGL upload.
+      // Restore north-up pixels before painting: canvas uploads are flipped again.
+      if (typeof ImageBitmap !== 'undefined' && image instanceof ImageBitmap) {
+        ctx.translate(0, canvas.height);
+        ctx.scale(1, -1);
+      }
       ctx.filter = 'blur(1px)';
       ctx.drawImage(image, 0, 0);
       const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -106,6 +112,8 @@ export function paintImagery(provider, onForestTile) {
         const snow = [222 + shade * 30, 235 + shade * 18, 242 + shade * 11];
         const trees = [12 + shade * 22, 42 + shade * 35, 66 + shade * 40];
         for (let c = 0; c < 3; c++) d[i+c] = snow[c] * (1-forest) + trees[c] * forest;
+        // Blur fades canvas edges; opaque imagery must stay opaque at tile seams.
+        if (provider.hasAlphaChannel === false) d[i+3] = 255;
       }
       ctx.putImageData(pixels, 0, 0);
       return canvas;

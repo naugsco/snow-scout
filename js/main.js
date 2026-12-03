@@ -9,7 +9,7 @@ import {
   viewer, createMarkerEntity, updateMarkerVisibility, updateMarkerStyles,
   syncHoverCardToEntity, screenSpaceHandler, resortForScreenPosition,
   updateZoomReadout, setAutoRotate, preparePaintedGlobe
-} from './cesium-map.js?v=20261105-map-layers';
+} from './cesium-map.js?v=20261203-tile-orientation';
 import { loadOptionalSourceData, loadLiveForecastForResort, expireStaleWeather } from './data-loader.js?v=20261121-season-reports';
 import {
   renderDashboard, renderFilters, renderUpdatedAt, filteredResorts,

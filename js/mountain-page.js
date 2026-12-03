@@ -8,7 +8,7 @@ import { webcamPages } from './utils.js?v=20261106-mountain-weather';
 import { bindWeatherControls } from './weather-controls.js?v=20261105-map-layers';
 import { hydrateIcons } from './ui-icons.js?v=20261021-sources-verified';
 import { mountainConfig, mountainSlug } from './mountain-config.js?v=20261021-sources-verified';
-import { createMountain } from './painted-mountain.js?v=20261107-resort-view';
+import { createMountain } from './painted-mountain.js?v=20261203-tile-orientation';
 import { trailLegend } from './trail-style.js?v=20261021-sources-verified';
 
 hydrateIcons();

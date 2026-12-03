@@ -1,6 +1,6 @@
 import { createWeatherLayers } from './weather-layers.js?v=20261106-weather-backend';
 import { CESIUM_ION_TOKEN } from './constants.js?v=20261021-sources-verified';
-import { paintedMaterial, paintImagery } from './painted-material.js?v=20261105-map-layers';
+import { paintedMaterial, paintImagery } from './painted-material.js?v=20261203-tile-orientation';
 import { trailColor } from './trail-style.js?v=20261021-sources-verified';
 
 export async function createMountain(container, notify, fail, config, options = {}) {

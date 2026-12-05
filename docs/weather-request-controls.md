@@ -95,3 +95,57 @@ returning HTTP 200. Its weather launcher overlapped Radar while the panel was
 open; the mountain stylesheet now hides that launcher until the panel closes.
 Normal clicks then activated all four overlays, including Radar, without an
 overlay error. The panel's close control restores the launcher.
+
+## Buffered loading and playback — December 4, 2026
+
+Supersedes the terrain-driven tile loading and global `globe.tilesLoaded` playback
+gate above. Weather now assembles a four-tile, zoom-1 world overview into one
+geographic image. Cesium's `SingleTileImageryProvider.fromUrl` decodes that image
+before display, so terrain detail cannot multiply weather requests. Clouds,
+Precipitation and Temperature remain static weather maps; the timeline only
+changes observed RainViewer radar frames.
+
+After the camera stops for 500ms, visible-region refinement selects at most 12
+OpenWeather tiles (source zoom capped at 6). The complete overview stays visible
+until its regional replacement is decoded. Camera movement cancels queued work
+for obsolete regions. Mosaics are resampled from Web Mercator into WGS84 latitude
+rows, including wrapped dateline coordinates. Stretching a Mercator PNG directly
+onto a geographic rectangle would misalign weather with the map.
+
+Radar prepares complete frame images at a view-appropriate resolution, using at
+most four source tiles per frame and source zoom capped at 7. Playback buffers
+the observed timeline independently of terrain and other overlays. A missing
+frame holds the last complete image and timestamp while reporting buffering.
+A warm global timeline keeps playing while a sharper regional timeline loads.
+Prepared frames replace predecessors in the same imagery stack position.
+Scrubbing, layer removal and teardown cannot attach an image after cancellation.
+
+The document-wide radar loader allows at most 90 attempts per rolling minute,
+up to four in flight and at least 100ms between admissions. Cache hits precede
+quota reservation. Retained blobs require an explicit, unexpired HTTP `max-age`,
+reduced by `Age`; `no-store`/`no-cache` responses are not retained. The source LRU
+is capped at 256 entries/16 MiB. Per-viewer rendered radar images are capped at
+32 entries/8 MiB. This is an in-memory cache, without persistence or an invented
+provider freshness TTL. Composed frames inherit the earliest source-tile expiry.
+RainViewer recommends caching in its API documentation:
+https://www.rainviewer.com/api.html.
+
+OpenWeather still spaces real requests at least 1,600ms apart and uses a smaller
+40/minute browser allowance shared per gateway/document. The backend remains
+the fixed durable 45/minute account limiter with the same error holds. No shared
+OpenWeather cache or subscription change is introduced. The gateway's `no-store`
+policy is preserved and the client tile loader retains no response cache; only
+active overview/detail images are held for display. Other visitors and tabs
+remain governed by the account-wide backend allowance.
+
+Live-provider preview: Radar first display measured 1.58s and Clouds overview
+5.25s in that run. A complete radar timeline used 52 requests (13 frames × four
+tiles). Two complete loops advanced at approximately 1,200ms/frame even while
+Clouds and Precipitation loaded (four requests each). A subsequent warm loop
+issued zero additional radar requests. No provider errors were observed.
+Synthetic pixel checks verified the geographic mosaic at northern, equatorial
+and southern latitudes; unit checks cover dateline wrapping and request bounds.
+These are measured preview results, not guaranteed network timings.
+
+The full suite passes 172 JavaScript and 20 Python tests. Public packaging
+includes the new modules automatically through the existing JS allowlist.

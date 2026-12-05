@@ -4,7 +4,8 @@ export function bindWeatherControls(weather, root = document, onChange = () => {
   const {
     toggleLayer, addLayer, setLayerOpacity, getActiveLayerIds, isLayerActive,
     toggleRadarAnimation, isAnimating, showRadarFrame, getRadarFrames,
-    getRadarFrameIndex, formatRadarTime, setOnFrameChange, setOnLayerError
+    getRadarFrameIndex, formatRadarTime, setOnFrameChange, setOnLayerError,
+    getWeatherStatus, getLayerStatus
   } = weather;
   const el = id => root.querySelector('#' + id);
   const weatherPanel = el('weather-panel');
@@ -26,6 +27,7 @@ export function bindWeatherControls(weather, root = document, onChange = () => {
       const active = ids.has(button.dataset.layer);
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-busy', String(active && getLayerStatus(button.dataset.layer) !== 'ready'));
     });
     radarControls.style.display = isLayerActive('radar') ? 'flex' : 'none';
     el('weather-toggle').classList.toggle('active', ids.size > 0);
@@ -39,21 +41,17 @@ export function bindWeatherControls(weather, root = document, onChange = () => {
     }
     radarPlay.innerHTML = icon(isAnimating() ? 'pause' : 'play');
     radarPlay.setAttribute('aria-label', isAnimating() ? 'Pause radar' : 'Play radar');
+    if (weatherError.style.display !== 'block') weatherStatus.textContent = getWeatherStatus();
   }
   setOnFrameChange(updateWeatherUI);
   async function changeLayer(id, enable = false) {
     const button = root.querySelector(`[data-layer="${id}"]`);
-    button.disabled = true;
+    // A loading layer stays clickable so a second click cancels its queued work.
     weatherError.style.display = 'none';
     weatherStatus.textContent = 'Loading weather layer…';
     try {
       if (enable) await addLayer(id); else await toggleLayer(id);
-      const labels = { clouds: 'Cloud', precipitation: 'Precipitation', temp: 'Temperature' };
-      const active = [...getActiveLayerIds()];
-      weatherStatus.textContent = isLayerActive('radar')
-        ? 'Observed radar · Regional resolution, not trail-level snowfall. Coverage varies by region.'
-        : active.length ? `${active.map((layer) => labels[layer]).join(', ')} overlay. Tiles load gradually. Adjust opacity to compare with terrain.` : 'Choose a weather layer. Coverage varies by region.';
-    } catch (error) { reportWeatherError(error.message); }
+    } catch (error) { if (error.name !== 'AbortError') reportWeatherError(error.message); }
     finally { button.disabled = false; updateWeatherUI(); }
   }
   el('weather-toggle').addEventListener('click', () => weatherPanel.classList.toggle('visible'));

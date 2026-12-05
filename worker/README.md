@@ -120,6 +120,7 @@ enabled=true and persistentQuota=true. Real Clouds, Precipitation and Temperatur
 tiles each returned HTTP 200 and nonempty PNGs through the gateway from the live
 site origin. Automated tests cover persistent quota/cooldowns, storage failures,
 origins, routing, browser pacing and provider errors. The browser admits at most
-40 OpenWeather tile attempts per rolling minute across this document's viewers;
+38 OpenWeather tile attempts per rolling minute across this document's viewers,
+spaced at least 1,600ms apart to avoid minute-boundary bursts;
 the durable backend still caps all visitors together at 45/minute. Large views
 and simultaneous layers load gradually. See `docs/weather-request-controls.md`.

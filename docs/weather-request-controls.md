@@ -79,10 +79,11 @@ The activated Worker version is `4bb7d7d4-29b5-454b-9618-6631568d79a6`.
 Live status reports enabled=true and persistentQuota=true. Opening Clouds on
 the unpaced globe immediately exceeded the gateway's 45/minute allowance,
 causing local HTTP 429 responses and the browser's stop-on-error hold. The
-browser now shares a smaller 40/minute request budget across OpenWeather layers
-and viewers using the gateway. Excess tiles defer through Cesium and resume when
-capacity returns; scheduler deferrals release their reservation. Provider errors
-still stop requests. Browser verification with the real gateway held Clouds
-active at 40 requests without that failure. Tiles load gradually, especially for
-multiple simultaneous layers; other users/tabs remain outside this document
-budget and are governed by the durable account limit.
+browser now spaces OpenWeather tile attempts at least 1,600ms apart across layers
+and viewers using the gateway (at most 38 attempts in a rolling minute). A first
+40/minute burst limiter still failed at minute boundaries because requests reached
+the backend after their browser reservation time; evenly spacing them avoids
+that burst. Excess tiles defer through Cesium; the scheduler's own deferrals do
+not consume the next request slot. Provider errors still stop requests. Tiles
+load gradually, especially for multiple simultaneous layers; other users/tabs
+remain outside this document budget and are governed by the durable account limit.

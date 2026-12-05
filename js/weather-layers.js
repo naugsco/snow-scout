@@ -13,7 +13,7 @@ function reserveTileRequest(starts, limit, blockedUntil = 0) {
   return reservation;
 }
 function weatherChannel(base) {
-  if (!weatherChannels.has(base)) weatherChannels.set(base,{paused:false,listeners:new Set(),starts:[]});
+  if (!weatherChannels.has(base)) weatherChannels.set(base,{paused:false,listeners:new Set(),nextImageAt:0});
   return weatherChannels.get(base);
 }
 export function createWeatherLayers(viewer, { weatherApiBase = WEATHER_CONFIG.apiBase } = {}) {
@@ -142,12 +142,11 @@ export function createWeatherLayers(viewer, { weatherApiBase = WEATHER_CONFIG.ap
     const originalRequestImage=provider.requestImage.bind(provider);
     provider.requestImage=(...args)=> {
       if(disposed || channel.paused) return undefined;
-      // Pace all layers/viewers below the gateway's 45/minute account budget.
-      // Returning undefined lets Cesium request this tile when capacity returns.
-      const reservation = reserveTileRequest(channel.starts, 40);
-      if (!reservation) return undefined;
+      // Space requests across layers/viewers to avoid minute-boundary bursts
+      // arriving before the gateway's older reservations have expired.
+      if (Date.now() < channel.nextImageAt) return undefined;
       const image = originalRequestImage(...args);
-      if (image === undefined) channel.starts.splice(channel.starts.lastIndexOf(reservation.time), 1);
+      if (image !== undefined) channel.nextImageAt = Date.now() + 1600;
       return image;
     };
     owmProviderCache.set(layer, provider);

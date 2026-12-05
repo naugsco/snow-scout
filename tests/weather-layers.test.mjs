@@ -114,24 +114,27 @@ test('unconfigured deployments never fetch a local key or direct OpenWeather til
   assert.equal(f.requests.length,0);w.destroy();f.weather.destroy();
 });
 
-test('OpenWeather layers and maps share a browser budget below the account limit',async t=>{
+test('OpenWeather layers and maps space requests below the account limit without boundary bursts',async t=>{
   const base=`/api/paced-weather-${++fixtureIndex}`;
   const a=fixture(base),b=fixture(base);
   let now=Date.now();t.mock.method(Date,'now',()=>now);
   await a.weather.addLayer('clouds');await b.weather.addLayer('temp');
   const first=a.layers[0].provider,second=b.layers[0].provider;
-  for(let i=0;i<20;i++){
-    await first.requestImage(0,0,0);await second.requestImage(0,0,0);
-  }
-  assert.equal(first.requestImage(0,0,0),undefined);
+  assert.equal(await first.requestImage(0,0,0),'test-image');
   assert.equal(second.requestImage(0,0,0),undefined);
-  assert.equal(first.requestCount+second.requestCount,40);
-  now+=59999;assert.equal(first.requestImage(0,0,0),undefined);
-  now+=1;assert.equal(await first.requestImage(0,0,0),'test-image');
+  now+=1599;assert.equal(second.requestImage(0,0,0),undefined);
+  now+=1;assert.equal(await second.requestImage(0,0,0),'test-image');
+  assert.equal(first.requestImage(0,0,0),undefined);
+  now+=1600;
   second.defer=true;
   for(let i=0;i<100;i++)assert.equal(second.requestImage(0,0,0),undefined);
-  for(let i=0;i<39;i++)await first.requestImage(0,0,0);
-  assert.equal(first.requestImage(0,0,0),undefined);
+  assert.equal(await first.requestImage(0,0,0),'test-image','scheduler deferrals do not delay another provider');
+  const starts=[];
+  for(let i=0;i<80;i++){
+    now+=1600;await first.requestImage(0,0,0);starts.push(now);
+    assert.equal(second.requestImage(0,0,0),undefined);
+  }
+  for(const start of starts)assert.ok(starts.filter(time=>time>=start && time<start+60000).length<=38);
   a.weather.destroy();b.weather.destroy();
 });
 

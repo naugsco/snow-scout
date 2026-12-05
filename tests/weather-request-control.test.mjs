@@ -19,6 +19,22 @@ test('identical in-flight tiles share one upstream call',async()=>{
  let release;const f=fixture(()=>new Promise(r=>{release=()=>r(png());}));f.ready();
  const a=f.g.tile('clouds_new',1,0,0),b=f.g.tile('clouds_new',1,0,0);assert.equal(f.calls,1);release();assert.equal((await a).status,200);assert.equal((await b).status,200);
 });
+test('tile requests use the Workers-compatible redirect mode and reject redirects without following them',async()=>{
+ const success=fixture(async(_url,options)=>{
+  assert.equal(options.redirect,'manual');
+  return png();
+ });
+ success.ready();assert.equal((await success.g.tile('clouds_new',0,0,0)).status,200);
+ for(const status of [301,302,303,307,308]){
+  const redirected=fixture(async(_url,options)=>{
+   assert.equal(options.redirect,'manual');
+   return new Response(null,{status,headers:{Location:'https://other.example/tile'}});
+  });
+  redirected.ready();assert.equal((await redirected.g.tile('temp_new',0,0,0)).status,502);
+  assert.equal((await redirected.g.tile('clouds_new',0,0,0)).status,503);
+  assert.equal(redirected.calls,1);
+ }
+});
 test('provider quota errors stop every layer, honor Retry-After, and do not auto retry',async()=>{
  const f=fixture(async()=>new Response('blocked',{status:429,headers:{'Retry-After':'1800'}}));f.ready();
  assert.equal((await f.g.tile('temp_new',0,0,0)).status,429);assert.equal(f.calls,1);

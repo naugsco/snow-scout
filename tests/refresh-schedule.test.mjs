@@ -62,6 +62,6 @@ test('missing credentials, stuck runs, API/schema failures and failed dispatches
 test('hourly Cron handler is configured and has no unauthenticated public dispatch route', async () => {
   const config = JSON.parse(await readFile(new URL('../worker/wrangler.jsonc', import.meta.url)));
   assert.deepEqual(config.triggers.crons, ['47 * * * *']);
-  assert.equal(config.vars.OPENWEATHER_ENABLED, 'false');
+  assert.equal(config.vars.OPENWEATHER_ENABLED, 'true');
   assert.equal((await worker.fetch(new Request('https://worker/api/refresh', { method: 'POST' }), env)).status, 405);
 });

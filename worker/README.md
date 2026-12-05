@@ -77,12 +77,21 @@ References: [GitHub schedule limitations](https://docs.github.com/en/actions/how
 
 This is a dedicated Cloudflare Worker on Nick's existing account. It leaves the GitHub Pages frontend in place. All weather requests use one SQLite-backed Durable Object named `openweather-account-v1`, which persists the account's rolling reservations and circuit-breaker state before upstream calls. Storage errors fail closed. A single object serializes state changes across all Worker instances/tabs/visitors; code restarts retain quota and cooldown state. Successful tile bytes are not persisted. The Worker is configured for the existing Free plan; no subscription upgrade was made.
 
+The runtime's `redirect:'manual'` rule also applies to `server/weather-tiles.mjs`,
+fixed December 4. `redirect:'error'` caused weather tiles to fail before contacting
+the provider. The gateway rejects 3xx responses and preserves the existing
+cooldown, quota and credential controls. Runtime verification with fake
+credentials and mocked upstream responses is in `docs/weather-request-controls.md`.
+Deployed December 4 as version `a7869025-4a3a-474d-aaf2-94e282cfd7d2`.
+Post-deploy health/status checks passed; OpenWeather was disabled at that point and the
+minute-47 resort refresh Cron remains registered.
+
 ## Public routes
 
 - GET `/health`: backend health/version, no upstream calls.
 - GET `/api/weather/status`: enabled/paused status, retry time and quota policy, no upstream calls.
 - GET `/api/weather/tiles/{layer}/{z}/{x}/{y}.png`: controlled tile path, requires the frontend Origin; returns 503 while paused.
-- CORS allows only `https://naugsco.github.io`. Arbitrary paths, origins, methods and tile coordinates are rejected. Origin is an integration boundary, not user authentication; the durable quota remains the upstream safety control.
+- CORS allows `https://snowscout.ski`, `https://www.snowscout.ski`, and `https://naugsco.github.io`. Arbitrary paths, origins, methods and tile coordinates are rejected. Origin is an integration boundary, not user authentication; the durable quota remains the upstream safety control.
 
 ## Deployment
 
@@ -92,7 +101,13 @@ The committed `js/weather-config.js` contains only the public gateway URL. Local
 
 ## Credentials and activation
 
-OPENWEATHER_ENABLED remains the string `false` in Wrangler vars. On Nov 6, Nick explicitly approved transferring the existing local OpenWeather credential to Cloudflare. OPENWEATHER_API_KEY was uploaded to the private Worker secret store and its presence verified by name only. Live status still reports enabled=false; no provider request was made.
+On December 4, Nick reported that the OpenWeather account was restored and
+authorized publishing/deployment. `OPENWEATHER_ENABLED` is now `true`, and
+`OPENWEATHER_CIRCUIT_RESET_ID` is `restored-20261204`. The existing
+`OPENWEATHER_API_KEY` remains in the private Worker secret store, installed with
+Nick's November 6 approval. Activation preserves the same durable account object,
+45/minute budget and provider cooldowns; resetting the auth hold adds a one-minute
+warmup. Activated Worker version: `4bb7d7d4-29b5-454b-9618-6631568d79a6`.
 
 For future credential updates, supply OPENWEATHER_API_KEY through Cloudflare's private Worker secret store. Never place it in Wrangler vars, frontend files, GitHub or logs. Keep OPENWEATHER_ENABLED=false until the provider account is restored. When ready, explicitly change it to true and deploy. Do not probe the blocked key to see whether it works.
 
@@ -100,4 +115,11 @@ Authentication failures persist across restarts. After fixing rejected credentia
 
 ## Verification
 
-Live `/health` and `/api/weather/status` verified; status reports enabled=false and persistentQuota=true. Automated tests exercise persistence across new gateway instances, failed storage, allowed/denied origins, worker routing, budget and provider errors using mocks. No successful real-key tile request is claimed while the service is intentionally paused.
+Live `/health` and `/api/weather/status` verified after activation; status reports
+enabled=true and persistentQuota=true. Real Clouds, Precipitation and Temperature
+tiles each returned HTTP 200 and nonempty PNGs through the gateway from the live
+site origin. Automated tests cover persistent quota/cooldowns, storage failures,
+origins, routing, browser pacing and provider errors. The browser admits at most
+40 OpenWeather tile attempts per rolling minute across this document's viewers;
+the durable backend still caps all visitors together at 45/minute. Large views
+and simultaneous layers load gradually. See `docs/weather-request-controls.md`.

@@ -3,13 +3,13 @@ import { test } from 'node:test';
 import { createWeatherLayers } from '../js/weather-layers.js';
 
 let fixtureIndex=0;
-function fixture(base = `/api/weather-test-${++fixtureIndex}`) {
+function fixture(base = `/api/weather-test-${++fixtureIndex}`, createLayers = createWeatherLayers) {
   const layers = [];
   const requests = [];
   const now = Math.floor(Date.now() / 1000);
   globalThis.Cesium = {
     UrlTemplateImageryProvider: class {
-      constructor(options) { Object.assign(this, options); this.errorEvent = { addEventListener(callback) { this.callback=callback; } }; this.requestImage=()=>Promise.resolve('test-image'); }
+      constructor(options) { Object.assign(this, options); this.errorEvent = { addEventListener(callback) { this.callback=callback; } }; this.requestImage=()=>{ this.requestCount=(this.requestCount || 0)+1; return this.defer ? undefined : Promise.resolve('test-image'); }; }
     },
     WebMercatorTilingScheme: class {},
     Credit: class {}
@@ -32,7 +32,7 @@ function fixture(base = `/api/weather-test-${++fixtureIndex}`) {
       layers.splice(index, 1);
     }
   } };
-  return { weather: createWeatherLayers(viewer,{weatherApiBase:base}), layers, requests };
+  return { weather: createLayers(viewer,{weatherApiBase:base}), layers, requests, viewer };
 }
 
 test('radar retains at most three layers while the whole observed timeline stays accessible', async () => {
@@ -112,4 +112,75 @@ test('unconfigured deployments never fetch a local key or direct OpenWeather til
   const f=fixture(); const w=createWeatherLayers({}, {weatherApiBase:null});
   await assert.rejects(w.addLayer('clouds'),/Direct OpenWeather access is disabled/);
   assert.equal(f.requests.length,0);w.destroy();f.weather.destroy();
+});
+
+test('OpenWeather layers and maps share a browser budget below the account limit',async t=>{
+  const base=`/api/paced-weather-${++fixtureIndex}`;
+  const a=fixture(base),b=fixture(base);
+  let now=Date.now();t.mock.method(Date,'now',()=>now);
+  await a.weather.addLayer('clouds');await b.weather.addLayer('temp');
+  const first=a.layers[0].provider,second=b.layers[0].provider;
+  for(let i=0;i<20;i++){
+    await first.requestImage(0,0,0);await second.requestImage(0,0,0);
+  }
+  assert.equal(first.requestImage(0,0,0),undefined);
+  assert.equal(second.requestImage(0,0,0),undefined);
+  assert.equal(first.requestCount+second.requestCount,40);
+  now+=59999;assert.equal(first.requestImage(0,0,0),undefined);
+  now+=1;assert.equal(await first.requestImage(0,0,0),'test-image');
+  second.defer=true;
+  for(let i=0;i<100;i++)assert.equal(second.requestImage(0,0,0),undefined);
+  for(let i=0;i<39;i++)await first.requestImage(0,0,0);
+  assert.equal(first.requestImage(0,0,0),undefined);
+  a.weather.destroy();b.weather.destroy();
+});
+
+test('radar uses larger tiles and shares a rolling request budget across maps', async t=>{
+  const {createWeatherLayers: createLayers}=await import('../js/weather-layers.js?radar-budget-test');
+  const a=fixture(undefined,createLayers), b=fixture(undefined,createLayers);
+  let now=Date.now();t.mock.method(Date,'now',()=>now);
+  await a.weather.addLayer('radar');await b.weather.addLayer('radar');
+  const first=a.layers[0].provider, second=b.layers[0].provider;
+  assert.match(first.url,/\/512\/\{z\}/);
+  assert.equal(first.tileWidth,512);assert.equal(first.tileHeight,512);
+  assert.ok(a.requests.every(url=>!url.includes('/512/')),'no extra validation tile');
+  for(let i=0;i<45;i++){
+    await first.requestImage(0,0,0);await second.requestImage(0,0,0);
+  }
+  assert.equal(first.requestImage(0,0,0),undefined);
+  assert.equal(second.requestImage(0,0,0),undefined);
+  assert.equal(first.requestCount+second.requestCount,90);
+  now+=59999;assert.equal(first.requestImage(0,0,0),undefined);
+  now+=1;assert.equal(await first.requestImage(0,0,0),'test-image');
+  // Cesium's own scheduler can defer a tile without making a request.
+  second.defer=true;
+  for(let i=0;i<100;i++)assert.equal(second.requestImage(0,0,0),undefined);
+  for(let i=0;i<89;i++)await first.requestImage(0,0,0);
+  assert.equal(first.requestImage(0,0,0),undefined);
+  a.weather.destroy();b.weather.destroy();
+});
+
+test('radar playback waits for visible tiles; provider failure stops playback without retries',async t=>{
+  const {createWeatherLayers: createLayers}=await import('../js/weather-layers.js?radar-errors-test');
+  const f=fixture(undefined,createLayers);
+  let now=Date.now();t.mock.method(Date,'now',()=>now);
+  let tick;t.mock.method(globalThis,'setInterval',callback=>{tick=callback;return 1;});
+  t.mock.method(globalThis,'clearInterval',()=>{});
+  await f.weather.addLayer('radar');
+  f.viewer.scene={globe:{tilesLoaded:false}};
+  f.weather.startRadarAnimation();tick();assert.equal(f.weather.getRadarFrameIndex(),12);
+  f.viewer.scene.globe.tilesLoaded=true;tick();assert.equal(f.weather.getRadarFrameIndex(),0);
+  await f.weather.addLayer('clouds');
+  let message;f.weather.setOnLayerError(value=>{message=value;});
+  const provider=f.layers.find(layer=>layer.provider.url.includes('rainviewer')).provider;
+  const error={retry:true};provider.errorEvent.callback(error);
+  assert.equal(error.retry,false);assert.equal(f.weather.isAnimating(),false);
+  assert.equal(f.weather.isLayerActive('radar'),false);
+  assert.equal(f.weather.isLayerActive('clouds'),true);
+  assert.match(message,/one minute/);
+  const before=f.requests.length;
+  await assert.rejects(f.weather.addLayer('radar'),/cooling down/);
+  assert.equal(f.requests.length,before);
+  now+=60000;await f.weather.addLayer('radar');assert.equal(f.weather.isLayerActive('radar'),true);
+  f.weather.destroy();
 });

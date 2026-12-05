@@ -32,7 +32,8 @@ export function createWeatherTileGateway({ key, enabled = false, fetchImpl = fet
       }
       let response;
       try {
-        response=await fetchImpl(`https://tile.openweathermap.org/map/${id}.png?appid=${encodeURIComponent(key)}`,{redirect:'error',signal:AbortSignal.timeout(8000)});
+        // Workers requires manual redirect handling; non-2xx responses below pause requests.
+        response=await fetchImpl(`https://tile.openweathermap.org/map/${id}.png?appid=${encodeURIComponent(key)}`,{redirect:'manual',signal:AbortSignal.timeout(8000)});
       }catch{
         state.blockedUntil=Math.max(state.blockedUntil,now()+60000); state.pausedMessage='Weather provider could not connect. Requests paused for a minute.';
         if(persist && !await save())return failure(503,state.pausedMessage);

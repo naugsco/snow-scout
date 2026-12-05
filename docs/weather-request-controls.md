@@ -37,3 +37,52 @@ Browser: opening the globe and selecting Clouds showed the paused-service messag
 Supersedes the local-only deployment boundary above: Cloudflare Worker `snow-scout-weather` is live at https://snow-scout-weather.nick-naugle.workers.dev . The GitHub Pages client is configured to use its `/api/weather` path. Production uses the fixed SQLite Durable Object `openweather-account-v1`, storing rolling request reservations before upstream calls and persisting quota/auth cooldowns. Worker instances share this account object. Storage failure stops requests. CORS accepts the existing GitHub Pages origin; no local-server security restrictions were removed.
 
 OPENWEATHER_ENABLED remains false. No subscription upgrade was made. Automatic approval review rejected importing the local API key into Cloudflare without specific user approval; the backend was deployed without a credential. This does not prevent the backend/status route or frontend connection from working. Full credential/activation/reset instructions are in worker/README.md. Actual OpenWeather tile requests remain untested until account restoration and explicit activation.
+
+## Overlay recovery — December 4, 2026
+
+Nick reported the OpenWeather account restored and approved publishing and
+deployment. `OPENWEATHER_ENABLED=true` and reset ID `restored-20261204` activate
+the existing private credential after a one-minute warmup. The same durable
+account object preserves its 45/minute budget and provider cooldowns.
+
+The tile gateway also used `redirect:'error'`, which the Workers runtime rejects
+before making a request. It now uses `redirect:'manual'` and rejects every
+non-success response without following redirects. A local workerd check with
+fake credentials and mocked outbound responses reproduced the old failure with
+zero upstream calls, then verified image success and refusal of 301/302/303/307/308
+responses. The installed workerd supports compatibility dates through September
+22, so this check used `2026-09-22`; production remains on `2026-11-06`.
+
+RainViewer is independent. Live static radar loaded, but playback exceeded its
+rate limit: a failed tile returned HTTP 429, `Retry-After:60`, and usage 1052 in
+the current minute. Missing CORS headers on that error made the browser report
+a CORS failure. Radar now uses 512px tiles, limits tile attempts to 90 per rolling
+minute shared across this document's viewers, and waits for visible globe tiles
+to finish loading before advancing playback. Cesium scheduler deferrals release
+their reservation. A provider error stops radar playback and removes that radar
+layer, disables retries, and requires an explicit retry after a minute. Radar
+metadata bypasses the browser cache; the extra world-tile validation probe is
+removed. The existing three-frame imagery-layer cache stays bounded.
+
+Playback can pause while tiles wait for the budget. Separate tabs/devices using
+the same public IP are outside this document's limiter. RainViewer documents a
+100/IP/minute allowance; the observed endpoint currently advertised 500.
+Reference: https://www.rainviewer.com/api/transition-faq.html.
+
+Verification: 162 Node tests and 20 Python tests passed, public packaging and
+Worker dry-run succeeded. In the packaged browser preview, radar frames advanced
+for several minutes without the original tile/CORS errors. After activation,
+real Clouds, Precipitation and Temperature tiles each returned HTTP 200 with a
+nonempty PNG through the production gateway from the live site origin.
+
+The activated Worker version is `4bb7d7d4-29b5-454b-9618-6631568d79a6`.
+Live status reports enabled=true and persistentQuota=true. Opening Clouds on
+the unpaced globe immediately exceeded the gateway's 45/minute allowance,
+causing local HTTP 429 responses and the browser's stop-on-error hold. The
+browser now shares a smaller 40/minute request budget across OpenWeather layers
+and viewers using the gateway. Excess tiles defer through Cesium and resume when
+capacity returns; scheduler deferrals release their reservation. Provider errors
+still stop requests. Browser verification with the real gateway held Clouds
+active at 40 requests without that failure. Tiles load gradually, especially for
+multiple simultaneous layers; other users/tabs remain outside this document
+budget and are governed by the durable account limit.

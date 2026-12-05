@@ -52,7 +52,7 @@ export function bindWeatherControls(weather, root = document, onChange = () => {
       const active = [...getActiveLayerIds()];
       weatherStatus.textContent = isLayerActive('radar')
         ? 'Observed radar · Regional resolution, not trail-level snowfall. Coverage varies by region.'
-        : active.length ? `${active.map((layer) => labels[layer]).join(', ')} overlay. Adjust opacity to compare with terrain.` : 'Choose a weather layer. Coverage varies by region.';
+        : active.length ? `${active.map((layer) => labels[layer]).join(', ')} overlay. Tiles load gradually. Adjust opacity to compare with terrain.` : 'Choose a weather layer. Coverage varies by region.';
     } catch (error) { reportWeatherError(error.message); }
     finally { button.disabled = false; updateWeatherUI(); }
   }

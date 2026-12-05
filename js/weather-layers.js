@@ -1,7 +1,19 @@
 import { WEATHER_CONFIG } from './weather-config.js?v=20261106-weather-backend';
 const weatherChannels = new Map();
+// RainViewer's public allowance is 100 requests/IP/minute. Share a smaller
+// document budget across both maps, leaving room for metadata requests.
+const radarRequestStarts = [];
+let radarBlockedUntil = 0;
+function reserveTileRequest(starts, limit, blockedUntil = 0) {
+  const now = Date.now();
+  while (starts.length && starts[0] <= now - 60000) starts.shift();
+  if (now < blockedUntil || starts.length >= limit) return null;
+  const reservation = { time: now };
+  starts.push(reservation.time);
+  return reservation;
+}
 function weatherChannel(base) {
-  if (!weatherChannels.has(base)) weatherChannels.set(base,{paused:false,listeners:new Set()});
+  if (!weatherChannels.has(base)) weatherChannels.set(base,{paused:false,listeners:new Set(),starts:[]});
   return weatherChannels.get(base);
 }
 export function createWeatherLayers(viewer, { weatherApiBase = WEATHER_CONFIG.apiBase } = {}) {
@@ -51,7 +63,7 @@ export function createWeatherLayers(viewer, { weatherApiBase = WEATHER_CONFIG.ap
   // RainViewer radar
   // ============================================================
   async function fetchRadarFrames() {
-    const res = await fetch('https://api.rainviewer.com/public/weather-maps.json');
+    const res = await fetch('https://api.rainviewer.com/public/weather-maps.json', { cache: 'no-store' });
     if (!res.ok) throw new Error(`Radar is unavailable (HTTP ${res.status}).`);
     const data = await res.json();
     if (!data.host || !Array.isArray(data.radar?.past) || !data.radar.past.length) throw new Error('Radar returned no observed frames.');
@@ -66,14 +78,26 @@ export function createWeatherLayers(viewer, { weatherApiBase = WEATHER_CONFIG.ap
 
   function createRadarProvider(frame) {
     // color 6 = universal blue, smooth 1, snow 1
-    const url = `${radarHost}${frame.path}/256/{z}/{x}/{y}/6/1_1.png`;
-    return new Cesium.UrlTemplateImageryProvider({
+    const url = `${radarHost}${frame.path}/512/{z}/{x}/{y}/6/1_1.png`;
+    const provider = new Cesium.UrlTemplateImageryProvider({
       url,
+      tileWidth: 512,
+      tileHeight: 512,
       tilingScheme: new Cesium.WebMercatorTilingScheme(),
       minimumLevel: 0,
       maximumLevel: 7,
       credit: new Cesium.Credit('<a href="https://www.rainviewer.com" target="_blank">RainViewer</a>')
     });
+    const requestImage = provider.requestImage.bind(provider);
+    provider.requestImage = (...args) => {
+      if (disposed) return undefined;
+      const reservation = reserveTileRequest(radarRequestStarts, 90, radarBlockedUntil);
+      if (!reservation) return undefined; // Cesium defers throttled tiles.
+      const image = requestImage(...args);
+      if (image === undefined) radarRequestStarts.splice(radarRequestStarts.lastIndexOf(reservation.time), 1);
+      return image;
+    };
+    return provider;
   }
 
   /**
@@ -118,18 +142,16 @@ export function createWeatherLayers(viewer, { weatherApiBase = WEATHER_CONFIG.ap
     const originalRequestImage=provider.requestImage.bind(provider);
     provider.requestImage=(...args)=> {
       if(disposed || channel.paused) return undefined;
-      return originalRequestImage(...args);
+      // Pace all layers/viewers below the gateway's 45/minute account budget.
+      // Returning undefined lets Cesium request this tile when capacity returns.
+      const reservation = reserveTileRequest(channel.starts, 40);
+      if (!reservation) return undefined;
+      const image = originalRequestImage(...args);
+      if (image === undefined) channel.starts.splice(channel.starts.lastIndexOf(reservation.time), 1);
+      return image;
     };
     owmProviderCache.set(layer, provider);
     return provider;
-  }
-
-  async function verifyTile(url, label) {
-    let response;
-    try { response = await fetch(url); }
-    catch { throw new Error(`${label} could not connect to its weather provider. Please retry.`); }
-    if (!response.ok) throw new Error(`${label} is unavailable (HTTP ${response.status}). Check the provider configuration.`);
-    if (!response.headers.get('content-type')?.includes('image/')) throw new Error(`${label} returned an invalid weather tile.`);
   }
 
   function observeProvider(provider, label, controlled = false) {
@@ -142,6 +164,14 @@ export function createWeatherLayers(viewer, { weatherApiBase = WEATHER_CONFIG.ap
         return;
       }
       if (disposed) return;
+      if (label === 'Radar') {
+        if (error) error.retry = false;
+        radarBlockedUntil = Date.now() + 60000;
+        removeLayer('radar');
+        onLayerError?.('Radar tile requests stopped after a provider error. Wait one minute, then reopen Radar.');
+        onFrameChange?.();
+        return;
+      }
       onLayerError?.(`${label} could not load a map tile. Try again or check the provider configuration.`);
     });
   }
@@ -238,10 +268,11 @@ export function createWeatherLayers(viewer, { weatherApiBase = WEATHER_CONFIG.ap
     if (pendingLayers.has(id)) return pendingLayers.get(id);
     const task = (async () => {
       if (id === 'radar') {
+        if (Date.now() < radarBlockedUntil) throw new Error('Radar is cooling down after a provider error. Wait one minute, then retry.');
         if (!radarFrames.length || Date.now() / 1000 - radarFrames[radarFrames.length - 1].time > 900) await fetchRadarFrames();
         const latest = radarFrames[radarFrames.length - 1];
         if (Date.now() / 1000 - latest.time > 1800) throw new Error('Radar observations are more than 30 minutes old. Please retry later.');
-        await verifyTile(`${radarHost}${latest.path}/256/0/0/0/6/1_1.png`, 'Radar');
+        // The imagery provider validates tiles; a separate probe adds traffic.
         if (disposed) return;
         buildRadarLayerCache();
         radarFrameIndex = radarFrames.length - 1;
@@ -315,6 +346,9 @@ export function createWeatherLayers(viewer, { weatherApiBase = WEATHER_CONFIG.ap
     if (radarAnimTimer) return;
     if (!radarLayers.length) return;
     radarAnimTimer = setInterval(() => {
+      // Let the visible frame finish loading, including budget-deferred tiles,
+      // before advancing; otherwise playback repeatedly discards pending work.
+      if (viewer.scene?.globe?.tilesLoaded === false) return;
       const next = (radarFrameIndex + 1) % radarFrames.length;
       showRadarFrame(next);
     }, intervalMs);

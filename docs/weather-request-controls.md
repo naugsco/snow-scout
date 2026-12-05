@@ -87,3 +87,11 @@ that burst. Excess tiles defer through Cesium; the scheduler's own deferrals do
 not consume the next request slot. Provider errors still stop requests. Tiles
 load gradually, especially for multiple simultaneous layers; other users/tabs
 remain outside this document budget and are governed by the durable account limit.
+
+The complete globe Clouds layer loaded with 109 successful tile requests and no
+overlay error under even spacing. On the deployed mountain page, Clouds,
+Precipitation and Temperature remained active with every observed gateway tile
+returning HTTP 200. Its weather launcher overlapped Radar while the panel was
+open; the mountain stylesheet now hides that launcher until the panel closes.
+Normal clicks then activated all four overlays, including Radar, without an
+overlay error. The panel's close control restores the launcher.

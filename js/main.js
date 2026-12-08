@@ -24,6 +24,9 @@ import { toggleCompareResort, refreshComparison } from './comparison.js?v=202611
 import { createWeatherLayers } from './weather-layers.js?v=20261204-buffered-weather';
 import { bindWeatherControls } from './weather-controls.js?v=20261204-buffered-weather';
 import { mountainUrl } from './mountain-config.js?v=20261021-sources-verified';
+import { createUsageTally, bindUsageTracking, resortSlug } from './usage.js?v=20261208-usage2';
+const usage = createUsageTally((url, body) => navigator.sendBeacon(url, body));
+bindUsageTracking(usage);
 const weather = createWeatherLayers(viewer);
 const { isLayerActive, stopRadarAnimation } = weather;
 const { changeLayer, updateWeatherUI, reportWeatherError } = bindWeatherControls(weather);
@@ -52,6 +55,7 @@ const syncHash = () => updateHash(state, resorts);
 const visibleIds = () => new Set(filteredResorts().map((resort) => resort.id));
 
 function focusResort(resort, { fly = !mapDialog.hidden } = {}) {
+  usage.count('resort', resortSlug(resort));
   if (fly && !mapDialog.hidden && !matchMedia('(max-width: 767px)').matches) {
     location.assign(`${mountainUrl(resort)}&fly=1`);
     return;
@@ -95,8 +99,8 @@ function applyFilters() {
   renderDetailPanel();
   syncHash();
 }
-function selectPassFilter(id) { state.passFilter = id; state.showAllResorts = false; applyFilters(); }
-function selectRegionFilter(id) { state.regionFilter = id; state.showAllResorts = false; applyFilters(); }
+function selectPassFilter(id) { usage.count('pass', id); state.passFilter = id; state.showAllResorts = false; applyFilters(); }
+function selectRegionFilter(id) { usage.count('region', id); state.regionFilter = id; state.showAllResorts = false; applyFilters(); }
 bindTVMode({ render: renderDashboard, hidePreview: hideHeatmapPreview });
 bindOutboundClicks();
 setOnResortClick(focusResort);
@@ -121,6 +125,7 @@ function centerActiveMetric() {
 }
 
 function selectMetric(id) {
+  usage.count('sort', id);
   state.sortMode = id;
   state.showAllResorts = false;
   renderDashboard();
@@ -222,6 +227,7 @@ function updateTravelPreview() {
   root.querySelector('button').addEventListener('click', () => {
     if (!previewTravelResort) return;
     focusResort(previewTravelResort, { fly: false });
+    usage.count('tab', 'travel');
     setActiveTab('travel'); syncHash();
     document.querySelector('[data-tab="travel"]').focus();
   });
@@ -252,7 +258,7 @@ document.getElementById('heatmap-preview').addEventListener('preview-ready', (ev
 document.getElementById('detail-favorite').addEventListener('click', () => { toggleFavorite(state.selectedId); renderDashboard(); renderDetailPanel(); });
 document.getElementById('detail-close').addEventListener('click', closeDetails);
 document.getElementById('detail-overlay').addEventListener('click', (event) => { if (event.target === event.currentTarget) closeDetails(); });
-document.querySelectorAll('.tab-btn').forEach((button) => button.addEventListener('click', () => { setActiveTab(button.dataset.tab); syncHash(); }));
+document.querySelectorAll('.tab-btn').forEach((button) => button.addEventListener('click', () => { usage.count('tab', button.dataset.tab); setActiveTab(button.dataset.tab); syncHash(); }));
 
 function mapAnimation() {
   if (mapDialog.hidden) return;

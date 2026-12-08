@@ -92,6 +92,24 @@ minute-47 resort refresh Cron remains registered.
 - GET `/api/weather/status`: enabled/paused status, retry time and quota policy, no upstream calls.
 - GET `/api/weather/tiles/{layer}/{z}/{x}/{y}.png`: controlled tile path, requires the frontend Origin; returns 503 while paused.
 - CORS allows `https://snowscout.ski`, `https://www.snowscout.ski`, and `https://naugsco.github.io`. Arbitrary paths, origins, methods and tile coordinates are rejected. Origin is an integration boundary, not user authentication; the durable quota remains the upstream safety control.
+- POST `/api/clicks` and `/api/usage`, from the site's Origin only; GET `/api/clicks/summary` and `/api/usage/summary?days=N` with `Authorization: Bearer <CLICK_STATS_TOKEN>`.
+
+## Site usage counter
+
+`usage.mjs` (Durable Object `UsageCounter`, migration v3, object name `usage-v1`) keeps
+counts per UTC day of the events in `js/usage-events.js`: resorts opened, resort tabs,
+region/pass/metric filters, searches (count only, never the text), trip-planning steps,
+weather layers and tools. The page (`js/usage.js`) adds counts up and sends one batch with
+`sendBeacon` when the visitor hides or leaves it, so a visit costs about one request. A
+batch holding any word not in `usage-events.js` is refused whole, so **deploy the Worker
+before publishing a site change that adds a new word**. No IP address, cookie, user agent,
+URL or visitor id is stored. The counter allows at most 5,000 batches per UTC day, which
+limits what forged requests could add. The summary
+uses the same read-only token as the click summary. The Snow Scout dashboard
+(`~/Sites/snowscout-dashboard`) reads it. Deployed December 8, 2026 (UTC) as version
+`99034174-3bf6-4b55-8384-293a35a755a6` (`/health` version `20261208-usage`), before the site change.
+The live checks passed: an invalid batch from the site Origin got 400 from the Durable Object, another
+Origin got 403, and the summary needs the token.
 
 ## Deployment
 

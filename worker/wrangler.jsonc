@@ -10,7 +10,7 @@
     "OPENWEATHER_ENABLED": "true",
     "OPENWEATHER_CIRCUIT_RESET_ID": "restored-20261204"
   },
-  "durable_objects": {"bindings": [{"name": "WEATHER_ACCOUNT", "class_name": "WeatherAccount"}, {"name": "CLICK_COUNTER", "class_name": "ClickCounter"}]},
-  "migrations": [{"tag": "v1", "new_sqlite_classes": ["WeatherAccount"]}, {"tag": "v2", "new_sqlite_classes": ["ClickCounter"]}],
+  "durable_objects": {"bindings": [{"name": "WEATHER_ACCOUNT", "class_name": "WeatherAccount"}, {"name": "CLICK_COUNTER", "class_name": "ClickCounter"}, {"name": "USAGE_COUNTER", "class_name": "UsageCounter"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["WeatherAccount"]}, {"tag": "v2", "new_sqlite_classes": ["ClickCounter"]}, {"tag": "v3", "new_sqlite_classes": ["UsageCounter"]}],
   "observability": {"enabled": false}
 }

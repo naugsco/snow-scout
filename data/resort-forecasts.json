@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T13:49:21.232Z",
+  "generatedAt": "2026-12-18T13:54:03.971Z",
   "summary": {
     "ok": 105,
     "error": 0,
@@ -173,7 +173,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:05.289Z",
+      "updatedAt": "2026-12-18T13:52:32.207Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -357,7 +357,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:06.025Z",
+      "updatedAt": "2026-12-18T13:52:32.988Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -541,7 +541,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:06.751Z",
+      "updatedAt": "2026-12-18T13:52:34.115Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -725,7 +725,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:07.475Z",
+      "updatedAt": "2026-12-18T13:52:34.802Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -909,7 +909,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:08.195Z",
+      "updatedAt": "2026-12-18T13:52:35.494Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -1093,7 +1093,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:08.917Z",
+      "updatedAt": "2026-12-18T13:52:36.681Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -1278,7 +1278,7 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:48:09.644Z",
+      "updatedAt": "2026-12-18T13:52:37.630Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -1463,7 +1463,7 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:48:10.365Z",
+      "updatedAt": "2026-12-18T13:52:38.317Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -1648,7 +1648,7 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:48:11.085Z",
+      "updatedAt": "2026-12-18T13:52:39.085Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -1677,10 +1677,10 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=44.5287&longitude=-72.7904&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 1.93,
+      "forecast72h": 2.67,
       "dailySnowfall": [
-        0.41,
-        0.11,
+        0.33,
+        0.94,
         0.61,
         1.05,
         0,
@@ -1727,14 +1727,14 @@
           0,
           0,
           0,
-          0.11023622047244096,
-          0.19291338582677164,
-          0,
-          0,
           0,
           0.11023622047244096,
+          0.11023622047244096,
+          0.11023622047244096,
           0,
-          0
+          0,
+          0,
+          0.3858267716535433
         ]
       },
       "snowPreservation": {
@@ -1765,7 +1765,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.4,
+          "rainMm": 1.5,
           "minTempF": 12.2,
           "maxTempF": 29.6,
           "windMph": 15.3,
@@ -1812,7 +1812,7 @@
       ],
       "weatherCodes": [
         73,
-        73,
+        75,
         73,
         85,
         3,
@@ -1830,7 +1830,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:11.804Z",
+      "updatedAt": "2026-12-18T13:52:39.771Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -1913,8 +1913,8 @@
           0,
           0,
           0,
-          0.11023622047244096,
           0,
+          0.11023622047244096,
           0,
           0
         ]
@@ -1947,7 +1947,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.4,
+          "rainMm": 0.8,
           "minTempF": 12.8,
           "maxTempF": 29.2,
           "windMph": 16.3,
@@ -2012,7 +2012,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:12.529Z",
+      "updatedAt": "2026-12-18T13:52:40.486Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -2194,7 +2194,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:13.253Z",
+      "updatedAt": "2026-12-18T13:52:41.173Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -2223,11 +2223,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=47.7392&longitude=-121.0911&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 19.57,
+      "forecast72h": 16.84,
       "dailySnowfall": [
-        15.65,
-        3.94,
-        1.71,
+        11.27,
+        5.29,
+        2.01,
         0.11,
         0,
         0,
@@ -2267,23 +2267,23 @@
         "hourlySnowfallInches": [
           0,
           0,
-          1.1023622047244093,
-          1.18503937007874,
+          0.3031496062992126,
+          0.11023622047244096,
+          0.9921259842519685,
+          0.7992125984251968,
           0.19291338582677164,
-          0.6889763779527559,
-          0.8818897637795277,
-          0.49606299212598426,
-          0.6062992125984252,
-          0.7992125984251968,
-          0.49606299212598426,
-          0,
-          0.7992125984251968,
-          1.1023622047244093,
+          0.19291338582677164,
+          0.3031496062992126,
+          0.19291338582677164,
           0.3858267716535433,
-          1.7913385826771653,
-          2.590551181102362,
+          0,
+          0.8818897637795277,
+          1.18503937007874,
+          1.5984251968503935,
+          0.9921259842519685,
           0.6889763779527559,
-          0.6062992125984252
+          0.6062992125984252,
+          0.3858267716535433
         ]
       },
       "snowPreservation": {
@@ -2304,7 +2304,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 1.9,
+          "rainMm": 13.1,
           "minTempF": 28.8,
           "maxTempF": 34.9,
           "windMph": 20,
@@ -2314,7 +2314,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.1,
+          "rainMm": 25.4,
           "minTempF": 8.5,
           "maxTempF": 32.7,
           "windMph": 21.3,
@@ -2379,7 +2379,7 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:48:13.973Z",
+      "updatedAt": "2026-12-18T13:52:41.865Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -2408,11 +2408,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=50.0693&longitude=-122.9462&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime&elevation=1850",
-      "forecast72h": 5.46,
+      "forecast72h": 6.89,
       "dailySnowfall": [
-        4.69,
-        3.28,
-        0,
+        6.48,
+        2.04,
+        0.19,
         0,
         0,
         0,
@@ -2450,24 +2450,24 @@
         "date": "2026-12-18",
         "start": "2026-12-18T13:00:00.000Z",
         "hourlySnowfallInches": [
-          0.19291338582677164,
           0,
+          0,
+          0.49606299212598426,
+          0.6889763779527559,
+          1.1023622047244093,
+          0.6062992125984252,
+          0.11023622047244096,
+          0.11023622047244096,
           0.3031496062992126,
           0.19291338582677164,
           0.11023622047244096,
-          0.3031496062992126,
           0.11023622047244096,
           0.11023622047244096,
-          0.11023622047244096,
-          0.11023622047244096,
-          0.11023622047244096,
-          0.19291338582677164,
-          0.11023622047244096,
-          0.11023622047244096,
-          0,
+          0.49606299212598426,
           0,
           0.11023622047244096,
-          0
+          0.11023622047244096,
+          0.19291338582677164
         ]
       },
       "snowPreservation": {
@@ -2476,10 +2476,10 @@
         "hours": 336,
         "windowStart": "2026-12-04T13:00:00.000Z",
         "asOf": "2026-12-18T13:00:00.000Z",
-        "snowfallInches": 30.6732,
-        "creditInches": 4.0466,
+        "snowfallInches": 29.9843,
+        "creditInches": 1.1871,
         "lastSnowAt": "2026-12-18T13:00:00.000Z",
-        "rainSinceFirstSnowMm": 20,
+        "rainSinceFirstSnowMm": 22.5,
         "warmHoursSinceFirstSnow": 0,
         "aboveFreezingDegreeHoursC": 0,
         "possibleCrustInOlderLayers": true
@@ -2488,7 +2488,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0.6,
+          "rainMm": 3.1,
           "minTempF": 16.8,
           "maxTempF": 26.8,
           "windMph": 24.5,
@@ -2498,7 +2498,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 9.8,
           "minTempF": -5.1,
           "maxTempF": 20.3,
           "windMph": 16.3,
@@ -2563,13 +2563,13 @@
       ],
       "timezone": "America/Vancouver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:14.700Z",
+      "updatedAt": "2026-12-18T13:52:42.553Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
-        "snow24h": 7.17,
-        "snow48h": 8.49,
-        "snow72h": 8.49,
+        "snow24h": 6.48,
+        "snow48h": 7.8,
+        "snow72h": 7.8,
         "daysSinceSnow": 0,
         "tempF": 20.8,
         "baseDepth": 30.31
@@ -2746,7 +2746,7 @@
       ],
       "timezone": "America/Chicago",
       "utcOffsetSeconds": -21600,
-      "updatedAt": "2026-12-18T13:48:15.424Z",
+      "updatedAt": "2026-12-18T13:52:43.682Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -2775,11 +2775,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=42.5400&longitude=-83.8092&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 0.4,
+      "forecast72h": 0.22,
       "dailySnowfall": [
-        0.11,
-        0.19,
-        0.09,
+        0,
+        0.22,
+        0,
         0,
         0,
         0,
@@ -2827,7 +2827,7 @@
           0,
           0,
           0,
-          0.11023622047244096,
+          0,
           0,
           0,
           0,
@@ -2863,7 +2863,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.08,
+          "rainMm": 1.23,
           "minTempF": 17,
           "maxTempF": 35.5,
           "windMph": 15.5,
@@ -2909,9 +2909,9 @@
         30.3
       ],
       "weatherCodes": [
+        51,
         73,
-        73,
-        73,
+        53,
         3,
         61,
         53,
@@ -2928,7 +2928,7 @@
       ],
       "timezone": "America/Detroit",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:16.149Z",
+      "updatedAt": "2026-12-18T13:52:44.368Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -3111,7 +3111,7 @@
       ],
       "timezone": "America/Chicago",
       "utcOffsetSeconds": -21600,
-      "updatedAt": "2026-12-18T13:48:16.874Z",
+      "updatedAt": "2026-12-18T13:52:45.075Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -3140,11 +3140,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=44.0759&longitude=-71.2358&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 0.11,
+      "forecast72h": 0.08,
       "dailySnowfall": [
         0,
         0,
-        0.11,
+        0.07,
         0,
         0,
         0,
@@ -3293,7 +3293,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:17.594Z",
+      "updatedAt": "2026-12-18T13:52:46.064Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -3322,11 +3322,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=44.2579&longitude=-71.2325&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 0.83,
+      "forecast72h": 0.98,
       "dailySnowfall": [
         0.11,
-        0,
-        0.58,
+        0.19,
+        0.54,
         0.85,
         0,
         0,
@@ -3376,8 +3376,8 @@
           0,
           0,
           0,
-          0.11023622047244096,
           0,
+          0.11023622047244096,
           0,
           0
         ]
@@ -3410,7 +3410,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.1,
+          "rainMm": 0.5,
           "minTempF": 12.6,
           "maxTempF": 28.7,
           "windMph": 17.2,
@@ -3457,7 +3457,7 @@
       ],
       "weatherCodes": [
         73,
-        3,
+        73,
         73,
         85,
         3,
@@ -3475,7 +3475,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:18.315Z",
+      "updatedAt": "2026-12-18T13:52:46.753Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -3657,7 +3657,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:19.037Z",
+      "updatedAt": "2026-12-18T13:52:48.341Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -3839,7 +3839,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:19.761Z",
+      "updatedAt": "2026-12-18T13:52:49.027Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -3868,9 +3868,9 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=42.9608&longitude=-72.9105&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 0.85,
+      "forecast72h": 1.1,
       "dailySnowfall": [
-        0,
+        0.25,
         0,
         0.03,
         0.91,
@@ -3919,9 +3919,9 @@
           0,
           0,
           0,
-          0,
-          0,
-          0,
+          0.11023622047244096,
+          0.02755905511811024,
+          0.11023622047244096,
           0,
           0,
           0,
@@ -4002,7 +4002,7 @@
         18
       ],
       "weatherCodes": [
-        45,
+        73,
         45,
         71,
         85,
@@ -4021,7 +4021,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:20.485Z",
+      "updatedAt": "2026-12-18T13:52:50.318Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -4203,7 +4203,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:21.210Z",
+      "updatedAt": "2026-12-18T13:52:51.003Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -4385,7 +4385,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:21.938Z",
+      "updatedAt": "2026-12-18T13:52:51.688Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -4567,7 +4567,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:22.658Z",
+      "updatedAt": "2026-12-18T13:52:52.409Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -4749,7 +4749,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:23.379Z",
+      "updatedAt": "2026-12-18T13:52:53.138Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -4778,10 +4778,10 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=40.0241&longitude=-79.3039&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 1.54,
+      "forecast72h": 0.3,
       "dailySnowfall": [
-        1.43,
-        0.11,
+        0.3,
+        0,
         0,
         0,
         0,
@@ -4821,19 +4821,19 @@
         "start": "2026-12-18T13:00:00.000Z",
         "hourlySnowfallInches": [
           0,
-          0.11023622047244096,
-          0,
-          0.11023622047244096,
-          0,
-          0.6062992125984252,
-          0,
-          0,
-          0,
           0,
           0,
           0,
           0.11023622047244096,
-          0.49606299212598426,
+          0,
+          0.19291338582677164,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0
         ]
@@ -4856,7 +4856,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 3,
           "minTempF": 21.3,
           "maxTempF": 32.5,
           "windMph": 13.1,
@@ -4866,7 +4866,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 5.6,
           "minTempF": 21.1,
           "maxTempF": 35,
           "windMph": 13.1,
@@ -4912,8 +4912,8 @@
         20.5
       ],
       "weatherCodes": [
-        75,
         73,
+        51,
         3,
         3,
         53,
@@ -4931,7 +4931,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:24.102Z",
+      "updatedAt": "2026-12-18T13:52:54.875Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -4960,10 +4960,10 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=40.0584&longitude=-79.2506&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 2.04,
+      "forecast72h": 0.19,
       "dailySnowfall": [
-        1.93,
-        0.11,
+        0.19,
+        0,
         0,
         0,
         0,
@@ -5003,19 +5003,19 @@
         "start": "2026-12-18T13:00:00.000Z",
         "hourlySnowfallInches": [
           0,
-          0.6062992125984252,
-          0.11023622047244096,
-          0.11023622047244096,
           0,
-          0.6062992125984252,
           0,
+          0,
+          0.19291338582677164,
           0,
           0,
           0,
           0,
           0,
-          0.3858267716535433,
-          0.11023622047244096,
+          0,
+          0,
+          0,
+          0,
           0,
           0
         ]
@@ -5038,7 +5038,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0.4,
+          "rainMm": 5.6,
           "minTempF": 22.1,
           "maxTempF": 33.5,
           "windMph": 12.7,
@@ -5048,7 +5048,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.4,
+          "rainMm": 7.8,
           "minTempF": 21.6,
           "maxTempF": 35,
           "windMph": 15.7,
@@ -5094,8 +5094,8 @@
         22.8
       ],
       "weatherCodes": [
-        75,
         73,
+        51,
         3,
         3,
         53,
@@ -5113,7 +5113,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:24.826Z",
+      "updatedAt": "2026-12-18T13:52:55.561Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -5142,9 +5142,9 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=40.1664&longitude=-79.1684&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 0.72,
+      "forecast72h": 0.11,
       "dailySnowfall": [
-        0.72,
+        0.11,
         0,
         0,
         0,
@@ -5186,10 +5186,10 @@
         "hourlySnowfallInches": [
           0,
           0,
-          0.6062992125984252,
+          0,
+          0,
+          0,
           0.11023622047244096,
-          0,
-          0,
           0,
           0,
           0,
@@ -5220,7 +5220,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0.4,
+          "rainMm": 3,
           "minTempF": 22.8,
           "maxTempF": 33.2,
           "windMph": 14.4,
@@ -5230,7 +5230,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 2.6,
           "minTempF": 22.8,
           "maxTempF": 36.1,
           "windMph": 14.4,
@@ -5276,7 +5276,7 @@
         22.9
       ],
       "weatherCodes": [
-        75,
+        73,
         3,
         3,
         3,
@@ -5295,7 +5295,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:25.547Z",
+      "updatedAt": "2026-12-18T13:52:56.271Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -5485,7 +5485,7 @@
       ],
       "timezone": "Australia/Sydney",
       "utcOffsetSeconds": 39600,
-      "updatedAt": "2026-12-18T13:48:26.271Z",
+      "updatedAt": "2026-12-18T13:52:56.983Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -5675,7 +5675,7 @@
       ],
       "timezone": "Australia/Melbourne",
       "utcOffsetSeconds": 39600,
-      "updatedAt": "2026-12-18T13:48:26.994Z",
+      "updatedAt": "2026-12-18T13:52:57.768Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -5865,7 +5865,7 @@
       ],
       "timezone": "Australia/Melbourne",
       "utcOffsetSeconds": 39600,
-      "updatedAt": "2026-12-18T13:48:27.718Z",
+      "updatedAt": "2026-12-18T13:52:58.460Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -6033,7 +6033,7 @@
       ],
       "timezone": "Asia/Tokyo",
       "utcOffsetSeconds": 32400,
-      "updatedAt": "2026-12-18T13:48:28.440Z",
+      "updatedAt": "2026-12-18T13:52:59.363Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -6201,7 +6201,7 @@
       ],
       "timezone": "Asia/Tokyo",
       "utcOffsetSeconds": 32400,
-      "updatedAt": "2026-12-18T13:48:29.161Z",
+      "updatedAt": "2026-12-18T13:53:02.347Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -6377,7 +6377,7 @@
       ],
       "timezone": "Europe/Zurich",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:48:29.896Z",
+      "updatedAt": "2026-12-18T13:53:03.173Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -6553,7 +6553,7 @@
       ],
       "timezone": "Europe/Zurich",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:48:30.630Z",
+      "updatedAt": "2026-12-18T13:53:03.902Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -6729,7 +6729,7 @@
       ],
       "timezone": "Europe/Zurich",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:48:31.363Z",
+      "updatedAt": "2026-12-18T13:53:04.620Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -6905,7 +6905,7 @@
       ],
       "timezone": "Europe/Paris",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:48:32.094Z",
+      "updatedAt": "2026-12-18T13:53:05.702Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -7081,7 +7081,7 @@
       ],
       "timezone": "Europe/Paris",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:48:32.826Z",
+      "updatedAt": "2026-12-18T13:53:06.460Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -7257,7 +7257,7 @@
       ],
       "timezone": "Europe/Paris",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:48:33.563Z",
+      "updatedAt": "2026-12-18T13:53:07.342Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -7433,7 +7433,7 @@
       ],
       "timezone": "Europe/Paris",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:48:34.295Z",
+      "updatedAt": "2026-12-18T13:53:09.222Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -7617,7 +7617,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:35.018Z",
+      "updatedAt": "2026-12-18T13:53:11.086Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -7801,7 +7801,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:35.745Z",
+      "updatedAt": "2026-12-18T13:53:12.953Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -7985,7 +7985,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:36.468Z",
+      "updatedAt": "2026-12-18T13:53:18.666Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -8169,7 +8169,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:37.190Z",
+      "updatedAt": "2026-12-18T13:53:21.337Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -8353,7 +8353,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:37.908Z",
+      "updatedAt": "2026-12-18T13:53:22.024Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -8537,7 +8537,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:38.629Z",
+      "updatedAt": "2026-12-18T13:53:22.712Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -8721,7 +8721,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:39.348Z",
+      "updatedAt": "2026-12-18T13:53:23.398Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -8750,10 +8750,10 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=45.2815&longitude=-111.4296&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 1.46,
+      "forecast72h": 2.81,
       "dailySnowfall": [
-        0.11,
-        1.3,
+        0.3,
+        2.45,
         0,
         2.09,
         1.43,
@@ -8806,8 +8806,8 @@
           0,
           0,
           0,
-          0,
           0.11023622047244096,
+          0.19291338582677164,
           0,
           0
         ]
@@ -8840,7 +8840,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 4.1,
+          "rainMm": 6,
           "minTempF": 18.5,
           "maxTempF": 30.1,
           "windMph": 25.3,
@@ -8887,7 +8887,7 @@
       ],
       "weatherCodes": [
         73,
-        73,
+        75,
         51,
         86,
         85,
@@ -8905,7 +8905,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:40.070Z",
+      "updatedAt": "2026-12-18T13:53:24.360Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -8934,11 +8934,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=43.5958&longitude=-110.8398&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 8.73,
+      "forecast72h": 5.76,
       "dailySnowfall": [
-        1.1,
-        6.63,
-        0.08,
+        0.88,
+        3.91,
+        0.06,
         3.36,
         0,
         0,
@@ -8988,12 +8988,12 @@
           0,
           0,
           0,
-          0.11023622047244096,
-          0.3031496062992126,
+          0,
           0.19291338582677164,
           0.19291338582677164,
           0.3031496062992126,
-          0.3031496062992126
+          0.19291338582677164,
+          0.19291338582677164
         ]
       },
       "snowPreservation": {
@@ -9024,7 +9024,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.1,
+          "rainMm": 19,
           "minTempF": 18.1,
           "maxTempF": 38.1,
           "windMph": 24.5,
@@ -9089,7 +9089,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:40.794Z",
+      "updatedAt": "2026-12-18T13:53:25.047Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -9273,7 +9273,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:41.515Z",
+      "updatedAt": "2026-12-18T13:53:25.736Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -9457,7 +9457,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:42.234Z",
+      "updatedAt": "2026-12-18T13:53:26.424Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -9641,7 +9641,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:42.954Z",
+      "updatedAt": "2026-12-18T13:53:27.116Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -9825,7 +9825,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:43.674Z",
+      "updatedAt": "2026-12-18T13:53:27.803Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -10009,7 +10009,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:44.393Z",
+      "updatedAt": "2026-12-18T13:53:28.487Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -10194,7 +10194,7 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:48:45.118Z",
+      "updatedAt": "2026-12-18T13:53:29.175Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -10379,7 +10379,7 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:48:45.837Z",
+      "updatedAt": "2026-12-18T13:53:29.862Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -10564,7 +10564,7 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:48:46.561Z",
+      "updatedAt": "2026-12-18T13:53:30.574Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -10749,7 +10749,7 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:48:47.286Z",
+      "updatedAt": "2026-12-18T13:53:31.263Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -10778,9 +10778,9 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=43.6112&longitude=-72.8029&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 1.63,
+      "forecast72h": 1.82,
       "dailySnowfall": [
-        0.11,
+        0.3,
         0,
         0.33,
         1.21,
@@ -10829,10 +10829,10 @@
           0,
           0,
           0,
-          0,
-          0,
-          0,
           0.11023622047244096,
+          0,
+          0.19291338582677164,
+          0,
           0,
           0,
           0
@@ -10866,7 +10866,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.6,
+          "rainMm": 1,
           "minTempF": 14.5,
           "maxTempF": 25.6,
           "windMph": 16.2,
@@ -10931,7 +10931,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:48.010Z",
+      "updatedAt": "2026-12-18T13:53:31.951Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -10960,9 +10960,9 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=44.1387&longitude=-72.9136&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 1.35,
+      "forecast72h": 1.46,
       "dailySnowfall": [
-        0,
+        0.11,
         0,
         0.58,
         0.8,
@@ -11011,7 +11011,7 @@
           0,
           0,
           0,
-          0,
+          0.11023622047244096,
           0,
           0,
           0,
@@ -11094,8 +11094,8 @@
         16.1
       ],
       "weatherCodes": [
-        3,
-        3,
+        73,
+        45,
         73,
         85,
         3,
@@ -11113,7 +11113,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:48.728Z",
+      "updatedAt": "2026-12-18T13:53:32.645Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -11142,9 +11142,9 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=43.1037&longitude=-72.9142&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 0.63,
+      "forecast72h": 0.74,
       "dailySnowfall": [
-        0,
+        0.11,
         0,
         0,
         0.72,
@@ -11193,7 +11193,7 @@
           0,
           0,
           0,
-          0,
+          0.11023622047244096,
           0,
           0,
           0,
@@ -11276,7 +11276,7 @@
         17.5
       ],
       "weatherCodes": [
-        3,
+        73,
         45,
         51,
         85,
@@ -11295,7 +11295,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:49.447Z",
+      "updatedAt": "2026-12-18T13:53:33.331Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -11324,11 +11324,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=46.2208&longitude=-74.5556&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 3.91,
+      "forecast72h": 4.04,
       "dailySnowfall": [
-        1.54,
+        1.68,
         0,
-        1.93,
+        1.92,
         0.8,
         0,
         0,
@@ -11368,18 +11368,18 @@
         "hourlySnowfallInches": [
           0,
           0,
+          0.11023622047244096,
           0,
+          0.11023622047244096,
+          0.11023622047244096,
+          0.3031496062992126,
+          0.3031496062992126,
+          0.11023622047244096,
+          0.3031496062992126,
           0,
           0.11023622047244096,
           0.11023622047244096,
           0.11023622047244096,
-          0.11023622047244096,
-          0.3858267716535433,
-          0.6062992125984252,
-          0,
-          0,
-          0.11023622047244096,
-          0,
           0,
           0
         ]
@@ -11412,7 +11412,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.1,
+          "rainMm": 2.2,
           "minTempF": 3.6,
           "maxTempF": 24.1,
           "windMph": 13.7,
@@ -11458,7 +11458,7 @@
         12.2
       ],
       "weatherCodes": [
-        75,
+        73,
         45,
         85,
         85,
@@ -11477,7 +11477,7 @@
       ],
       "timezone": "America/Toronto",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:50.167Z",
+      "updatedAt": "2026-12-18T13:53:34.018Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -11506,11 +11506,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=44.4985&longitude=-80.3180&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 4.33,
+      "forecast72h": 5.38,
       "dailySnowfall": [
-        4.88,
-        0.15,
+        5.29,
         0.22,
+        0.09,
         0,
         0,
         0,
@@ -11551,18 +11551,18 @@
           0,
           0,
           0,
-          1.4881889763779526,
+          3.0866141732283463,
           0,
           0,
           0,
           0,
           0,
           0,
-          0.19291338582677164,
           0.11023622047244096,
-          1.18503937007874,
-          0.7992125984251968,
           0.19291338582677164,
+          0.8818897637795277,
+          0.6889763779527559,
+          0.11023622047244096,
           0
         ]
       },
@@ -11572,10 +11572,10 @@
         "hours": 336,
         "windowStart": "2026-12-04T13:00:00.000Z",
         "asOf": "2026-12-18T13:00:00.000Z",
-        "snowfallInches": 9.563,
-        "creditInches": 1.8652,
-        "lastSnowAt": "2026-12-18T13:00:00.000Z",
-        "rainSinceFirstSnowMm": 7.9,
+        "snowfallInches": 8.874,
+        "creditInches": 0.4159,
+        "lastSnowAt": "2026-12-18T12:00:00.000Z",
+        "rainSinceFirstSnowMm": 10.4,
         "warmHoursSinceFirstSnow": 176,
         "aboveFreezingDegreeHoursC": 432.4444,
         "possibleCrustInOlderLayers": true
@@ -11584,7 +11584,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 2.5,
           "minTempF": 24.9,
           "maxTempF": 33.1,
           "windMph": 18.6,
@@ -11594,7 +11594,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.28,
+          "rainMm": 2.38,
           "minTempF": 14.4,
           "maxTempF": 34.6,
           "windMph": 24.4,
@@ -11659,13 +11659,13 @@
       ],
       "timezone": "America/Toronto",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:50.891Z",
+      "updatedAt": "2026-12-18T13:53:34.704Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
-        "snow24h": 1.46,
-        "snow48h": 1.46,
-        "snow72h": 1.46,
+        "snow24h": 0.77,
+        "snow48h": 0.77,
+        "snow72h": 0.77,
         "daysSinceSnow": 0,
         "tempF": 30.8,
         "baseDepth": 0.79
@@ -11688,10 +11688,10 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=51.1149&longitude=-115.7628&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 2.92,
+      "forecast72h": 2.31,
       "dailySnowfall": [
-        1.98,
-        0.52,
+        1.49,
+        0.33,
         0.06,
         0.96,
         0,
@@ -11730,10 +11730,10 @@
         "date": "2026-12-18",
         "start": "2026-12-18T13:00:00.000Z",
         "hourlySnowfallInches": [
+          0.19291338582677164,
+          0.49606299212598426,
           0.3858267716535433,
-          0.3858267716535433,
-          0.7992125984251968,
-          0.11023622047244096,
+          0.19291338582677164,
           0,
           0,
           0,
@@ -11746,7 +11746,7 @@
           0,
           0,
           0,
-          0.19291338582677164
+          0.11023622047244096
         ]
       },
       "snowPreservation": {
@@ -11755,10 +11755,10 @@
         "hours": 336,
         "windowStart": "2026-12-04T13:00:00.000Z",
         "asOf": "2026-12-18T13:00:00.000Z",
-        "snowfallInches": 1.9567,
-        "creditInches": 0.4543,
+        "snowfallInches": 1.874,
+        "creditInches": 0.1782,
         "lastSnowAt": "2026-12-18T13:00:00.000Z",
-        "rainSinceFirstSnowMm": 0.4,
+        "rainSinceFirstSnowMm": 0.7,
         "warmHoursSinceFirstSnow": 20,
         "aboveFreezingDegreeHoursC": 18.8889,
         "possibleCrustInOlderLayers": true
@@ -11767,7 +11767,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 1.8,
           "minTempF": 14.3,
           "maxTempF": 26.1,
           "windMph": 16.4,
@@ -11777,7 +11777,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 2.9,
           "minTempF": -8.2,
           "maxTempF": 25.9,
           "windMph": 16.4,
@@ -11842,13 +11842,13 @@
       ],
       "timezone": "America/Edmonton",
       "utcOffsetSeconds": -21600,
-      "updatedAt": "2026-12-18T13:48:51.615Z",
+      "updatedAt": "2026-12-18T13:53:35.391Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
-        "snow24h": 0.3,
-        "snow48h": 0.3,
-        "snow72h": 0.3,
+        "snow24h": 0.22,
+        "snow48h": 0.22,
+        "snow72h": 0.22,
         "daysSinceSnow": 0,
         "tempF": 21.1,
         "baseDepth": 1.97
@@ -11871,9 +11871,9 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=50.9679&longitude=-118.1161&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 1.35,
+      "forecast72h": 0.25,
       "dailySnowfall": [
-        1.82,
+        0.11,
         0,
         0,
         0.61,
@@ -11913,7 +11913,6 @@
         "date": "2026-12-18",
         "start": "2026-12-18T13:00:00.000Z",
         "hourlySnowfallInches": [
-          0.9921259842519685,
           0.11023622047244096,
           0,
           0,
@@ -11928,7 +11927,8 @@
           0,
           0,
           0,
-          0.11023622047244096,
+          0,
+          0,
           0,
           0
         ]
@@ -11939,10 +11939,10 @@
         "hours": 336,
         "windowStart": "2026-12-04T13:00:00.000Z",
         "asOf": "2026-12-18T13:00:00.000Z",
-        "snowfallInches": 12.5945,
-        "creditInches": 5.0905,
-        "lastSnowAt": "2026-12-18T13:00:00.000Z",
-        "rainSinceFirstSnowMm": 3.7,
+        "snowfallInches": 11.9882,
+        "creditInches": 1.6527,
+        "lastSnowAt": "2026-12-18T02:00:00.000Z",
+        "rainSinceFirstSnowMm": 5.9,
         "warmHoursSinceFirstSnow": 0,
         "aboveFreezingDegreeHoursC": 0,
         "possibleCrustInOlderLayers": true
@@ -11951,7 +11951,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 2.2,
           "minTempF": 12.3,
           "maxTempF": 22.7,
           "windMph": 13.3,
@@ -11961,7 +11961,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 4,
           "minTempF": -9.4,
           "maxTempF": 22,
           "windMph": 10.6,
@@ -12007,7 +12007,7 @@
         null
       ],
       "weatherCodes": [
-        75,
+        67,
         3,
         3,
         71,
@@ -12026,13 +12026,13 @@
       ],
       "timezone": "America/Vancouver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:52.334Z",
+      "updatedAt": "2026-12-18T13:53:36.076Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
-        "snow24h": 1.24,
-        "snow48h": 1.68,
-        "snow72h": 2.26,
+        "snow24h": 0.63,
+        "snow48h": 1.07,
+        "snow72h": 1.65,
         "daysSinceSnow": 0,
         "tempF": 22.2,
         "baseDepth": 29.13
@@ -12055,11 +12055,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=49.3964&longitude=-123.2029&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 5.34,
+      "forecast72h": 5.02,
       "dailySnowfall": [
-        3.91,
-        2.75,
-        0,
+        5.59,
+        0.52,
+        0.23,
         0,
         0,
         0,
@@ -12102,15 +12102,15 @@
           0,
           0,
           0,
+          1.6811023622047243,
           0,
           0.11023622047244096,
-          0.49606299212598426,
+          0.11023622047244096,
+          0.19291338582677164,
           0.19291338582677164,
           0.3031496062992126,
           0.49606299212598426,
-          0.3031496062992126,
-          0.49606299212598426,
-          0.19291338582677164,
+          1.18503937007874,
           0,
           0,
           0,
@@ -12135,7 +12135,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 23.8,
+          "rainMm": 26.3,
           "minTempF": 29.8,
           "maxTempF": 37.7,
           "windMph": 23,
@@ -12145,7 +12145,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.23,
+          "rainMm": 13.4,
           "minTempF": 18.3,
           "maxTempF": 32.1,
           "windMph": 15.9,
@@ -12192,7 +12192,7 @@
       ],
       "weatherCodes": [
         75,
-        75,
+        73,
         3,
         3,
         3,
@@ -12210,7 +12210,7 @@
       ],
       "timezone": "America/Vancouver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:53.058Z",
+      "updatedAt": "2026-12-18T13:53:36.935Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -12239,11 +12239,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=49.1054&longitude=-117.8449&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 4.35,
+      "forecast72h": 2.81,
       "dailySnowfall": [
-        1.6,
-        1.82,
-        0.36,
+        0.99,
+        0.41,
+        0.83,
         0.69,
         0,
         0,
@@ -12282,22 +12282,22 @@
         "start": "2026-12-18T13:00:00.000Z",
         "hourlySnowfallInches": [
           0,
+          0,
+          0,
+          0,
           0.11023622047244096,
           0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.49606299212598426,
           0.3858267716535433,
-          0.6889763779527559,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0.3031496062992126,
-          0.11023622047244096,
           0.19291338582677164
         ]
       },
@@ -12319,7 +12319,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0.4,
+          "rainMm": 3.9,
           "minTempF": 18.3,
           "maxTempF": 26.1,
           "windMph": 21.8,
@@ -12329,7 +12329,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 9.5,
           "minTempF": 4.9,
           "maxTempF": 26.1,
           "windMph": 19.5,
@@ -12376,7 +12376,7 @@
       ],
       "weatherCodes": [
         75,
-        75,
+        73,
         73,
         73,
         3,
@@ -12394,7 +12394,7 @@
       ],
       "timezone": "America/Vancouver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:53.780Z",
+      "updatedAt": "2026-12-18T13:53:37.620Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -12578,7 +12578,7 @@
       ],
       "timezone": "America/Vancouver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:48:54.501Z",
+      "updatedAt": "2026-12-18T13:53:38.305Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -12607,11 +12607,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=46.9326&longitude=-121.4921&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 13.11,
+      "forecast72h": 12.28,
       "dailySnowfall": [
-        3.72,
-        5.04,
-        5.76,
+        3.33,
+        4.41,
+        5.94,
         1.21,
         0,
         0,
@@ -12657,17 +12657,17 @@
           0.11023622047244096,
           0,
           0,
+          0,
           0.11023622047244096,
           0,
           0.11023622047244096,
           0.11023622047244096,
-          0.11023622047244096,
-          0.19291338582677164,
+          0,
           0.11023622047244096,
           0.3031496062992126,
-          0.11023622047244096,
-          0.8818897637795277,
-          0.49606299212598426
+          0.3031496062992126,
+          0.6062992125984252,
+          0.3031496062992126
         ]
       },
       "snowPreservation": {
@@ -12688,7 +12688,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 0.8,
           "minTempF": 24.5,
           "maxTempF": 31.4,
           "windMph": 16.6,
@@ -12698,7 +12698,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.1,
+          "rainMm": 7.5,
           "minTempF": 0.9,
           "maxTempF": 30.7,
           "windMph": 22.6,
@@ -12763,7 +12763,7 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:48:55.226Z",
+      "updatedAt": "2026-12-18T13:53:39.169Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -12792,11 +12792,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=47.4055&longitude=-121.4192&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 12.7,
+      "forecast72h": 14.87,
       "dailySnowfall": [
-        6.12,
-        3.66,
-        3.31,
+        6.15,
+        5.51,
+        3.6,
         3.39,
         0.08,
         0,
@@ -12837,22 +12837,22 @@
           0,
           0,
           0,
+          0,
+          0,
+          0.22047244094488191,
+          0,
           0.19291338582677164,
-          0,
-          0,
-          0.05511811023622048,
           0.5511811023622046,
+          0.11023622047244096,
           0.3031496062992126,
-          0.19291338582677164,
-          0.11023622047244096,
           0,
-          0.7992125984251968,
-          0.11023622047244096,
-          0.41338582677165353,
+          0,
+          1.2677165354330708,
+          0.7440944881889763,
           0.9921259842519685,
-          0.5236220472440946,
-          0.6062992125984252,
-          0.49606299212598426
+          0.3858267716535433,
+          0.11023622047244096,
+          0.3858267716535433
         ]
       },
       "snowPreservation": {
@@ -12873,7 +12873,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 13,
+          "rainMm": 15.2,
           "minTempF": 31.7,
           "maxTempF": 36.1,
           "windMph": 10.5,
@@ -12883,7 +12883,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 4,
+          "rainMm": 12.1,
           "minTempF": 16.5,
           "maxTempF": 34.9,
           "windMph": 12.7,
@@ -12948,7 +12948,7 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:48:55.950Z",
+      "updatedAt": "2026-12-18T13:53:39.856Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -12957,7 +12957,7 @@
         "snow72h": 8.19,
         "daysSinceSnow": 0,
         "tempF": 34,
-        "baseDepth": 7.48
+        "baseDepth": 7.87
       },
       "recentConditionsAt": "2026-12-18T13:00:00.000Z",
       "seasonCheck": {
@@ -12977,9 +12977,9 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=44.0437&longitude=-71.6322&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 0.47,
+      "forecast72h": 0.58,
       "dailySnowfall": [
-        0,
+        0.11,
         0,
         0.19,
         0.58,
@@ -13031,7 +13031,7 @@
           0,
           0,
           0,
-          0,
+          0.11023622047244096,
           0,
           0,
           0
@@ -13111,7 +13111,7 @@
         20.3
       ],
       "weatherCodes": [
-        3,
+        73,
         3,
         73,
         85,
@@ -13130,7 +13130,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:56.673Z",
+      "updatedAt": "2026-12-18T13:53:40.542Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -13159,9 +13159,9 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=45.0427&longitude=-70.3151&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 0.44,
+      "forecast72h": 0.33,
       "dailySnowfall": [
-        0.11,
+        0,
         0,
         0.25,
         0.22,
@@ -13214,7 +13214,7 @@
           0,
           0,
           0,
-          0.11023622047244096,
+          0,
           0,
           0
         ]
@@ -13247,7 +13247,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 0.4,
           "minTempF": 10.1,
           "maxTempF": 25.9,
           "windMph": 22.1,
@@ -13293,7 +13293,7 @@
         18.6
       ],
       "weatherCodes": [
-        73,
+        51,
         3,
         73,
         85,
@@ -13312,7 +13312,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:57.393Z",
+      "updatedAt": "2026-12-18T13:53:41.228Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -13494,7 +13494,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:58.116Z",
+      "updatedAt": "2026-12-18T13:53:41.935Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -13523,11 +13523,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=45.4713&longitude=-84.9418&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 1.03,
+      "forecast72h": 1.63,
       "dailySnowfall": [
-        0.33,
-        0.7,
-        0,
+        0.41,
+        0.96,
+        0.26,
         0,
         0,
         0.33,
@@ -13567,12 +13567,12 @@
         "hourlySnowfallInches": [
           0,
           0,
-          0.11023622047244096,
-          0.11023622047244096,
+          0,
+          0,
           0,
           0,
           0.11023622047244096,
-          0,
+          0.3031496062992126,
           0,
           0,
           0,
@@ -13601,7 +13601,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 0.8,
           "minTempF": 25.4,
           "maxTempF": 31.3,
           "windMph": 10.3,
@@ -13611,7 +13611,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.13,
+          "rainMm": 1.93,
           "minTempF": 19.6,
           "maxTempF": 38.4,
           "windMph": 18.8,
@@ -13658,7 +13658,7 @@
       ],
       "weatherCodes": [
         73,
-        75,
+        73,
         3,
         3,
         3,
@@ -13676,7 +13676,7 @@
       ],
       "timezone": "America/Detroit",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:58.839Z",
+      "updatedAt": "2026-12-18T13:53:42.623Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -13705,10 +13705,10 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=45.1657&longitude=-84.9394&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 1.01,
+      "forecast72h": 0.69,
       "dailySnowfall": [
-        0.33,
-        0.68,
+        0.22,
+        0.47,
         0,
         0,
         0,
@@ -13750,19 +13750,19 @@
           0,
           0,
           0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0.11023622047244096,
           0,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           0.11023622047244096,
-          0.11023622047244096,
-          0.11023622047244096
+          0,
+          0
         ]
       },
       "snowPreservation": {
@@ -13783,7 +13783,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 0.4,
           "minTempF": 24.4,
           "maxTempF": 32,
           "windMph": 9.3,
@@ -13793,7 +13793,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.6,
+          "rainMm": 3.2,
           "minTempF": 20.4,
           "maxTempF": 37.7,
           "windMph": 15.4,
@@ -13840,7 +13840,7 @@
       ],
       "weatherCodes": [
         73,
-        75,
+        73,
         3,
         3,
         3,
@@ -13858,7 +13858,7 @@
       ],
       "timezone": "America/Detroit",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:48:59.566Z",
+      "updatedAt": "2026-12-18T13:53:43.308Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -14042,7 +14042,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:49:00.286Z",
+      "updatedAt": "2026-12-18T13:53:43.993Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -14071,10 +14071,10 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=38.4169&longitude=-79.9930&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 0,
+      "forecast72h": 0.33,
       "dailySnowfall": [
-        0,
-        0,
+        0.22,
+        0.11,
         0,
         0,
         0,
@@ -14113,8 +14113,8 @@
         "date": "2026-12-18",
         "start": "2026-12-18T13:00:00.000Z",
         "hourlySnowfallInches": [
-          0,
-          0,
+          0.11023622047244096,
+          0.11023622047244096,
           0,
           0,
           0,
@@ -14205,8 +14205,8 @@
         18.8
       ],
       "weatherCodes": [
-        45,
-        45,
+        73,
+        73,
         3,
         0,
         53,
@@ -14224,7 +14224,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:49:01.009Z",
+      "updatedAt": "2026-12-18T13:53:44.678Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -14233,7 +14233,7 @@
         "snow72h": 1.16,
         "daysSinceSnow": 0,
         "tempF": 24.4,
-        "baseDepth": 1.18
+        "baseDepth": 0.79
       },
       "recentConditionsAt": "2026-12-18T13:00:00.000Z",
       "seasonCheck": {
@@ -14406,7 +14406,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:49:01.730Z",
+      "updatedAt": "2026-12-18T13:53:45.363Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -14582,7 +14582,7 @@
       ],
       "timezone": "Europe/Paris",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:49:02.456Z",
+      "updatedAt": "2026-12-18T13:53:46.055Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -14758,7 +14758,7 @@
       ],
       "timezone": "Europe/Rome",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:49:03.192Z",
+      "updatedAt": "2026-12-18T13:53:46.749Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -14934,7 +14934,7 @@
       ],
       "timezone": "Europe/Zurich",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:49:03.919Z",
+      "updatedAt": "2026-12-18T13:53:47.440Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -15110,7 +15110,7 @@
       ],
       "timezone": "Europe/Vienna",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:49:04.651Z",
+      "updatedAt": "2026-12-18T13:53:48.143Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -15286,7 +15286,7 @@
       ],
       "timezone": "Europe/Vienna",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:49:05.381Z",
+      "updatedAt": "2026-12-18T13:53:48.839Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -15462,7 +15462,7 @@
       ],
       "timezone": "Europe/Rome",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:49:06.111Z",
+      "updatedAt": "2026-12-18T13:53:49.531Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -15652,7 +15652,7 @@
       ],
       "timezone": "Australia/Sydney",
       "utcOffsetSeconds": 39600,
-      "updatedAt": "2026-12-18T13:49:06.836Z",
+      "updatedAt": "2026-12-18T13:53:50.222Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -15820,7 +15820,7 @@
       ],
       "timezone": "Asia/Tokyo",
       "utcOffsetSeconds": 32400,
-      "updatedAt": "2026-12-18T13:49:07.560Z",
+      "updatedAt": "2026-12-18T13:53:50.907Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -15988,7 +15988,7 @@
       ],
       "timezone": "Asia/Tokyo",
       "utcOffsetSeconds": 32400,
-      "updatedAt": "2026-12-18T13:49:08.281Z",
+      "updatedAt": "2026-12-18T13:53:51.595Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -16168,7 +16168,7 @@
       ],
       "timezone": "America/Santiago",
       "utcOffsetSeconds": -10800,
-      "updatedAt": "2026-12-18T13:49:09.004Z",
+      "updatedAt": "2026-12-18T13:53:52.285Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -16197,10 +16197,10 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=50.4452&longitude=-116.2286&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 3.75,
+      "forecast72h": 3.06,
       "dailySnowfall": [
-        2.81,
-        0.63,
+        2.15,
+        0.33,
         0.11,
         1.24,
         0.14,
@@ -16240,21 +16240,21 @@
         "start": "2026-12-18T13:00:00.000Z",
         "hourlySnowfallInches": [
           0.19291338582677164,
-          0.3858267716535433,
           0.3031496062992126,
-          0.11023622047244096,
           0.3031496062992126,
           0.19291338582677164,
           0.11023622047244096,
-          0,
-          0,
-          0,
           0.11023622047244096,
           0,
           0,
-          0.11023622047244096,
+          0,
+          0,
+          0,
           0.11023622047244096,
           0.19291338582677164,
+          0.11023622047244096,
+          0,
+          0.11023622047244096,
           0.11023622047244096
         ]
       },
@@ -16264,10 +16264,10 @@
         "hours": 336,
         "windowStart": "2026-12-04T13:00:00.000Z",
         "asOf": "2026-12-18T13:00:00.000Z",
-        "snowfallInches": 3.5827,
-        "creditInches": 1.0336,
+        "snowfallInches": 3.3071,
+        "creditInches": 0.3299,
         "lastSnowAt": "2026-12-18T13:00:00.000Z",
-        "rainSinceFirstSnowMm": 7,
+        "rainSinceFirstSnowMm": 8,
         "warmHoursSinceFirstSnow": 36,
         "aboveFreezingDegreeHoursC": 45,
         "possibleCrustInOlderLayers": true
@@ -16276,7 +16276,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 2.7,
           "minTempF": 21.1,
           "maxTempF": 31.4,
           "windMph": 22.4,
@@ -16286,7 +16286,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 4.3,
           "minTempF": 5.3,
           "maxTempF": 29,
           "windMph": 17.3,
@@ -16332,7 +16332,7 @@
         9.3
       ],
       "weatherCodes": [
-        75,
+        73,
         73,
         73,
         73,
@@ -16351,13 +16351,13 @@
       ],
       "timezone": "America/Edmonton",
       "utcOffsetSeconds": -21600,
-      "updatedAt": "2026-12-18T13:49:09.727Z",
+      "updatedAt": "2026-12-18T13:53:52.970Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
-        "snow24h": 0.69,
-        "snow48h": 0.69,
-        "snow72h": 0.8,
+        "snow24h": 0.41,
+        "snow48h": 0.41,
+        "snow72h": 0.52,
         "daysSinceSnow": 0,
         "tempF": 28.5,
         "baseDepth": 0.39
@@ -16380,11 +16380,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=48.3798&longitude=-116.6231&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 8.79,
+      "forecast72h": 8.13,
       "dailySnowfall": [
-        2.2,
-        2.07,
-        5.07,
+        2.73,
+        0.66,
+        5.35,
         1.96,
         0.19,
         0.06,
@@ -16422,8 +16422,7 @@
         "date": "2026-12-18",
         "start": "2026-12-18T13:00:00.000Z",
         "hourlySnowfallInches": [
-          0.6889763779527559,
-          0.0826771653543307,
+          0.3858267716535433,
           0,
           0,
           0,
@@ -16436,11 +16435,12 @@
           0,
           0,
           0,
-          0.11023622047244096,
           0,
+          0.3858267716535433,
+          0.3858267716535433,
+          0.19291338582677164,
           0,
-          0,
-          0.6062992125984252
+          0
         ]
       },
       "snowPreservation": {
@@ -16449,8 +16449,8 @@
         "hours": 336,
         "windowStart": "2026-12-04T13:00:00.000Z",
         "asOf": "2026-12-18T13:00:00.000Z",
-        "snowfallInches": 15.3228,
-        "creditInches": 1.2373,
+        "snowfallInches": 15.378,
+        "creditInches": 1.2924,
         "lastSnowAt": "2026-12-18T13:00:00.000Z",
         "rainSinceFirstSnowMm": 21.6,
         "warmHoursSinceFirstSnow": 24,
@@ -16471,7 +16471,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.73,
+          "rainMm": 8.83,
           "minTempF": 11.1,
           "maxTempF": 28.2,
           "windMph": 26.3,
@@ -16518,7 +16518,7 @@
       ],
       "weatherCodes": [
         75,
-        75,
+        73,
         75,
         85,
         71,
@@ -16536,13 +16536,13 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:49:10.450Z",
+      "updatedAt": "2026-12-18T13:53:53.669Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
-        "snow24h": 1.54,
-        "snow48h": 2.34,
-        "snow72h": 3.67,
+        "snow24h": 1.6,
+        "snow48h": 2.4,
+        "snow72h": 3.72,
         "daysSinceSnow": 0,
         "tempF": 27,
         "baseDepth": 26.77
@@ -16565,11 +16565,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=43.6685&longitude=-114.3959&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 4.52,
+      "forecast72h": 4.04,
       "dailySnowfall": [
-        1.1,
-        1.76,
-        0.3,
+        0.99,
+        1.68,
+        0.02,
         1.38,
         0,
         0,
@@ -16615,16 +16615,16 @@
           0,
           0,
           0,
+          0,
+          0.19291338582677164,
+          0.19291338582677164,
+          0.19291338582677164,
+          0.19291338582677164,
           0.11023622047244096,
           0.11023622047244096,
-          0.19291338582677164,
-          0.19291338582677164,
-          0.19291338582677164,
-          0.11023622047244096,
-          0.19291338582677164,
           0,
           0,
-          0
+          0.02755905511811024
         ]
       },
       "snowPreservation": {
@@ -16645,7 +16645,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 0.4,
           "minTempF": 9,
           "maxTempF": 30.7,
           "windMph": 14.8,
@@ -16655,7 +16655,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.1,
+          "rainMm": 2.3,
           "minTempF": 14.8,
           "maxTempF": 32.1,
           "windMph": 19.3,
@@ -16702,7 +16702,7 @@
       ],
       "weatherCodes": [
         73,
-        73,
+        75,
         73,
         85,
         3,
@@ -16720,7 +16720,7 @@
       ],
       "timezone": "America/Boise",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:49:11.174Z",
+      "updatedAt": "2026-12-18T13:53:54.356Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -16904,7 +16904,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:49:11.895Z",
+      "updatedAt": "2026-12-18T13:53:55.042Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -16933,10 +16933,10 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=43.7886&longitude=-110.9489&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 2.59,
+      "forecast72h": 3.36,
       "dailySnowfall": [
-        0.5,
-        1.21,
+        0,
+        2.48,
         0,
         3.14,
         0,
@@ -16988,9 +16988,9 @@
           0,
           0,
           0,
-          0.19291338582677164,
-          0.19291338582677164,
-          0.11023622047244096,
+          0,
+          0,
+          0,
           0,
           0
         ]
@@ -17023,7 +17023,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.33,
+          "rainMm": 5.83,
           "minTempF": 14.3,
           "maxTempF": 33.3,
           "windMph": 21,
@@ -17069,8 +17069,8 @@
         null
       ],
       "weatherCodes": [
-        73,
-        73,
+        53,
+        75,
         51,
         86,
         3,
@@ -17088,7 +17088,7 @@
       ],
       "timezone": "America/Denver",
       "utcOffsetSeconds": -25200,
-      "updatedAt": "2026-12-18T13:49:12.614Z",
+      "updatedAt": "2026-12-18T13:53:55.727Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -17273,7 +17273,7 @@
       ],
       "timezone": "America/Los_Angeles",
       "utcOffsetSeconds": -28800,
-      "updatedAt": "2026-12-18T13:49:13.340Z",
+      "updatedAt": "2026-12-18T13:53:56.412Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -17302,11 +17302,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=44.3590&longitude=-73.8784&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 1.13,
+      "forecast72h": 1.51,
       "dailySnowfall": [
+        0.3,
         0.11,
-        0,
-        0.52,
+        0.6,
         0.5,
         0,
         0,
@@ -17358,8 +17358,8 @@
           0,
           0,
           0,
-          0,
-          0
+          0.19291338582677164,
+          0.11023622047244096
         ]
       },
       "snowPreservation": {
@@ -17437,7 +17437,7 @@
       ],
       "weatherCodes": [
         73,
-        45,
+        73,
         73,
         85,
         3,
@@ -17455,7 +17455,7 @@
       ],
       "timezone": "America/New_York",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:49:14.057Z",
+      "updatedAt": "2026-12-18T13:53:57.098Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -17484,10 +17484,10 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=51.0790&longitude=-115.7739&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 3.17,
+      "forecast72h": 4.44,
       "dailySnowfall": [
-        2.23,
-        0.44,
+        3.2,
+        0.63,
         0.06,
         0.96,
         0,
@@ -17526,22 +17526,22 @@
         "date": "2026-12-18",
         "start": "2026-12-18T13:00:00.000Z",
         "hourlySnowfallInches": [
-          0.49606299212598426,
+          0.3858267716535433,
           0.6062992125984252,
-          0.6062992125984252,
+          0.7992125984251968,
           0.19291338582677164,
           0,
           0,
           0,
           0,
+          0.49606299212598426,
+          0.6062992125984252,
           0,
           0,
           0,
           0,
           0,
           0,
-          0,
-          0.11023622047244096,
           0.11023622047244096
         ]
       },
@@ -17551,10 +17551,10 @@
         "hours": 336,
         "windowStart": "2026-12-04T13:00:00.000Z",
         "asOf": "2026-12-18T13:00:00.000Z",
-        "snowfallInches": 3.2244,
-        "creditInches": 1.1493,
-        "lastSnowAt": "2026-12-18T13:00:00.000Z",
-        "rainSinceFirstSnowMm": 0.4,
+        "snowfallInches": 3.1142,
+        "creditInches": 0.4915,
+        "lastSnowAt": "2026-12-18T12:00:00.000Z",
+        "rainSinceFirstSnowMm": 0.8,
         "warmHoursSinceFirstSnow": 0,
         "aboveFreezingDegreeHoursC": 0,
         "possibleCrustInOlderLayers": true
@@ -17563,7 +17563,7 @@
         "version": 1,
         "today": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 0.4,
           "minTempF": 11.3,
           "maxTempF": 22,
           "windMph": 24,
@@ -17573,7 +17573,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 1.2,
           "minTempF": -14.2,
           "maxTempF": 20.8,
           "windMph": 24,
@@ -17638,13 +17638,13 @@
       ],
       "timezone": "America/Edmonton",
       "utcOffsetSeconds": -21600,
-      "updatedAt": "2026-12-18T13:49:14.776Z",
+      "updatedAt": "2026-12-18T13:53:57.781Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
-        "snow24h": 0.22,
-        "snow48h": 0.22,
-        "snow72h": 0.22,
+        "snow24h": 0.11,
+        "snow48h": 0.11,
+        "snow72h": 0.11,
         "daysSinceSnow": 0,
         "tempF": 20.2,
         "baseDepth": 2.76
@@ -17667,10 +17667,10 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=45.2904&longitude=-72.6360&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 1.71,
+      "forecast72h": 2.09,
       "dailySnowfall": [
-        0.22,
         0.41,
+        0.61,
         1.02,
         0.17,
         0,
@@ -17719,11 +17719,11 @@
           0,
           0,
           0.11023622047244096,
+          0.19291338582677164,
+          0,
+          0,
+          0,
           0.11023622047244096,
-          0,
-          0,
-          0,
-          0,
           0
         ]
       },
@@ -17755,7 +17755,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0.8,
+          "rainMm": 1.9,
           "minTempF": 16.3,
           "maxTempF": 29,
           "windMph": 16,
@@ -17820,7 +17820,7 @@
       ],
       "timezone": "America/Toronto",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:49:15.494Z",
+      "updatedAt": "2026-12-18T13:53:58.466Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -18003,7 +18003,7 @@
       ],
       "timezone": "America/Edmonton",
       "utcOffsetSeconds": -21600,
-      "updatedAt": "2026-12-18T13:49:16.215Z",
+      "updatedAt": "2026-12-18T13:53:59.151Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -18032,11 +18032,11 @@
       },
       "status": "ok",
       "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=47.2795&longitude=-70.5934&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
-      "forecast72h": 1.76,
+      "forecast72h": 2.36,
       "dailySnowfall": [
-        0.22,
-        0.72,
-        0.8,
+        0.33,
+        1.13,
+        0.87,
         0.03,
         0,
         0.19,
@@ -18086,7 +18086,7 @@
           0,
           0,
           0,
-          0,
+          0.11023622047244096,
           0.11023622047244096,
           0.11023622047244096,
           0.11023622047244096
@@ -18120,7 +18120,7 @@
         },
         "upcoming": {
           "status": "ok",
-          "rainMm": 0,
+          "rainMm": 0.7,
           "minTempF": 15.2,
           "maxTempF": 24.3,
           "windMph": 11.6,
@@ -18185,7 +18185,7 @@
       ],
       "timezone": "America/Toronto",
       "utcOffsetSeconds": -18000,
-      "updatedAt": "2026-12-18T13:49:16.934Z",
+      "updatedAt": "2026-12-18T13:53:59.837Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -18368,7 +18368,7 @@
       ],
       "timezone": "America/Edmonton",
       "utcOffsetSeconds": -21600,
-      "updatedAt": "2026-12-18T13:49:17.656Z",
+      "updatedAt": "2026-12-18T13:54:00.525Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -18544,7 +18544,7 @@
       ],
       "timezone": "Europe/Paris",
       "utcOffsetSeconds": 3600,
-      "updatedAt": "2026-12-18T13:49:18.380Z",
+      "updatedAt": "2026-12-18T13:54:01.216Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -18734,7 +18734,7 @@
       ],
       "timezone": "Australia/Melbourne",
       "utcOffsetSeconds": 39600,
-      "updatedAt": "2026-12-18T13:49:19.104Z",
+      "updatedAt": "2026-12-18T13:54:01.909Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -18922,7 +18922,7 @@
       ],
       "timezone": "Pacific/Auckland",
       "utcOffsetSeconds": 46800,
-      "updatedAt": "2026-12-18T13:49:19.827Z",
+      "updatedAt": "2026-12-18T13:54:02.616Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {
@@ -19110,7 +19110,7 @@
       ],
       "timezone": "Pacific/Auckland",
       "utcOffsetSeconds": 46800,
-      "updatedAt": "2026-12-18T13:49:20.550Z",
+      "updatedAt": "2026-12-18T13:54:03.304Z",
       "periodStart": "2026-12-18T13:00:00.000Z",
       "periodEnd": "2026-12-21T13:00:00.000Z",
       "recentConditions": {

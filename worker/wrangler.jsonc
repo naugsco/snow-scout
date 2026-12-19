@@ -5,7 +5,7 @@
   "compatibility_date": "2026-11-06",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
-  "triggers": {"crons": ["47 * * * *"]},
+  "triggers": {"crons": ["47 */2 * * *"]},
   "vars": {
     "OPENWEATHER_ENABLED": "true",
     "OPENWEATHER_CIRCUIT_RESET_ID": "restored-20261204"

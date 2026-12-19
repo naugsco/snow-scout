@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { fetchWeatherJson } from '../scripts/weather-request.mjs';
-import { fetchForecast } from '../scripts/fetch_resort_forecasts.mjs';
+import { fetchForecast, refreshForecasts, seasonCheckUrl } from '../scripts/fetch_resort_forecasts.mjs';
+import { refreshWindowStart } from '../js/resort-refresh-window.mjs';
 import { weatherUrl, forecastMatchesLocation } from '../js/weather-data.js';
 import { resorts } from '../js/resorts.js';
 
@@ -101,4 +105,78 @@ test('Heavenly and Northstar recover from a 502 without changing terrain coordin
   const bad = requestSequence([Response.json({})]);
   await assert.rejects(fetchForecast(resorts[0], bad.options), /units/);
   assert.equal(bad.calls.length, 1);
+});
+
+function seasonFixture(now) {
+  const time = Array.from({ length: 93 }, (_, i) => new Date(now + (i - 92) * 86400000).toISOString().slice(0, 10));
+  return Response.json({ daily_units: { snowfall_sum: 'cm' }, daily: { time, snowfall_sum: time.map(() => 1) } });
+}
+
+async function snapshotPath(t) {
+  const dir = await mkdtemp(path.join(tmpdir(), 'snow-scout-forecast-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  return path.join(dir, 'resort-forecasts.json');
+}
+
+test('forecast refresh reuses a same-day season check, refreshes it on the next UTC day and skips a published window', async t => {
+  const outputPath = await snapshotPath(t);
+  const now = Date.now();
+  const resort = resorts[0];
+  const seasonUrl = seasonCheckUrl(resort);
+  const options = { outputPath, allResorts: new Map([['first', resort]]), pause: async () => {} };
+  const initial = requestSequence([Response.json(weatherFixture()), seasonFixture(now)]);
+  await refreshForecasts({ ...options, now, requestOptions: initial.options });
+  assert.deepEqual(initial.calls.map(call => call.url), [weatherUrl(resort), seasonUrl]);
+  const previous = JSON.parse(await readFile(outputPath, 'utf8'));
+  const sameDay = requestSequence([Response.json(weatherFixture())]);
+  await refreshForecasts({ ...options, now, requestOptions: sameDay.options });
+  assert.deepEqual(sameDay.calls.map(call => call.url), [weatherUrl(resort)]);
+  assert.deepEqual(JSON.parse(await readFile(outputPath, 'utf8')).resorts.first.seasonCheck, previous.resorts.first.seasonCheck);
+
+  const nextDay = now + 86400000;
+  const later = requestSequence([Response.json(weatherFixture()), seasonFixture(nextDay)]);
+  await refreshForecasts({ ...options, now: nextDay, requestOptions: later.options });
+  assert.deepEqual(later.calls.map(call => call.url), [weatherUrl(resort), seasonUrl]);
+  const published = { ...previous, generatedAt: new Date(refreshWindowStart(now)).toISOString() };
+  await writeFile(outputPath, JSON.stringify(published));
+  const duplicate = requestSequence([]);
+  assert.equal(await refreshForecasts({ ...options, now, checkRefreshWindow: true, requestOptions: duplicate.options }), false);
+  assert.equal(duplicate.calls.length, 0);
+  assert.deepEqual(JSON.parse(await readFile(outputPath, 'utf8')), published);
+});
+
+test('forecast and season check 429s abort the entire refresh and preserve the snapshot byte for byte', async t => {
+  const outputPath = await snapshotPath(t);
+  const original = '{ "generatedAt": "2026-12-01T12:00:00Z", "resorts": {} }\n';
+  await writeFile(outputPath, original);
+  const options = { outputPath, allResorts: new Map([['first', resorts[0]], ['second', resorts[1]]]), pause: async () => {} };
+  for (const stage of ['forecast', 'season', 'second-resort']) {
+    const rateLimit = new Response('rate limited', { status: 429, headers: { 'Retry-After': '300', 'X-RateLimit-Window': '86400' } });
+    const responses = [];
+    if (stage !== 'forecast') responses.push(Response.json(weatherFixture()));
+    if (stage === 'second-resort') responses.push(seasonFixture(Date.now()));
+    responses.push(rateLimit);
+    const expectedCalls = responses.length;
+    const sequence = requestSequence(responses);
+    await assert.rejects(refreshForecasts({ ...options, requestOptions: sequence.options }), /HTTP 429.*Retry-After=300.*X-RateLimit-Window=86400/);
+    assert.equal(sequence.calls.length, expectedCalls);
+    assert.equal(await readFile(outputPath, 'utf8'), original);
+  }
+});
+
+test('an unavailable season check is attempted again on the next UTC day', async t => {
+  const outputPath = await snapshotPath(t);
+  const now = Date.now();
+  const options = { outputPath, allResorts: new Map([['first', resorts[0]]]), pause: async () => {} };
+  const failedCheck = requestSequence([Response.json(weatherFixture()), new Response(null, { status: 404 })]);
+  await refreshForecasts({ ...options, now, requestOptions: failedCheck.options });
+  assert.equal(failedCheck.calls.length, 2);
+
+  const sameDay = requestSequence([Response.json(weatherFixture())]);
+  await refreshForecasts({ ...options, now, requestOptions: sameDay.options });
+  assert.equal(sameDay.calls.length, 1);
+  const nextDay = now + 86400000;
+  const later = requestSequence([Response.json(weatherFixture()), seasonFixture(nextDay)]);
+  await refreshForecasts({ ...options, now: nextDay, requestOptions: later.options });
+  assert.equal(later.calls.length, 2);
 });

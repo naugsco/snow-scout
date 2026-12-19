@@ -1,8 +1,13 @@
 name: Fetch Resort Data
 on:
   schedule:
-    - cron: '17 * * * *'  # Northern and southern ski seasons
-  workflow_dispatch: {}
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      backup:
+        description: Cloudflare backup refresh
+        type: boolean
+        default: false
 concurrency:
   group: resort-data-updates
   cancel-in-progress: false
@@ -14,21 +19,31 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # Read the latest published snapshot after acquiring the concurrency slot.
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: node --test tests/conditions.test.mjs tests/source-repair.test.mjs tests/weather-location.test.mjs tests/current-snow.test.mjs tests/snow-preservation.test.mjs tests/powder-alert.test.mjs tests/weather-request.test.mjs
       - run: node scripts/fetch_resort_forecasts.mjs
+        id: forecasts
+        env:
+          CHECK_REFRESH_WINDOW: ${{ github.event_name == 'schedule' || inputs.backup == true }}
       - run: node scripts/fetch_resort_conditions.mjs
+        if: steps.forecasts.outputs.updated == 'true'
       - run: node scripts/audit_resort_sources.mjs
+        if: steps.forecasts.outputs.updated == 'true'
       - run: node --test tests/data-snapshots.test.mjs
+        if: steps.forecasts.outputs.updated == 'true'
       - name: Preserve source health evidence
+        if: steps.forecasts.outputs.updated == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: resort-source-health
           path: data/resort-source-health.json
           retention-days: 7
       - name: Commit updated data
+        if: steps.forecasts.outputs.updated == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

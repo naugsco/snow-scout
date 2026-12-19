@@ -14,10 +14,12 @@ A cloud-hosted scheduled-handler test using the stored secret dispatched
 This verifies a real cloud-to-GitHub dispatch separately from the hourly Cron
 registration; it is not a claim that a natural hourly tick was observed.
 
-`refresh-schedule.mjs` dispatches `fetch-conditions.yml` on `main` at minute 47
-of every UTC hour. The native GitHub minute-17 schedule stays enabled. The
-Worker skips dispatch when a collection is queued/running or a successful run
-finished within 50 minutes. Runs pending/active for over an hour, invalid API
+`fetch-conditions.yml` is scheduled for minute 17 of every even UTC hour.
+`refresh-schedule.mjs` checks at minute 47 and dispatches only if the window
+has no refresh attempt and no collection is queued or running. A failed
+attempt also suppresses backup dispatch for that window. The workflow checks
+the published snapshot again after acquiring its concurrency slot.
+Runs pending/active for over an hour, invalid API
 responses, missing credentials and dispatch failures raise errors in the Cron
 invocation. The collection job has a 20-minute runtime limit; the separate
 archive job can hold their shared data queue for up to 30 minutes.
@@ -46,14 +48,17 @@ the native cron expression would not address those missed events.
    Cron propagation can take up to 15 minutes. Watch a real scheduled invocation
    with `wrangler tail --config worker/wrangler.jsonc` and check that an overdue
    refresh produces a `workflow_dispatch` Actions run and then a successful Pages
-   deployment. A recent native/manual run should log `recent-success` instead.
+   deployment. An existing native/manual attempt should log `already-attempted`.
 4. Check live `data/resort-forecasts.json` and `data/resort-conditions.json`
    timestamps and coverage, including Heavenly and Northstar. A green workflow
    can still contain per-resort provider failures; read the forecast summary and
    source-health artifact. The forecast/season-check requests retry one transient
    502/503/504 or connection/timeout error after one second; quota, auth,
-   certificate, JSON and schema failures are not retried. Failure never renews
-   an old report or invents weather/terrain values.
+   certificate, JSON and schema failures are not retried. A 429 stops the
+   workflow before publication and logs rate-limit headers when supplied.
+   The season snowfall check is reused across refreshes for the same UTC day
+   and terrain location. Failure never renews an old report or invents
+   weather/terrain values.
 
 The token is used only by the scheduled handler, against a fixed GitHub API
 repository/workflow URL. There is no public HTTP dispatch endpoint. Do not

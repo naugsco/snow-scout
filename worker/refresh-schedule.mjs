@@ -1,6 +1,7 @@
+import { refreshWindowStart } from '../js/resort-refresh-window.mjs';
+
 // Fixed repository/workflow: the secret needs only Actions read/write on snow-scout.
 const WORKFLOW = 'https://api.github.com/repos/naugsco/snow-scout/actions/workflows/fetch-conditions.yml';
-const RECENT_MS = 50 * 60 * 1000;
 const STUCK_MS = 60 * 60 * 1000;
 
 export async function runRefreshSchedule(env, { fetchImpl = fetch, now = Date.now() } = {}) {
@@ -28,13 +29,15 @@ export async function runRefreshSchedule(env, { fetchImpl = fetch, now = Date.no
     if (now - Date.parse(active.created_at) > STUCK_MS) throw new Error('A refresh run has been pending/active for more than one hour.');
     return { status: 'already-running', runId: active.id };
   }
-  const recent = runs.find(run => run.conclusion === 'success'
-    && Date.parse(run.updated_at) <= now && now - Date.parse(run.updated_at) < RECENT_MS);
-  if (recent) return { status: 'recent-success', runId: recent.id };
+  const windowStart = refreshWindowStart(now);
+  // Back up missed runs. A failed attempt can indicate a provider cooldown.
+  const attempted = runs.find(run => Date.parse(run.created_at) >= windowStart
+    || Date.parse(run.updated_at) >= windowStart);
+  if (attempted) return { status: 'already-attempted', runId: attempted.id };
 
   const dispatched = await fetchImpl(`${WORKFLOW}/dispatches`, {
     method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ref: 'main' }), redirect: 'manual', signal: AbortSignal.timeout(15000)
+    body: JSON.stringify({ ref: 'main', inputs: { backup: 'true' } }), redirect: 'manual', signal: AbortSignal.timeout(15000)
   });
   if (dispatched.status !== 204) throw new Error(`Refresh schedule dispatch failed (HTTP ${dispatched.status}).`);
   return { status: 'dispatched' };

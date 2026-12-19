@@ -24,7 +24,7 @@ test('independent timer dispatches only the fixed refresh workflow on main when 
   const dispatch = mock.calls[1];
   assert.equal(dispatch.url, 'https://api.github.com/repos/naugsco/snow-scout/actions/workflows/fetch-conditions.yml/dispatches');
   assert.equal(dispatch.options.method, 'POST');
-  assert.deepEqual(JSON.parse(dispatch.options.body), { ref: 'main' });
+  assert.deepEqual(JSON.parse(dispatch.options.body), { ref: 'main', inputs: { backup: 'true' } });
   assert.equal(dispatch.options.headers.Authorization, 'Bearer test-only-token');
   assert.ok(mock.calls.every(call => call.options.redirect === 'manual'));
   assert.ok(mock.calls.every(call => call.options.signal instanceof AbortSignal));
@@ -32,7 +32,9 @@ test('independent timer dispatches only the fixed refresh workflow on main when 
 
 test('recent successful native/manual runs and active runs suppress duplicate dispatches', async () => {
   for (const [runs, status] of [
-    [[run(30)], 'recent-success'],
+    [[run(30)], 'already-attempted'],
+    [[run(5, { conclusion: 'failure' })], 'already-attempted'],
+    [[run(46)], 'already-attempted'],
     [[run(5, { status: 'queued', conclusion: null }), run(120)], 'already-running'],
     [[run(5, { status: 'in_progress', conclusion: null }), run(120)], 'already-running']
   ]) {
@@ -40,7 +42,7 @@ test('recent successful native/manual runs and active runs suppress duplicate di
     assert.equal((await runRefreshSchedule(env, { ...mock, now })).status, status);
     assert.equal(mock.calls.length, 1);
   }
-  for (const runs of [[], [run(5, { conclusion: 'failure' })], [run(60)]]) {
+  for (const runs of [[], [run(48, { conclusion: 'failure' })], [run(60)]]) {
     assert.equal((await runRefreshSchedule(env, { ...api(runs), now })).status, 'dispatched');
   }
 });
@@ -59,9 +61,11 @@ test('missing credentials, stuck runs, API/schema failures and failed dispatches
   await assert.rejects(worker.scheduled({}, {}), /GITHUB_REFRESH_TOKEN/);
 });
 
-test('hourly Cron handler is configured and has no unauthenticated public dispatch route', async () => {
+test('primary and backup use the same two-hour UTC windows with no public dispatch route', async () => {
   const config = JSON.parse(await readFile(new URL('../worker/wrangler.jsonc', import.meta.url)));
-  assert.deepEqual(config.triggers.crons, ['47 * * * *']);
+  assert.deepEqual(config.triggers.crons, ['47 */2 * * *']);
+  const workflow = await readFile(new URL('../.github/workflows/fetch-conditions.yml', import.meta.url), 'utf8');
+  assert.ok(workflow.includes("cron: '17 */2 * * *'"));
   assert.equal(config.vars.OPENWEATHER_ENABLED, 'true');
   assert.equal((await worker.fetch(new Request('https://worker/api/refresh', { method: 'POST' }), env)).status, 405);
 });

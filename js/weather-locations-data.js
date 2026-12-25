@@ -1154,5 +1154,16 @@ export const WEATHER_LOCATIONS = {
     "featureName": "Huka",
     "sourceUrl": "https://openskimap.org/#15/-45.0568316/168.8211147",
     "elevationM": null
+  },
+  "Sierra-at-Tahoe": {
+    "lat": 38.7950391,
+    "lon": -120.080301,
+    "label": "Mapped ski terrain",
+    "method": "trail-spatial-median",
+    "terrainFile": "sierra-at-tahoe.geojson",
+    "featureId": "258b85e5a9e2bacda4de2cb21050209b5e94019a",
+    "featureName": "Corkscrew",
+    "sourceUrl": "https://openskimap.org/#15/38.7950391/-120.080301",
+    "elevationM": null
   }
 };

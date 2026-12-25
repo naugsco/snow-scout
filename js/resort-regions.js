@@ -31,7 +31,8 @@ const groups = {
     "June Mountain",
     "Big Bear Mountain",
     "Palisades Tahoe",
-    "Sugar Bowl"
+    "Sugar Bowl",
+    "Sierra-at-Tahoe"
   ],
   "Vermont": [
     "Stowe",
@@ -131,7 +132,7 @@ RESORT_SUBREGIONS.set('Heavenly', ['California', 'Nevada']);
 // state or national borders. Membership is an explicit list, not a radius.
 export const RESORT_AREAS = [
   { id: 'lake-tahoe', label: 'Lake Tahoe',
-    resorts: ['Heavenly', 'Kirkwood', 'Northstar', 'Palisades Tahoe', 'Sugar Bowl'] }
+    resorts: ['Heavenly', 'Kirkwood', 'Northstar', 'Palisades Tahoe', 'Sierra-at-Tahoe', 'Sugar Bowl'] }
 ];
 export function subregionsFor(resort) { return RESORT_SUBREGIONS.get(resort.name) || []; }
 export function regionMatches(resort, filter) {

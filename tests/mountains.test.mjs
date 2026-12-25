@@ -24,9 +24,9 @@ test('every catalog resort has a unique, resolvable mountain link', () => {
   }
 });
 
-test('all 105 canonical resorts have their own local trail and lift snapshot', async () => {
+test('all 106 canonical resorts have their own local trail and lift snapshot', async () => {
   const names = new Set(RAW_RESORTS.map(resort => resort.name === 'Squaw Valley Alpine Meadows' ? 'Palisades Tahoe' : resort.name));
-  assert.equal(names.size, 105);
+  assert.equal(names.size, 106);
   assert.equal(Object.keys(TRAIL_CATALOG).length, names.size);
   for (const name of names) {
     const config = mountainConfig({name});

@@ -1,4 +1,4 @@
-import { WEATHER_LOCATIONS } from './weather-locations-data.js?v=20261106-mountain-weather';
+import { WEATHER_LOCATIONS } from './weather-locations-data.js?v=20261225-sierra';
 
 export function weatherLocation(resort) {
   const point = WEATHER_LOCATIONS[resort.name];

@@ -21,7 +21,7 @@ test('state/province selections distinguish local membership and preserve worldw
 });
 test('the Lake Tahoe area spans California and Nevada and leaves out other Sierra resorts', () => {
   const names = resorts.filter(r => regionMatches(r, 'area:lake-tahoe')).map(r => r.name).sort();
-  assert.deepEqual(names, ['Heavenly', 'Kirkwood', 'Northstar', 'Palisades Tahoe', 'Sugar Bowl']);
+  assert.deepEqual(names, ['Heavenly', 'Kirkwood', 'Northstar', 'Palisades Tahoe', 'Sierra-at-Tahoe', 'Sugar Bowl']);
   assert.equal(regionMatches(resorts[0], 'area:unknown'), false);
 });
 test('every area member is a catalog resort and every area value can be counted', () => {

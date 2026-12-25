@@ -1,4 +1,4 @@
-import { FAVORITES_KEY } from './constants.js?v=20261021-sources-verified';
+import { FAVORITES_KEY } from './constants.js?v=20261225-sierra';
 
 export function loadFavorites() {
   try {

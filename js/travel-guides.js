@@ -1,4 +1,4 @@
-import { EXTENDED_TRAVEL_GUIDES } from './travel-guide-catalog.js?v=20261106-all-travel-guides';
+import { EXTENDED_TRAVEL_GUIDES } from './travel-guide-catalog.js?v=20261225-sierra';
 import { validDate, localDate } from './travel.js?v=20261106-all-travel-guides';
 
 // Manually reviewed route/area guidance, not a live availability feed.

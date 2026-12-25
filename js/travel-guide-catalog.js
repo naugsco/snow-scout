@@ -110,6 +110,10 @@ add('Palisades Tahoe','RNO','https://www.palisadestahoe.com/plan-your-visit/trav
 add('Sugar Bowl','RNO','https://www.sugarbowl.com/directions','https://www.sugarbowl.com/hotel','Donner Summit, California, USA',[
   ['Sugar Bowl village','Confirm arrival and baggage handling with the lodge; village access differs from day parking.'],['Truckee / Donner Lake','Off-mountain lodging requires a separate road or local transit journey.']
 ],'Check Donner Summit road conditions and the correct village or Judah arrival point. No direct airport shuttle has been verified in this guide.');
+add('Sierra-at-Tahoe','RNO','https://sierraattahoe.com/plan-your-day-sierra/','https://sierraattahoe.com/faq/','Twin Bridges and South Lake Tahoe, California, USA',[
+  ['South Lake Tahoe','A town base about 12 miles north on Highway 50; arrange the mountain journey separately.'],['Meyers','A closer town base on Highway 50; there is no lodging at the ski area.']
+],'There is no lodging at the ski area. Check Highway 50 road conditions and parking reservation requirements; a Reno flight search is only a regional starting point.');
+entries['Sierra-at-Tahoe'].reviewedAt = '2026-12-25';
 add('Stevens Pass','SEA','https://www.stevenspass.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx','https://www.stevenspass.com/explore-the-resort/during-your-stay/explore-lodging.aspx','Stevens Pass, Washington, USA',[
   ['Skykomish / Sky Valley','Lodging west of the pass; check the Highway 2 journey to the ski area.'],['Leavenworth','An east-side town base; the mountain journey is separate from your airport trip.']
 ],'Lodging is on either side of Stevens Pass. Check Highway 2 restrictions and parking reservations; a Seattle flight search is only a regional starting point.');

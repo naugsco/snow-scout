@@ -16,7 +16,7 @@ import { zonedTimestamp } from './source-time.mjs';
 import {
   parseAltaPayload, parseMtnfeedPayload, parsePowdrPayload, parseReportPalPayload, parseMcTerrain,
   parseAbasinTerrain, parseKillingtonTerrain, parseJacksonHoleTerrain, parseRevelstokeTerrain, htmlText, visibleHtml,
-  parseSugarBowlConditions, parseBanffSunshineConditions
+  parseSugarBowlConditions, parseBanffSunshineConditions, parseSierraConditions
 } from './resort-parsers.mjs';
 
 const USER_AGENT = 'SnowScoutConditionFetcher/1.0 (+https://local.snowscout)';
@@ -376,6 +376,11 @@ async function parseRevelstoke(entry) {
 
 // Snow-report-only pages: terrain stays unavailable rather than inferred.
 const SNOW_PAGE_PARSERS = { sugarbowl: parseSugarBowlConditions, banffsunshine: parseBanffSunshineConditions };
+
+async function parseSierra(entry) {
+  const parsed = parseSierraConditions(await fetchText(entry.conditionsUrl), entry.timezone);
+  return { ...parsed, sources: { conditions: entry.conditionsUrl, terrain: entry.conditionsUrl } };
+}
 async function parseSnowPage(entry) {
   const parsed = SNOW_PAGE_PARSERS[entry.adapter](await fetchText(entry.conditionsUrl), entry.timezone);
   return { ...parsed, terrainStatus: 'unavailable', sources: { conditions: entry.conditionsUrl, terrain: null } };
@@ -416,6 +421,8 @@ async function parseEntry(entry) {
       return parseRevelstoke(entry);
     case 'sugarbowl': case 'banffsunshine':
       return parseSnowPage(entry);
+    case 'sierra':
+      return parseSierra(entry);
     case 'open-meteo':
       return parseOpenMeteo(entry);
     default:

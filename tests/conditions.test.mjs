@@ -24,10 +24,10 @@ function weatherFixture(at = now) {
   };
 }
 
-test('all 105 canonical resorts start with no generated condition values', async () => {
+test('all 106 canonical resorts start with no generated condition values', async () => {
   globalThis.localStorage = { getItem: () => null };
   const { resorts } = await import('../js/resorts.js?v=20261021-sources-verified');
-  assert.equal(resorts.length, 105);
+  assert.equal(resorts.length, 106);
   assert.equal(loadAllResorts().size, resorts.length);
   for (const resort of resorts) {
     assert.deepEqual(resort.metrics, emptyMetrics(), resort.name);
@@ -150,7 +150,7 @@ test('loader clears old condition fields on null, missing entries, and errors; p
 test('every configured official feed is matched using the same canonical keys as the browser', async () => {
   const sources = JSON.parse(await readFile(new URL('../data/resort-condition-sources.json', import.meta.url), 'utf8'));
   const entries = collectionEntries(sources);
-  assert.equal(entries.size, 105);
+  assert.equal(entries.size, 106);
   assert.equal([...entries.values()].filter(e => e.adapter !== 'open-meteo').length, sources.length);
   assert.equal(entries.get('wildcat').adapter, 'vail');
   assert.equal(entries.get('mammoth').adapter, 'mtnfeed');

@@ -1,4 +1,4 @@
-import { TRAIL_CATALOG } from './trail-catalog.js?v=20261021-sources-verified';
+import { TRAIL_CATALOG } from './trail-catalog.js?v=20261225-sierra';
 
 export function mountainSlug(name) {
   return name.toLowerCase().replace(/\(.*?\)/g, '').replace(/&/g, 'and')

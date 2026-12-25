@@ -1,8 +1,8 @@
 import { powderAlert } from './powder-alert.js?v=20261109-powder-alert';
 import { preservationExplanation } from './snow-preservation.js?v=20261109-preservation';
 import { isQualityMetric, qualityAssessment, qualityExplanation, forecastTradeoffs } from './snow-quality.js?v=20261109-preservation';
-import { RESORT_AREAS, availableSubregions, regionMatches } from './resort-regions.js?v=20261225-tahoe-area';
-import { PASS_FILTERS, REGION_FILTERS } from './constants.js?v=20261021-sources-verified';
+import { RESORT_AREAS, availableSubregions, regionMatches } from './resort-regions.js?v=20261225-sierra';
+import { PASS_FILTERS, REGION_FILTERS } from './constants.js?v=20261225-sierra';
 import { state, saveFavorites } from './state.js?v=20261021-sources-verified';
 import { resorts } from './resorts.js?v=20261021-sources-verified';
 import { formatInches, formatRunAccess, formatPassLabel } from './utils.js?v=20261106-mountain-weather';

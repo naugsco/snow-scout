@@ -127,8 +127,15 @@ for (const [region, names] of Object.entries(groups)) {
   for (const name of names) RESORT_SUBREGIONS.set(name, [region]);
 }
 RESORT_SUBREGIONS.set('Heavenly', ['California', 'Nevada']);
+// Destination areas group resorts that travelers plan together, even across
+// state or national borders. Membership is an explicit list, not a radius.
+export const RESORT_AREAS = [
+  { id: 'lake-tahoe', label: 'Lake Tahoe',
+    resorts: ['Heavenly', 'Kirkwood', 'Northstar', 'Palisades Tahoe', 'Sugar Bowl'] }
+];
 export function subregionsFor(resort) { return RESORT_SUBREGIONS.get(resort.name) || []; }
 export function regionMatches(resort, filter) {
+  if (filter.startsWith('area:')) return RESORT_AREAS.some(area => area.id === filter.slice(5) && area.resorts.includes(resort.name));
   return filter === 'all' || resort.region === filter ||
     (filter.startsWith('north-america:') && subregionsFor(resort).includes(filter.slice(14)));
 }

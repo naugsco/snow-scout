@@ -15,7 +15,7 @@ import {
   renderDashboard, renderFilters, renderUpdatedAt, filteredResorts,
   ensureSelectionVisible, toggleFavorite, setOnResortClick,
   setOnCompareToggle, loadHeatmapSeason, hideHeatmapPreview, refreshHeatmapPreview, reportPreviewForecastError, refreshCurrentSnow, refreshPowderAlerts
-} from './dashboard.js?v=20261121-base-depth3';
+} from './dashboard.js?v=20261225-tahoe-area';
 import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20261121-base-depth2';
 import { icon, hydrateIcons } from './ui-icons.js?v=20261021-sources-verified';
 import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20261119-resort-controls';

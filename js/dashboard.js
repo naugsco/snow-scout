@@ -1,7 +1,7 @@
 import { powderAlert } from './powder-alert.js?v=20261109-powder-alert';
 import { preservationExplanation } from './snow-preservation.js?v=20261109-preservation';
 import { isQualityMetric, qualityAssessment, qualityExplanation, forecastTradeoffs } from './snow-quality.js?v=20261109-preservation';
-import { availableSubregions, regionMatches } from './resort-regions.js?v=20261107-resort-view';
+import { RESORT_AREAS, availableSubregions, regionMatches } from './resort-regions.js?v=20261225-tahoe-area';
 import { PASS_FILTERS, REGION_FILTERS } from './constants.js?v=20261021-sources-verified';
 import { state, saveFavorites } from './state.js?v=20261021-sources-verified';
 import { resorts } from './resorts.js?v=20261021-sources-verified';
@@ -125,6 +125,10 @@ export function renderFilters(selectPassFilter, selectRegionFilter) {
     for (const filter of REGION_FILTERS) {
       regionSelect.add(new Option(filter.id === 'all' ? 'Worldwide' : filter.label.replace(/^[^A-Za-z]+/, ''), filter.id));
       if (filter.id === 'north-america') {
+        const areas = document.createElement('optgroup');
+        areas.label = 'North America · Ski areas';
+        for (const area of RESORT_AREAS) areas.appendChild(new Option(area.label, `area:${area.id}`));
+        regionSelect.appendChild(areas);
         const group = document.createElement('optgroup');
         group.label = 'North America · States & provinces';
         for (const region of availableSubregions(resorts)) group.appendChild(new Option(region, `north-america:${region}`));

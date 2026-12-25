@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { zonedTimestamp } from '../scripts/source-time.mjs';
-import { parseAltaPayload, parseMtnfeedPayload, parsePowdrPayload, parseReportPalPayload, parseMcTerrain, parseAbasinTerrain, parseKillingtonTerrain, parseJacksonHoleTerrain, parseRevelstokeTerrain, visibleHtml, parseSugarBowlConditions, parseBanffSunshineConditions } from '../scripts/resort-parsers.mjs';
+import { parseAltaPayload, parseMtnfeedPayload, parsePowdrPayload, parseReportPalPayload, parseMcTerrain, parseAbasinTerrain, parseKillingtonTerrain, parseJacksonHoleTerrain, parseRevelstokeTerrain, visibleHtml, parseSugarBowlConditions, parseSierraConditions, parseBanffSunshineConditions } from '../scripts/resort-parsers.mjs';
 import { reportTimestamp, parseSingleDepth, applyWeatherFallback, collectEntry, parseVailTerrain } from '../scripts/fetch_resort_conditions.mjs';
 import { normalizeConditionMetrics, assessConditions } from '../js/condition-data.js';
 import { chooseConditions } from '../js/condition-selection.js';
@@ -289,4 +289,18 @@ test('season totals are collected from feeds, kept apart from recent-snow fallba
   const parsed = parseSeasonCheck({ daily_units: { snowfall_sum: 'cm' }, daily: { time: days, snowfall_sum: days.map(() => 2.54) } }, 'u');
   assert.deepEqual([parsed.snowfallInches, parsed.from, parsed.through], [92, '2026-08-21', '2026-11-20']);
   assert.throws(() => parseSeasonCheck({ daily_units: { snowfall_sum: 'cm' }, daily: { time: days, snowfall_sum: days.map((_, i) => i === 5 ? null : 1) } }, 'u'), /incomplete/);
+});
+
+const sierraPage = (clock) => `<p>24 Hour Snowfall</p><p>Summit</p><p>Base</p>
+<p>12 Hour</p><p>1&#8243;</p><p>0&#8243;</p><p>24 Hour</p><p>6&#8243;</p><p>4&#8243;</p><p>48 Hour</p><p>9&#8243;</p><p>7&#8243;</p>
+<p>7-Day</p><p>13&#8243;</p><p>13&#8243;</p><p>Depth</p><p>37&#8243;</p><p>26&#8243;</p><p>YTD</p><p>79&#8243;</p><p>74&#8243;</p>
+<p>27°</p><p>High</p><p>34°</p><p>Lifts Open</p><p><strong><em>7</em></strong><span>/14</span></p>
+<p>Runs Open</p><p>41</p><span>/50</span><p>Runs Groomed</p><p>23</p><span>/50</span><p>${clock}</p><p>Snow Reporter&#8217;s Message</p>`;
+test('Sierra-at-Tahoe reports the summit column with its dated report clock', () => {
+  const parsed = parseSierraConditions(sierraPage('Thu Dec 24, 2026 7:00 AM'), 'America/Los_Angeles');
+  assert.equal(parsed.snowReportedAt, '2026-12-24T15:00:00.000Z');
+  assert.deepEqual(parsed.metrics, { snow24h: 6, snow48h: 9, baseDepth: 37, tempF: 27, liftsOpen: 7, runsOpen: 41, runsTotal: 50, groomedRuns: 23 });
+  assert.equal(parsed.seasonTotalInches, 79);
+  assert.throws(() => parseSierraConditions(sierraPage(''), 'America/Los_Angeles'), /no valid report timestamp/);
+  assert.throws(() => parseSierraConditions('<p>Closed for the season</p>', 'America/Los_Angeles'), /no snowfall table/);
 });

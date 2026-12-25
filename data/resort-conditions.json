@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generatedAt": "2026-12-25T02:50:13.375Z",
   "summary": {
-    "ok": 105
+    "ok": 106
   },
   "resorts": {
     "vail": {
@@ -4261,6 +4261,48 @@
       "temperatureReportedAt": "2026-12-25T02:00:00.000Z",
       "snowReportedAt": "2026-12-25T02:00:00.000Z",
       "note": "Weather-model estimates at the selected ski-terrain location (1728 m). Resort snow report unavailable; these are not resort measurements. A model can miss snowfall happening now."
+    },
+    "sierra at tahoe": {
+      "status": "ok",
+      "resort": "Sierra-at-Tahoe",
+      "adapter": "sierra",
+      "checkedAt": "2026-12-25T03:09:28.492Z",
+      "snowReportedAt": "2026-12-24T15:00:00.000Z",
+      "terrainReportedAt": "2026-12-24T15:00:00.000Z",
+      "terrainTimestampKind": "reported",
+      "sourceUpdatedText": "Thu Dec 24, 2026 7:00 AM",
+      "snowStatus": "ready",
+      "terrainStatus": "ready",
+      "note": "Summit values from the official Sierra-at-Tahoe weather and snow report.",
+      "metrics": {
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": null,
+        "daysSinceSnow": null,
+        "baseDepth": 37,
+        "tempF": 27,
+        "runsOpen": 41,
+        "runsTotal": 50,
+        "groomedRuns": 23,
+        "liftsOpen": 7
+      },
+      "sources": {
+        "conditions": "https://sierraattahoe.com/weather-snow-report/",
+        "terrain": "https://sierraattahoe.com/weather-snow-report/"
+      },
+      "seasonSnowfall": {
+        "inches": 79,
+        "reportedAt": "2026-12-24T15:00:00.000Z",
+        "source": "resort",
+        "modelCheckInches": 58.4,
+        "modelCheckFrom": "2026-09-24"
+      },
+      "issues": [],
+      "snowSourceKind": "reported",
+      "primarySnowStatus": "ready",
+      "officialSnowReportedAt": "2026-12-24T15:00:00.000Z",
+      "temperatureKind": "reported",
+      "temperatureReportedAt": "2026-12-24T15:00:00.000Z"
     }
   }
 }

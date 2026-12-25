@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T02:50:13.446Z",
+  "generatedAt": "2026-12-25T03:09:28.550Z",
   "conditionsGeneratedAt": "2026-12-25T02:50:13.375Z",
   "forecastsGeneratedAt": "2026-12-25T02:49:21.720Z",
   "coverage": {
-    "resorts": 105,
-    "officialConfigured": 65,
-    "reportedSnow": 38,
+    "resorts": 106,
+    "officialConfigured": 66,
+    "reportedSnow": 39,
     "modeledSnow": 67,
-    "terrain": 58,
+    "terrain": 59,
     "forecast": 105,
     "fields": {
-      "snow24h": 104,
-      "snow48h": 101,
+      "snow24h": 105,
+      "snow48h": 102,
       "snow72h": 86,
-      "baseDepth": 96,
-      "tempF": 105,
-      "runsOpen": 58,
-      "runsTotal": 57,
-      "groomedRuns": 37
+      "baseDepth": 97,
+      "tempF": 106,
+      "runsOpen": 59,
+      "runsTotal": 58,
+      "groomedRuns": 38
     }
   },
   "byAdapter": {
@@ -118,6 +118,13 @@
       "snowReported": 1,
       "snowModeled": 0,
       "terrain": 0,
+      "primaryErrors": 0
+    },
+    "sierra": {
+      "resorts": 1,
+      "snowReported": 1,
+      "snowModeled": 0,
+      "terrain": 1,
       "primaryErrors": 0
     }
   },
@@ -3449,7 +3456,7 @@
       "checkedAt": "2026-12-25T02:50:12.082Z",
       "snowReportedAt": "2026-12-25T02:00:00.000Z",
       "officialSnowReportedAt": "2026-12-25T02:00:00.000Z",
-      "forecastStatus": "ready",
+      "forecastStatus": "unavailable",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
@@ -4069,6 +4076,42 @@
       ],
       "sources": {
         "weatherModel": "https://api.open-meteo.com/v1/forecast?latitude=-45.0568&longitude=168.8211&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime"
+      },
+      "issues": []
+    },
+    "sierra at tahoe": {
+      "key": "sierra at tahoe",
+      "resort": "Sierra-at-Tahoe",
+      "adapter": "sierra",
+      "officialConfigured": true,
+      "snowStatus": "ready",
+      "snowKind": "reported",
+      "primarySnowStatus": "ready",
+      "terrainStatus": "ready",
+      "terrainTimestampKind": "reported",
+      "checkedAt": "2026-12-25T03:09:28.492Z",
+      "snowReportedAt": "2026-12-24T15:00:00.000Z",
+      "officialSnowReportedAt": "2026-12-24T15:00:00.000Z",
+      "terrainReportedAt": "2026-12-24T15:00:00.000Z",
+      "forecastStatus": "ready",
+      "metrics": {
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": null,
+        "daysSinceSnow": null,
+        "baseDepth": 37,
+        "tempF": 27,
+        "runsOpen": 41,
+        "runsTotal": 50,
+        "groomedRuns": 23,
+        "liftsOpen": 7
+      },
+      "missingFields": [
+        "snow72h"
+      ],
+      "sources": {
+        "conditions": "https://sierraattahoe.com/weather-snow-report/",
+        "terrain": "https://sierraattahoe.com/weather-snow-report/"
       },
       "issues": []
     }

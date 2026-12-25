@@ -1,7 +1,7 @@
 import { bindTVMode } from './tv-mode.js?v=20261107-resort-view';
 import { bindOutboundClicks } from './outbound-clicks.js?v=20261121-clicks';
 import { openTripComparison, refreshTripComparison } from './trip-comparison.js?v=20261121-season-reports';
-import { DEFAULT_WEBCAM_PAGES } from './constants.js?v=20261021-sources-verified';
+import { DEFAULT_WEBCAM_PAGES } from './constants.js?v=20261225-sierra';
 import { state, setUseMetric, setTheme } from './state.js?v=20261021-sources-verified';
 import { normalizeResortName, getSourceKeyForResort, webcamPages } from './utils.js?v=20261106-mountain-weather';
 import { resorts } from './resorts.js?v=20261021-sources-verified';
@@ -15,7 +15,7 @@ import {
   renderDashboard, renderFilters, renderUpdatedAt, filteredResorts,
   ensureSelectionVisible, toggleFavorite, setOnResortClick,
   setOnCompareToggle, loadHeatmapSeason, hideHeatmapPreview, refreshHeatmapPreview, reportPreviewForecastError, refreshCurrentSnow, refreshPowderAlerts
-} from './dashboard.js?v=20261225-tahoe-area';
+} from './dashboard.js?v=20261225-sierra';
 import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20261121-base-depth2';
 import { icon, hydrateIcons } from './ui-icons.js?v=20261021-sources-verified';
 import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20261119-resort-controls';

@@ -3078,6 +3078,30 @@
       "status": "official-page-only",
       "feeds": [],
       "note": "Official page provides dated snapshot URLs; its camera thumbnails did not display during review."
+    },
+    {
+      "resort": "Sierra-at-Tahoe",
+      "sourceKey": "sierra at tahoe",
+      "webcamPage": "https://sierraattahoe.com/live-cams/",
+      "status": "source-verified",
+      "feeds": [
+        {
+          "title": "Grandview",
+          "kind": "iframe",
+          "url": "https://www.youtube.com/embed/adxDs4z-y34?autoplay=0&mute=1&rel=0"
+        },
+        {
+          "title": "Plaza Cam",
+          "kind": "iframe",
+          "url": "https://www.youtube.com/embed/1-FFKHkaYJE?autoplay=0&mute=1&rel=0"
+        },
+        {
+          "title": "West Bowl",
+          "kind": "iframe",
+          "url": "https://www.youtube.com/embed/4Ue3Ph-kJAc?autoplay=0&mute=1&rel=0"
+        }
+      ],
+      "note": "YouTube live players embedded on the official camera page, reviewed 2026-12-25. The Summit Cam uses a separate player and stays on the official page."
     }
   ],
   "auditNote": "HTTP checks verify media responses and player pages, not continuous video availability or image freshness. Snapshot content was visually reviewed; providers may retain an older image."

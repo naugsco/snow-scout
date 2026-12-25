@@ -122,10 +122,13 @@ export const RAW_RESORTS = [
   { name: "Megève", lat: 45.8569, lon: 6.6178, pass: "mountain-collective" },
   { name: "Mt Buller", lat: -37.1466, lon: 146.4494, pass: "mountain-collective" },
   { name: "Coronet Peak", lat: -44.9265, lon: 168.7371, pass: "mountain-collective" },
-  { name: "The Remarkables", lat: -45.0522, lon: 168.8142, pass: "mountain-collective" }
+  { name: "The Remarkables", lat: -45.0522, lon: 168.8142, pass: "mountain-collective" },
+  // New resorts go at the end: saved favorites are keyed by catalog position.
+  { name: "Sierra-at-Tahoe", lat: 38.7996, lon: -120.0808, pass: "ikon" }
 ];
 
 export const DEFAULT_WEBCAM_PAGES = {
+  "sierra at tahoe": "https://sierraattahoe.com/live-cams/",
   "vail": "https://www.vail.com/the-mountain/mountain-conditions/mountain-cams.aspx",
   "beaver creek": "https://www.beavercreek.com/the-mountain/mountain-conditions/mountain-cams.aspx",
   "breckenridge": "https://www.breckenridge.com/the-mountain/mountain-conditions/mountain-cams.aspx",
@@ -212,6 +215,7 @@ export const SELECTED_MARKER_HEIGHT = 520;
 export const FAVORITES_KEY = "snow-scout-favorites";
 
 export const DEFAULT_CONDITION_PAGES = {
+  "sierra at tahoe": "https://sierraattahoe.com/weather-snow-report/",
   "the remarkables": "https://www.theremarkables.co.nz/",
   "coronet peak": "https://www.coronetpeak.co.nz/",
   "mt buller": "https://www.mtbuller.com.au/",

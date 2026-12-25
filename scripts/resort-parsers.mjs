@@ -215,6 +215,36 @@ export function parseSugarBowlConditions(html, timezone) {
   };
 }
 
+// Sierra-at-Tahoe renders its report as labelled text with one dated clock. Columns are Summit then Base.
+// Snow Scout reports the summit column for snowfall and base depth.
+export function parseSierraConditions(html, timezone) {
+  const text = htmlText(visibleHtml(html)).replace(/&#8243;/g, '"').replace(/″/g, '"');
+  const report = text.match(/24 Hour Snowfall\s+Summit\s+Base\s+([\s\S]*?)Lifts Open/i)?.[1];
+  if (!report) throw new Error('Official snow report has no snowfall table.');
+  const summit = label => {
+    const value = report.match(new RegExp(`(?:^|\\s)${label}\\s+(\\d+(?:\\.\\d+)?)"`))?.[1];
+    if (value === undefined) throw new Error(`Official snow report has no ${label} value.`);
+    return number(value);
+  };
+  const clock = text.match(/(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\s+([A-Z][a-z]{2})\s+(\d{1,2}),\s+(\d{4})\s+(\d{1,2}):(\d{2})\s*(AM|PM)\s+Snow Reporter/i);
+  const month = clock ? MONTHS.findIndex(name => name.startsWith(clock[1].toLowerCase())) + 1 : 0;
+  const snowReportedAt = month ? zonedTimestamp(wallClock(clock[3], month, clock[2], clock[4], clock[5], clock[6]), timezone) : null;
+  if (!snowReportedAt) throw new Error('Official snow report has no valid report timestamp.');
+  const count = label => {
+    const match = text.match(new RegExp(`${label}\\s+(\\d+)\\s*/\\s*(\\d+)`, 'i'));
+    return match ? [number(match[1]), number(match[2])] : [null, null];
+  };
+  const [runsOpen, runsTotal] = count('Runs Open');
+  const temperature = report.match(/(-?\d+)°\s+High/i)?.[1];
+  return {
+    snowReportedAt, terrainReportedAt: snowReportedAt, sourceUpdatedText: clock[0].replace(/\s+Snow Reporter$/i, ''),
+    metrics: { snow24h: summit('24 Hour'), snow48h: summit('48 Hour'), baseDepth: summit('Depth'),
+      tempF: number(temperature), liftsOpen: count('Lifts Open')[0], runsOpen, runsTotal, groomedRuns: count('Runs Groomed')[0] },
+    seasonTotalInches: summit('YTD'),
+    note: 'Summit values from the official Sierra-at-Tahoe weather and snow report.'
+  };
+}
+
 // Banff Sunshine: "Updated: Friday, November 20th, 2026 7:01 PM", metric cards per mountain zone.
 // Snow Scout reports the Upper Mountain base.
 export function parseBanffSunshineConditions(html, timezone) {

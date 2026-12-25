@@ -1,4 +1,4 @@
-import { RAW_RESORTS } from './constants.js?v=20261021-sources-verified';
+import { RAW_RESORTS } from './constants.js?v=20261225-sierra';
 import {
   normalizeResortName,
   getRegion, getRegionLabel, inferStatus, getStatusText

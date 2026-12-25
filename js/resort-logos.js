@@ -111,6 +111,7 @@ const RESORT_DOMAINS = new Map([
   ['The Summit at Snoqualmie', 'summitatsnoqualmie.com'],
   ['Sun Valley', 'sunvalley.com'],
   ['Schweitzer', 'schweitzer.com'],
+  ['Sierra-at-Tahoe', 'sierraattahoe.com'],
 
   // Ikon Pass — Canada
   ['Tremblant', 'tremblant.ca'],

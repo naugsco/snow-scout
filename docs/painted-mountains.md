@@ -9,7 +9,7 @@ appearance is illustrative, not winter satellite imagery, observed snow cover,
 or current trail status. Terrain is exaggerated 1.5×. Painted trees illustrate
 forested imagery cells; they are not surveyed individual trees.
 
-All 105 catalog resorts have local trail and lift snapshots. The 104 added
+All 106 catalog resorts have local trail and lift snapshots. The 105 added
 resorts use OpenSkiData's explicit ski-area associations, resolved against
 reviewed upstream OSM/Skimap.org identifiers in `scripts/trail-resorts.json`.
 Nearby geometry is never assigned by proximity. Group destinations combine

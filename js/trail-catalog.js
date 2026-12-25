@@ -7430,5 +7430,61 @@ export const TRAIL_CATALOG = {
     "timestamp": "2026-10-19T01:00:00.000Z",
     "note": "",
     "source": "OpenSkiData"
+  },
+  "sierra-at-tahoe": {
+    "name": "Sierra-at-Tahoe",
+    "file": "sierra-at-tahoe.geojson",
+    "trails": 48,
+    "lifts": 13,
+    "center": [
+      -120.0789745,
+      38.7961507
+    ],
+    "bounds": [
+      -120.1034653,
+      38.7853664,
+      -120.0544838,
+      38.8069351
+    ],
+    "range": 6243,
+    "areas": [
+      {
+        "id": "0558a46359e12971010ba1ba17046a6bf304e6af",
+        "name": "Sierra-at-Tahoe Ski Resort",
+        "sources": [
+          {
+            "id": "relation/9963336",
+            "type": "openstreetmap"
+          },
+          {
+            "id": "525",
+            "type": "skimap.org"
+          }
+        ]
+      }
+    ],
+    "views": [
+      {
+        "id": "0558a46359e12971010ba1ba17046a6bf304e6af",
+        "name": "Sierra-at-Tahoe Ski Resort",
+        "center": [
+          -120.0789745,
+          38.7961507
+        ],
+        "bounds": [
+          -120.1034653,
+          38.7853664,
+          -120.0544838,
+          38.8069351
+        ],
+        "range": 6243
+      }
+    ],
+    "conventions": [
+      "north_america"
+    ],
+    "timestamp": "2026-12-24T01:00:00.000Z",
+    "note": "",
+    "source": "OpenSkiData"
   }
 };

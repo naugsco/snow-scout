@@ -6,7 +6,7 @@ import {
   conditionPages, webcamPages, webcamStreams, forecastCache, forecastRequests,
   getConditionsPageForResort
 } from './utils.js?v=20261106-mountain-weather';
-import { DEFAULT_CONDITION_PAGES } from './constants.js?v=20261021-sources-verified';
+import { DEFAULT_CONDITION_PAGES } from './constants.js?v=20261225-sierra';
 
 import { CONDITION_KEYS, isFresh } from './condition-data.js?v=20261021-sources-verified';
 import { chooseConditions } from './condition-selection.js?v=20261106-mountain-weather';

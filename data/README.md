@@ -8,7 +8,7 @@ hourly forecast collector. Whistler uses Roundhouse / PEAK 2 PEAK at the officia
 with Open-Meteo DEM elevation. They are not measured weather stations, guaranteed
 mid-elevation points, or conditions across every mountain in grouped destinations.
 Requested coordinates, returned model grid centers and elevation are recorded in
-each forecast. See `docs/mountain-weather-audit.md` for all 105 locations.
+each forecast. See `docs/mountain-weather-audit.md` for all 106 locations.
 Old model snapshots at changed locations are withheld rather than reused.
 The historical ERA5 season series below is unchanged and uses its existing
 coarse grid/catalog coordinates; do not compare it as an identical mountain station.

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generatedAt": "2026-12-25T02:49:21.720Z",
   "summary": {
-    "ok": 105,
+    "ok": 106,
     "error": 0,
     "preservationOk": 105,
     "preservationUnavailable": 0
@@ -18194,6 +18194,177 @@
         "from": "2026-09-24",
         "through": "2026-12-24",
         "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=-45.0568&longitude=168.8211&daily=snowfall_sum&past_days=92&forecast_days=1&timezone=GMT"
+      }
+    },
+    "sierra at tahoe": {
+      "weatherLocation": {
+        "latitude": 38.795,
+        "longitude": -120.0803,
+        "elevationM": 2329,
+        "gridLatitude": 38.80806,
+        "gridLongitude": -120.06237
+      },
+      "status": "ok",
+      "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=38.7950&longitude=-120.0803&daily=snowfall_sum%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cweather_code&hourly=snowfall%2Ctemperature_2m%2Csnow_depth%2Crain%2Cshowers%2Cwind_speed_10m%2Cwind_gusts_10m&wind_speed_unit=mph&precipitation_unit=mm&past_days=14&forecast_days=16&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime",
+      "forecast72h": 18.04,
+      "dailySnowfall": [
+        0,
+        4.66,
+        13.39,
+        0,
+        0,
+        1.79,
+        27.09,
+        13.75,
+        7.96,
+        0.52,
+        1.9,
+        11.74,
+        10.64,
+        1.96,
+        15.85,
+        6.81
+      ],
+      "dailyTime": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08"
+      ],
+      "remainingToday": {
+        "status": "ok",
+        "date": "2026-12-24",
+        "start": "2026-12-25T03:00:00.000Z",
+        "hourlySnowfallInches": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "snowPreservation": {
+        "version": 1,
+        "status": "ok",
+        "hours": 336,
+        "windowStart": "2026-12-11T03:00:00.000Z",
+        "asOf": "2026-12-25T03:00:00.000Z",
+        "snowfallInches": 9.5906,
+        "creditInches": 1.495,
+        "lastSnowAt": "2026-12-22T01:00:00.000Z",
+        "rainSinceFirstSnowMm": 0.1,
+        "warmHoursSinceFirstSnow": 4,
+        "aboveFreezingDegreeHoursC": 6.3333,
+        "possibleCrustInOlderLayers": true
+      },
+      "skiQuality": {
+        "version": 1,
+        "today": {
+          "status": "ok",
+          "rainMm": 0,
+          "minTempF": 23,
+          "maxTempF": 36,
+          "windMph": 25.5,
+          "gustMph": 52.6,
+          "start": "2026-12-24T04:00:00.000Z",
+          "end": "2026-12-25T03:00:00.000Z"
+        },
+        "upcoming": {
+          "status": "ok",
+          "rainMm": 0.2,
+          "minTempF": 7.3,
+          "maxTempF": 33.8,
+          "windMph": 26.7,
+          "gustMph": 62.6,
+          "start": "2026-12-25T04:00:00.000Z",
+          "end": "2026-12-28T03:00:00.000Z"
+        }
+      },
+      "tempMax": [
+        36.2,
+        28.8,
+        31.9,
+        33.8,
+        33,
+        29.5,
+        32.1,
+        30.1,
+        26.3,
+        24.4,
+        32,
+        27.1,
+        22.6,
+        32.1,
+        32.3,
+        24.5
+      ],
+      "tempMin": [
+        22,
+        19.5,
+        8,
+        7.3,
+        13.2,
+        12.3,
+        27.2,
+        23.1,
+        8.7,
+        6.8,
+        24.4,
+        18.9,
+        10.3,
+        4.3,
+        12.5,
+        14.1
+      ],
+      "weatherCodes": [
+        3,
+        75,
+        86,
+        45,
+        3,
+        75,
+        86,
+        86,
+        86,
+        73,
+        73,
+        86,
+        86,
+        75,
+        86,
+        75
+      ],
+      "timezone": "America/Los_Angeles",
+      "utcOffsetSeconds": -28800,
+      "updatedAt": "2026-12-25T03:09:27.036Z",
+      "periodStart": "2026-12-25T03:00:00.000Z",
+      "periodEnd": "2026-12-28T03:00:00.000Z",
+      "recentConditions": {
+        "snow24h": 0,
+        "snow48h": 0,
+        "snow72h": 0,
+        "daysSinceSnow": null,
+        "tempF": 24.3,
+        "baseDepth": 11.81
+      },
+      "recentConditionsAt": "2026-12-25T03:00:00.000Z",
+      "seasonCheck": {
+        "snowfallInches": 58.4,
+        "from": "2026-09-24",
+        "through": "2026-12-24",
+        "apiUrl": "https://api.open-meteo.com/v1/forecast?latitude=38.7950&longitude=-120.0803&daily=snowfall_sum&past_days=92&forecast_days=1&timezone=GMT"
       }
     }
   }

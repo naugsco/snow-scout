@@ -1,5 +1,5 @@
 import { createWeatherLayers } from './weather-layers.js?v=20261204-buffered-weather';
-import { CESIUM_ION_TOKEN } from './constants.js?v=20261021-sources-verified';
+import { CESIUM_ION_TOKEN } from './constants.js?v=20261225-sierra';
 import { paintedMaterial, paintImagery } from './painted-material.js?v=20261203-tile-orientation';
 import { trailColor } from './trail-style.js?v=20261021-sources-verified';
 

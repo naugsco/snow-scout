@@ -17,7 +17,7 @@ export const HEATMAP_METRICS = [
   { id: 'score', label: 'Snow potential', period: 'Snow + forecast', icon: 'sparkles', caption: 'potential score', description: 'Preserved snow + 72-hour forecast' },
   { id: 'bestToday', label: 'Best today', period: 'Verified open', icon: 'snowflake', caption: 'points · experimental', description: 'Weather-adjusted snow · Verified open terrain' },
   { id: 'powderAlert', label: 'Powder Alert', period: 'Snow + arrival', icon: 'snowflake', caption: 'Powder Alert score', description: '6″+ forecast days · Sooner snow ranks higher' },
-  { id: 'runsOpen', label: 'Runs open', period: 'Open runs', icon: 'mountain', caption: 'runs open', description: 'Verified open ski runs' }
+  { id: 'runsOpen', label: 'Runs open', period: '% of runs', icon: 'mountain', caption: 'runs open', description: 'Percentage of ski runs reported open' }
 ];
 
 export function snowScore(metrics, preservation) {
@@ -27,6 +27,11 @@ export function snowScore(metrics, preservation) {
 }
 
 export function metricValue(resort, metric, catalog = null) {
+  if (metric === 'runsOpen') {
+    const { runsOpen, runsTotal } = resort.metrics;
+    return Number.isFinite(runsOpen) && runsOpen >= 0 && Number.isFinite(runsTotal) && runsTotal > 0 && runsOpen <= runsTotal
+      ? runsOpen / runsTotal * 100 : null;
+  }
   if (metric === 'powderAlert') return powderAlert(resort.liveForecast).score;
   if (metric === 'season') return currentSnowfall(resort, catalog).total;
   if (metric === 'score') return forecastIsCurrent(resort.liveForecast) && isFresh(resort.liveForecast?.snowPreservation?.asOf)

@@ -15,8 +15,8 @@ import {
   renderDashboard, renderFilters, renderUpdatedAt, filteredResorts,
   ensureSelectionVisible, toggleFavorite, setOnResortClick,
   setOnCompareToggle, loadHeatmapSeason, hideHeatmapPreview, refreshHeatmapPreview, reportPreviewForecastError, refreshCurrentSnow, refreshPowderAlerts
-} from './dashboard.js?v=20261225-sierra';
-import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20261121-base-depth2';
+} from './dashboard.js?v=20261227-runs-percent';
+import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20261227-runs-percent';
 import { icon, hydrateIcons } from './ui-icons.js?v=20261021-sources-verified';
 import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20261119-resort-controls';
 import { parseHash, updateHash, initRouter } from './router.js?v=20261119-mobile-powder';

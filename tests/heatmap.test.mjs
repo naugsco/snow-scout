@@ -82,3 +82,14 @@ test('model base depths are muted: minimum tile size and outside the scale, even
   const rects = layoutHeatmap([{ ...reported, muted: false }, { ...reported, value: 10, muted: false }, { ...model, muted: true }], 300, 100);
   assert.ok(rects[2].width * rects[2].height < rects[0].width * rects[0].height, 'model tile is smaller than the top report');
 });
+
+
+test('runs open ranks by percentage and requires valid open and total counts', () => {
+  const resort = (name, runsOpen, runsTotal) => ({ name, metrics: { runsOpen, runsTotal } });
+  const rows = rankResorts([resort('Large', 40, 100), resort('Small', 9, 10),
+    resort('Closed', 0, 20), resort('Missing total', 4, null), resort('Zero total', 0, 0),
+    resort('Missing open', null, 10), resort('Invalid', 11, 10)], 'runsOpen');
+  assert.deepEqual(rows.slice(0, 3).map(row => [row.resort.name, row.value]),
+    [['Small', 90], ['Large', 40], ['Closed', 0]]);
+  assert.ok(rows.slice(3).every(row => row.value === null));
+});

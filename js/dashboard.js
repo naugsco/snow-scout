@@ -7,7 +7,7 @@ import { state, saveFavorites } from './state.js?v=20261021-sources-verified';
 import { resorts } from './resorts.js?v=20261021-sources-verified';
 import { formatInches, formatRunAccess, formatPassLabel } from './utils.js?v=20261106-mountain-weather';
 import { fetchSnowfallCatalog, currentSnowfall, seasonSourceText } from './season-snowfall.js?v=20261121-season-reports';
-import { HEATMAP_METRICS, rankResorts, heatColor, layoutHeatmap, isMutedRow, MUTED_TILE_COLOR } from './heatmap-metrics.js?v=20261121-base-depth2';
+import { HEATMAP_METRICS, rankResorts, heatColor, layoutHeatmap, isMutedRow, MUTED_TILE_COLOR } from './heatmap-metrics.js?v=20261227-runs-percent';
 import { icon } from './ui-icons.js?v=20261021-sources-verified';
 import { currentSnowStatus, loadCurrentSnow } from './current-snow.js?v=20261106-mountain-weather';
 import { weatherLocationLabel } from './weather-location.js?v=20261106-mountain-weather';
@@ -150,7 +150,7 @@ export function renderFilters(selectPassFilter, selectRegionFilter) {
 
 function amount(value, id = metric().id) {
   if (value === null || !Number.isFinite(value)) return '—';
-  if (id === 'runsOpen') return String(Math.round(value));
+  if (id === 'runsOpen') return `${Math.round(value)}%`;
   if (id === 'score') return value.toFixed(1);
   if (id === 'powderAlert') return String(Math.round(value));
   if (isQualityMetric(id)) return String(Math.round(value));
@@ -382,8 +382,8 @@ export function renderDashboard() {
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   });
-  document.getElementById('legend-high').textContent = metric().id === 'runsOpen' ? 'More runs open' : (metric().id === 'score' || metric().id === 'powderAlert' || isQualityMetric(metric().id)) ? 'Higher score' : metric().id === 'forecast72h' ? 'Higher forecast' : 'More snowfall';
-  document.getElementById('legend-low').textContent = metric().id === 'runsOpen' ? 'Fewer runs open' : (metric().id === 'score' || metric().id === 'powderAlert' || isQualityMetric(metric().id)) ? 'Lower score' : metric().id === 'forecast72h' ? 'Lower forecast' : 'Less snowfall';
+  document.getElementById('legend-high').textContent = metric().id === 'runsOpen' ? 'Higher percentage open' : (metric().id === 'score' || metric().id === 'powderAlert' || isQualityMetric(metric().id)) ? 'Higher score' : metric().id === 'forecast72h' ? 'Higher forecast' : 'More snowfall';
+  document.getElementById('legend-low').textContent = metric().id === 'runsOpen' ? 'Lower percentage open' : (metric().id === 'score' || metric().id === 'powderAlert' || isQualityMetric(metric().id)) ? 'Lower score' : metric().id === 'forecast72h' ? 'Lower forecast' : 'Less snowfall';
   if (!allRows.length) {
     root.style.height = '430px';
     const empty = document.createElement('div');
@@ -403,7 +403,7 @@ export function renderDashboard() {
     const color = muted ? MUTED_TILE_COLOR : heatColor(value, min, max);
     applyTileColor(tile, color);
     tile.setAttribute('aria-label', `${resort.name}, ${metric().label}: ${value === null ? 'Unavailable' : amount(value)}. Open resort details.`);
-    tile.innerHTML = `<strong class="heat-name">${escape(resort.name)}</strong><span class="heat-value">${amount(value)}</span><span class="heat-period">${value === null ? 'Not available' : metric().caption}</span><span class="heat-source">${escape(provenance(resort))}</span>${metric().id === 'powderAlert' ? `<span class="powder-tile-details">${powderTileMarkup(resort)}</span>` : ''}`;
+    tile.innerHTML = `<strong class="heat-name">${escape(resort.name)}</strong><span class="heat-value">${amount(value)}</span><span class="heat-period">${value === null ? 'Not available' : metric().id === 'runsOpen' ? `${resort.metrics.runsOpen} of ${resort.metrics.runsTotal} runs` : metric().caption}</span><span class="heat-source">${escape(provenance(resort))}</span>${metric().id === 'powderAlert' ? `<span class="powder-tile-details">${powderTileMarkup(resort)}</span>` : ''}`;
     updateTileSnow(tile, resort);
     tile.addEventListener('pointerenter', (event) => { if (event.pointerType === 'touch' || preview.matches(':hover')) return; clearTimeout(showTimer); clearTimeout(hideTimer); showTimer = setTimeout(() => showPreview(resort, tile, true), 120); });
     tile.addEventListener('pointerleave', (event) => { clearTimeout(showTimer); if (!preview.contains(event.relatedTarget)) hideTimer = setTimeout(hideHeatmapPreview, 110); });

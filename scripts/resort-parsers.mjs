@@ -1,5 +1,5 @@
 import { zonedTimestamp } from './source-time.mjs';
-import { isFresh, REPORT_MAX_AGE_MS } from '../js/condition-data.js';
+import { isFresh, REPORT_MAX_AGE_MS, SNAPSHOT_MAX_AGE_MS } from '../js/condition-data.js';
 
 export const number = value => {
   if (value === null || value === undefined || !/^-?\d+(?:\.\d+)?$/.test(String(value).trim())) return null;
@@ -52,20 +52,40 @@ export function parseMtnfeedPayload(feed, { parseTime, parseDepth, expectedCount
   };
   if (metrics.runsOpen === 0) metrics.groomedRuns = 0;
   if (metrics.runsTotal === 0) { metrics.runsTotal = null; metrics.runsOpen = null; metrics.groomedRuns = null; }
-  const staleOpen = resorts.some(resort => {
-    if (!(number(resort.SnowReport.TotalOpenTrails) > 0)) return false;
-    return !isFresh(parseTime(resort.SnowReport.LastUpdate), REPORT_MAX_AGE_MS, now)
-      || !skiTrails(resort).some(trail => isFresh(parseTime(trail.UpdateDate), REPORT_MAX_AGE_MS, now));
+  // UpdateDate is a *state-change* clock, not a daily observation. An unchanged open
+  // run need not be edited each morning. Require a real, current winter summary and
+  // independent evidence that ski states have changed this week. Never renew the
+  // daily summary using a newly rendered feed, and don't infer grooming from old rows.
+  const STATE_CHANGE_MAX_AGE_MS = 7 * REPORT_MAX_AGE_MS;
+  const evidence = resorts.map(resort => {
+    const report = resort.SnowReport;
+    const open = number(report.TotalOpenTrails), total = number(report.TotalTrails);
+    const feedAt = parseTime(resort.LastUpdate), summaryAt = parseTime(report.LastUpdate);
+    const trails = skiTrails(resort);
+    const recentChange = maxAge => trails.some(trail => /^(open|closed)$/i.test(trail.StatusEnglish || '')
+      && isFresh(parseTime(trail.UpdateDate), maxAge, now));
+    const dailyChange = recentChange(REPORT_MAX_AGE_MS);
+    const positive = open > 0;
+    const currentSummary = isFresh(summaryAt, REPORT_MAX_AGE_MS, now)
+      && isFresh(feedAt, SNAPSHOT_MAX_AGE_MS, now)
+      && Number.isInteger(open) && Number.isInteger(total) && open <= total;
+    const corroborated = positive && currentSummary && recentChange(STATE_CHANGE_MAX_AGE_MS);
+    return { positive, dailyChange, corroborated, terrainAt: positive ? summaryAt : feedAt };
   });
+  const staleOpen = evidence.some(e => e.positive && !e.corroborated);
+  const extendedEvidence = evidence.some(e => e.positive && e.corroborated && !e.dailyChange);
+  // On the extended state-change path, only the dated headline counts are current.
+  if (extendedEvidence) metrics.groomedRuns = null;
   if (staleOpen || !winter) for (const key of ['runsOpen','runsTotal','groomedRuns']) metrics[key] = null;
+  const hasPositive = evidence.some(e => e.positive);
   return {
     snowReportedAt: oldest(snow.map(s => parseTime(s.LastUpdate))),
-    terrainReportedAt: oldest(resorts.map(r => parseTime(r.LastUpdate))), terrainTimestampKind: 'feed',
+    terrainReportedAt: oldest(evidence.map(e => e.terrainAt)), terrainTimestampKind: hasPositive ? 'reported' : 'feed',
     terrainStatus: !winter ? 'unavailable' : staleOpen ? 'unverified' : undefined,
-    issues: !winter ? ['The official page currently selects a summer feed; summer trails are not ski-run inventory.'] : staleOpen ? ['Positive ski-run counts have no current dated winter report and trail-state evidence; a feed-render timestamp cannot renew old summer/winter states.'] : [],
+    issues: !winter ? ['The official page currently selects a summer feed; summer trails are not ski-run inventory.'] : staleOpen ? ['Positive ski-run counts lack a current dated winter report and recent trail-state evidence; a feed-render timestamp cannot renew old summer/winter states.'] : extendedEvidence ? ['Current dated winter headline counts; individual trail states have not changed in 24 hours, so grooming is withheld.'] : [],
     sourceUpdatedText: snow.map(s => s.LastUpdate).join(' / '), metrics,
     seasonTotalInches: agree(snow.map(s => number(s.SeasonTotalIn))),
-    componentReports: resorts.map(r => ({ name: r.Name, snowReportedAt: parseTime(r.SnowReport.LastUpdate), terrainReportedAt: parseTime(r.LastUpdate), runsOpen: number(r.SnowReport.TotalOpenTrails), runsTotal: number(r.SnowReport.TotalTrails) })),
+    componentReports: resorts.map(r => ({ name: r.Name, snowReportedAt: parseTime(r.SnowReport.LastUpdate), terrainReportedAt: evidence[resorts.indexOf(r)].terrainAt, runsOpen: number(r.SnowReport.TotalOpenTrails), runsTotal: number(r.SnowReport.TotalTrails) })),
     note: resorts.length > 1 ? `Terrain totals combine ${resorts.map(r => r.Name).join(', ')}. Snow values are reported only when all component reports agree.` : snow[0].BaseConditions
   };
 }
@@ -213,6 +233,38 @@ export function parseSugarBowlConditions(html, timezone) {
     seasonTotalInches: number(field('conditions_snow_ytd_summit')),
     note: 'Summit (8,383 ft) values from the official Sugar Bowl conditions page.'
   };
+}
+
+// Sugar Bowl's dated mountain summary reports ski terrain independently of snowfall.
+export function parseSugarBowlTerrain(html, timezone) {
+  const page = visibleHtml(html);
+  const text = htmlText(page);
+  const clock = text.match(/Last Updated:\s*(\d{2})\/(\d{2})\/(\d{4}) (\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  const terrainReportedAt = clock ? zonedTimestamp(wallClock(clock[3], clock[1], clock[2], clock[4], clock[5], clock[6]), timezone) : null;
+  const summary = id => {
+    const open = page.match(new RegExp(`<div\\b[^>]*id="${id}"[^>]*>([\\s\\S]*?)<\\/div>\\s*<div[^>]*>([^<]+)<\\/div>`, 'i'));
+    return open ? { text: htmlText(open[1]), label: htmlText(open[2]) } : null;
+  };
+  const trails = summary('mountain_summary_01_03');
+  const runs = trails?.label.toLowerCase() === 'trails open' ? trails.text.match(/^(\d+)\s*\/\s*(\d+)$/) : null;
+  const lifts = text.match(/(\d+)\s*\/\s*(\d+)\s+Lifts Open\b/i);
+  if (!runs || !terrainReportedAt || Number(runs[2]) <= 0 || Number(runs[1]) > Number(runs[2])) return { terrainStatus: 'unavailable', metrics: {} };
+  return { terrainReportedAt, metrics: { runsOpen: number(runs[1]), runsTotal: number(runs[2]), liftsOpen: lifts && Number(lifts[1]) <= Number(lifts[2]) ? number(lifts[1]) : null } };
+}
+
+// Sunshine's winter lifts/trails report presents explicit current status rings, not a
+// dated snowfall observation. This is a checked operations snapshot, not a snow clock.
+export function parseBanffSunshineTerrain(html, now = Date.now()) {
+  const page = visibleHtml(html);
+  const figures = [...page.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/gi)].map(m => htmlText(m[1]));
+  const read = label => {
+    const matches = figures.map(text => text.match(new RegExp(`^(\\d+)\\s+of\\s+(\\d+)\\s+${label} Open$`, 'i'))).filter(Boolean);
+    if (matches.length !== 1 || Number(matches[0][2]) <= 0 || Number(matches[0][1]) > Number(matches[0][2])) return null;
+    return [number(matches[0][1]), number(matches[0][2])];
+  };
+  const runs = read('trails'), lifts = read('lifts');
+  if (!runs) return { terrainStatus: 'unavailable', metrics: {} };
+  return { terrainReportedAt: new Date(now).toISOString(), terrainTimestampKind: 'checked', metrics: { runsOpen: runs[0], runsTotal: runs[1], liftsOpen: lifts?.[0] ?? null } };
 }
 
 // Sierra-at-Tahoe renders its report as labelled text with one dated clock. Columns are Summit then Base.

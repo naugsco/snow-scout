@@ -16,7 +16,7 @@ import { zonedTimestamp } from './source-time.mjs';
 import {
   parseAltaPayload, parseMtnfeedPayload, parsePowdrPayload, parseReportPalPayload, parseMcTerrain,
   parseAbasinTerrain, parseKillingtonTerrain, parseJacksonHoleTerrain, parseRevelstokeTerrain, htmlText, visibleHtml,
-  parseSugarBowlConditions, parseBanffSunshineConditions, parseSierraConditions
+  parseSugarBowlConditions, parseSugarBowlTerrain, parseBanffSunshineConditions, parseBanffSunshineTerrain, parseSierraConditions
 } from './resort-parsers.mjs';
 
 const USER_AGENT = 'SnowScoutConditionFetcher/1.0 (+https://local.snowscout)';
@@ -374,7 +374,7 @@ async function parseRevelstoke(entry) {
   };
 }
 
-// Snow-report-only pages: terrain stays unavailable rather than inferred.
+// These providers expose separate snow and terrain summaries; keep their provenance independent.
 const SNOW_PAGE_PARSERS = { sugarbowl: parseSugarBowlConditions, banffsunshine: parseBanffSunshineConditions };
 
 async function parseSierra(entry) {
@@ -382,8 +382,18 @@ async function parseSierra(entry) {
   return { ...parsed, sources: { conditions: entry.conditionsUrl, terrain: entry.conditionsUrl } };
 }
 async function parseSnowPage(entry) {
-  const parsed = SNOW_PAGE_PARSERS[entry.adapter](await fetchText(entry.conditionsUrl), entry.timezone);
-  return { ...parsed, terrainStatus: 'unavailable', sources: { conditions: entry.conditionsUrl, terrain: null } };
+  const terrainUrl = entry.adapter === 'sugarbowl' ? entry.conditionsUrl : entry.terrainUrl;
+  const snowPage = fetchText(entry.conditionsUrl);
+  const terrainPage = terrainUrl === entry.conditionsUrl ? snowPage : terrainUrl ? fetchText(terrainUrl) : Promise.resolve(null);
+  const [snow, terrain] = await Promise.allSettled([
+    snowPage.then(html => SNOW_PAGE_PARSERS[entry.adapter](html, entry.timezone)),
+    terrainPage.then(html => !html ? { terrainStatus: 'unavailable', metrics: {} } : entry.adapter === 'sugarbowl'
+      ? parseSugarBowlTerrain(html, entry.timezone) : parseBanffSunshineTerrain(html))
+  ]);
+  if (snow.status === 'rejected' && terrain.status === 'rejected') throw snow.reason;
+  const a = snow.status === 'fulfilled' ? snow.value : { snowStatus: 'error', issues: [`Official snow source failed: ${snow.reason.message}`], metrics: {} };
+  const b = terrain.status === 'fulfilled' ? terrain.value : { terrainStatus: 'error', issues: [`Official terrain source failed: ${terrain.reason.message}`], metrics: {} };
+  return { ...a, ...b, metrics: { ...a.metrics, ...b.metrics }, issues: [...(a.issues || []), ...(b.issues || [])], sources: { conditions: entry.conditionsUrl, terrain: terrainUrl || null } };
 }
 
 async function parseOpenMeteo(entry) {

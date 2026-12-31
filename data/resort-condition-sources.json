@@ -473,7 +473,9 @@
   {
     "key": "arapahoe basin",
     "name": "Arapahoe Basin",
-    "adapter": "abasin",
+    "adapter": "mtnfeed",
+    "resortPath": "arapahoe-basin",
+    "discoverConfig": true,
     "lat": 39.6425,
     "lon": -105.8719,
     "reportUrl": "https://www.arapahoebasin.com/snow-report/",
@@ -629,6 +631,7 @@
     "lat": 51.0783,
     "lon": -115.7828,
     "conditionsUrl": "https://www.skibanff.com/the-mountain/mountain-report/current-conditions",
+    "terrainUrl": "https://www.skibanff.com/the-mountain/mountain-report/lifts-trails-report",
     "timezone": "America/Edmonton"
   },
   {

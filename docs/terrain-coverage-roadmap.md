@@ -1,0 +1,81 @@
+# Terrain coverage roadmap — 40 model-only destinations
+
+**Baseline Dec 31, 2026:** 59/106 live terrain reports before the seven source repairs. The repaired collector returned valid terrain for all seven in a live source probe (66/106 potential coverage). The remaining 40 lack an official terrain connection; they are not 40 failing jobs. Prioritize current winter regions, then southern hemisphere before its next season. Targets are coverage goals, not promises of operational data availability.
+
+## Wave 1 — 14 North American destinations (target 80/106)
+
+| Destination | Source discovery / implementation |
+| --- | --- |
+| Aspen Snowmass | [Official four-mountain report](https://www.aspensnowmass.com/four-mountains/snow-report); reconcile Aspen Mountain, Snowmass, Highlands, Buttermilk with each dated trail report. All-or-nothing aggregate, never one mountain's totals. |
+| Tremblant | [Official report](https://www.tremblant.ca/mountain-village/mountain-report); inspect embedded provider data, distinguish ski/ride-school-only, touring and general public runs. |
+| Lake Louise | [Dedicated reports site](https://reports.skilouise.com/); reconcile run/lift rows and scope; use actual report clock rather than homepage announcement. |
+| Sun Peaks | [Official alpine lift/trail status](https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status); separate alpine from Nordic, hiking, parks; reconciled grooming if flags qualify. |
+| Panorama | [Official current conditions](https://www.panoramaresort.com/panorama-today/multiuse-trail-conditions); verify winter alpine summary rather than a multiuse trail section. |
+| Red Mountain | [Official dispatch report](https://www.redresort.com/report/); capture current widget data; distinguish public lift-served runs and cat-access terrain. |
+| Grand Targhee | [Official lifts/trails report](https://www.grandtarghee.com/mountain/reports-hours/lifts-trails-report); separate ski runs from uphill and Nordic, retain status and date. |
+| Marmot Basin | [Official trail/lift status](https://www.skimarmot.com/mountain/trail-map-lift-status/); count named runs across mountain areas without double-counting. |
+| Windham Mountain | [Official report](https://www.windhammountainclub.com/mountain-report/); use current trail status, not hours or planned openings. |
+| Whiteface | [Official conditions](https://whiteface.com/mountain/conditions/); check automated access (direct fetch returned 403 in initial probe); parse explicit skiing rows if permitted, not anticipated openings. |
+| Bromont | [Official detailed conditions](https://www.bromontmontagne.com/conditions-detaillees/); handle French/English day/night operations, exclude uphill/other activities. Do not convert percentage of skiable acres to runs. |
+| Le Massif de Charlevoix | [Official lifts/trails/grooming](https://www.lemassif.com/en/the-mountain/winter/lifts-trails-grooming); distinguish open ski trails from alpine touring. |
+| Taos | [Official resort site](https://www.skitaos.com/); discover current winter report/widget or licensed source; public operator's current run endpoint not verified yet. |
+| SkiBig3 (Banff) | [Official three-area report](https://www.skibig3.com/snow-conditions/); only build a composite after Sunshine, Lake Louise and Norquay have independently verified non-overlapping totals. Do not use the combined destination as a separate resort when counting physical mountains. |
+
+Suggested release order: Aspen, Tremblant, Lake Louise, Sun Peaks, Panorama, Red (reuse structured data or visible tables); Grand Targhee, Marmot, Windham, Whiteface, Bromont and Le Massif; Taos and SkiBig3 last because the endpoint/composite needs extra verification. The links above are source-discovery evidence, not claims that a compatible automated parser already exists.
+
+## Wave 2 — 4 Japan destinations (target 84/106)
+
+| Destination | Source approach |
+| --- | --- |
+| Hakuba Valley | [Official valley weather/lift status](https://www.hakubavalley.com/en/weather_en/); require complete member-resort data, keep actual local update times; qualitative course availability is not a run count. |
+| Niseko United | [Official four-area lift status](https://www.niseko.ne.jp/en/niseko-lift-status/); reconcile all four areas, night operations and course reports. Lift counts alone must not imply trail counts. |
+| Rusutsu | [Official resort](https://rusutsu.com/en/); locate winter lift/course status with explicit local times; verify different status meanings. |
+| Lotte Arai | [Official property](https://app.lottehotel.com/arai-resort/en/); locate trail/avalanche-area report; exclude closed/off-piste zones and touring. |
+
+Build a reused Japanese/English status normalizer (closed, suspended, planned, open, unknown); timestamps in Asia/Tokyo. Preserve closed vs unknown.
+
+## Wave 3 — 14 European destinations (target 98/106)
+
+| Destination | Source approach |
+| --- | --- |
+| Andermatt-Sedrun | [Official network](https://www.andermatt-sedrun-disentis.ch/en/): define inclusion/exclusion of Disentis, count unique winter runs. |
+| Verbier (4 Vallées) | [Official destination](https://www.verbier.ch/en/): use lift operator's full 4 Vallées operations, not just Verbier. |
+| Crans-Montana | [Official destination](https://www.crans-montana.ch/en/): discover operator report; only alpine routes. |
+| Les 3 Vallées | [Official ski area](https://www.les3vallees.com/en/): all connected areas, unique run IDs. |
+| Paradiski | [La Plagne](https://en.la-plagne.com/) and other Paradiski area operators: ensure complete scope including Les Arcs/Peisey-Vallandry. |
+| Tignes | [Official resort](https://en.tignes.net/): Tignes-only scope; avoid duplicating shared Tignes–Val d’Isère network. |
+| Val d'Isère | [Official resort](https://www.valdisere.com/en/): use its own sector counts, not combined Tignes network. |
+| Chamonix (Mont Blanc) | Official Compagnie du Mont-Blanc resort-area operations; determine scope before aggregating distinct nonconnected mountains. |
+| Zermatt | [Official destination](https://zermatt.swiss/en/): confirm whether Cervinia is included; separate lift/route status from km of slopes. |
+| St. Moritz (Diavolezza) | Diavolezza-specific operator report, not all Engadin/St. Moritz or the railway. |
+| Kitzbühel | [Official destination](https://www.kitzbuehel.com/en/): KitzSki area operations and scope. |
+| Lech Zürs am Arlberg | [Official destination](https://www.lechzuers.com/en/): constrain to represented sectors instead of all Ski Arlberg if scope differs. |
+| Dolomiti Superski | [Official network](https://www.dolomitisuperski.com/en/): large composite; only publish run counts if every relevant sector supplies unique counts. |
+| Megève | [Official destination](https://www.megeve-tourisme.fr/en/): define Megève vs wider Évasion Mont-Blanc network before integrating. |
+
+Do a common provider/API inventory first. Many European reports publish open kilometres or percentage of pistes instead of count. Add explicitly typed optional `pisteKmOpen`, `pisteKmTotal` (and separately lift totals) with UI labels and units; never convert km to runs or use percentage as a run count. Reuse a multilingual status/units adapter. A resort with only verified km or lifts can display those fields but must not count as run-count coverage. Keep the actual source link and coverage scope.
+
+## Wave 4 — 8 southern hemisphere destinations (target 106 configured, not necessarily open)
+
+| Destination | Source approach |
+| --- | --- |
+| Perisher | [Official resort](https://www.perisher.com.au/): test Australian Vail-family operation feed/config in winter. |
+| Falls Creek | [Official resort](https://www.fallscreek.com.au/): test shared Vail-family adapter; winter report only. |
+| Hotham | [Official resort](https://www.mthotham.com.au/): test shared Vail-family adapter; separate lifts/routes. |
+| Thredbo | [Official resort](https://www.thredbo.com.au/): discover snow and winter lift/run status feed. |
+| Mt Buller | [Official resort](https://www.mtbuller.com.au/): winter lift/run report; avoid MTB and summer trails. |
+| Coronet Peak | [Official resort](https://www.coronetpeak.co.nz/): inspect NZSki family report format. |
+| The Remarkables | [Official resort](https://www.theremarkables.co.nz/): reuse NZSki integration if confirmed; separate mountain ID. |
+| Valle Nevado | [Official resort](https://www.vallenevado.com/en/): discover Spanish/English winter operations, use Chilean local timestamps; verify season opening. |
+
+Implement fixtures and configuration before the 2027 southern winter; verify real winter readings upon opening. Out-of-season means seasonally unavailable/closed only if official data establishes it, not automatic zero or failure. This is lower urgency than currently operating northern resorts.
+
+## Engineering and acceptance gates
+
+1. Start with source discovery: public operator JSON or official visible table, exact documented fields, stable source URL, timestamp type, timezone, winter/summer selection, scope and rights/refresh limits. Do not bypass 403/authentication, abuse feeds, scrape third-party aggregators without rights, or leak provider token query strings into published sources. Prefer shared adapters to 40 bespoke scrapers.
+2. Distinguish `unconfigured`, `seasonally unavailable`, `unverified/stale`, `source error`, and `ready`; show one breakdown in source health. Preserve existing browser availability label and numeric-null semantics. Track run-count completeness separately from lift-only/km-only records. Do not assume all 106 are open on the same day.
+3. Per adapter, regression fixtures for real current, old/undated, seasonal, malformed, zero/closed, missing-member and conflicting count cases. Verify exact official numeric totals, do not infer grooming from closed/unknown trails; retain independent snow/weather fallback. Reconcile all members and deduplicate stable IDs for destination aggregates.
+4. Run all Node tests and bounded live probes twice with independent source comparisons; verify no regression to existing 66 sources. Stage 5–8 destinations per batch, observe normal scheduled refreshes and deployed `data/resort-source-health.json` over at least 48 hours. Log source issues, freshness, fields and per-provider coverage; stop/rollback a false-positive adapter, not the whole weather feed.
+5. If public sources are insufficient or unstable, compare licensed providers (OnTheSnow/Mountain News or Skiresort Service International) for *the specific missing fields and resorts*, seasonal coverage, freshness, costs and redistribution rights. No purchase/contact assumed. Use licensed fallback only after approval, and never manufacture unavailable data.
+
+**Success:** 106/106 destinations are classified with an official or licensed operations source or an explicitly documented reason no compatible source exists; maximize verified current run coverage in each active season, maintain clear unit/clock labels and no fabricated terrain. The wave totals indicate possible configured coverage; they are not promised live coverage or a reason to lower validation.

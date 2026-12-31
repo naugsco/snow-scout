@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { zonedTimestamp } from '../scripts/source-time.mjs';
-import { parseAltaPayload, parseMtnfeedPayload, parsePowdrPayload, parseReportPalPayload, parseMcTerrain, parseAbasinTerrain, parseKillingtonTerrain, parseJacksonHoleTerrain, parseRevelstokeTerrain, visibleHtml, parseSugarBowlConditions, parseSierraConditions, parseBanffSunshineConditions } from '../scripts/resort-parsers.mjs';
+import { parseAltaPayload, parseMtnfeedPayload, parsePowdrPayload, parseReportPalPayload, parseMcTerrain, parseAbasinTerrain, parseKillingtonTerrain, parseJacksonHoleTerrain, parseRevelstokeTerrain, visibleHtml, parseSugarBowlConditions, parseSugarBowlTerrain, parseSierraConditions, parseBanffSunshineConditions, parseBanffSunshineTerrain } from '../scripts/resort-parsers.mjs';
 import { reportTimestamp, parseSingleDepth, applyWeatherFallback, collectEntry, parseVailTerrain } from '../scripts/fetch_resort_conditions.mjs';
 import { normalizeConditionMetrics, assessConditions } from '../js/condition-data.js';
 import { chooseConditions } from '../js/condition-selection.js';
@@ -303,4 +303,59 @@ test('Sierra-at-Tahoe reports the summit column with its dated report clock', ()
   assert.equal(parsed.seasonTotalInches, 79);
   assert.throws(() => parseSierraConditions(sierraPage(''), 'America/Los_Angeles'), /no valid report timestamp/);
   assert.throws(() => parseSierraConditions('<p>Closed for the season</p>', 'America/Los_Angeles'), /no snowfall table/);
+});
+
+
+test('Mtnfeed accepts current dated winter summaries with unchanged trail states, not old counts renewed by feed render', () => {
+  const now = Date.parse('2026-12-31T19:00:00Z');
+  const date = hours => new Date(now - hours * 3600000).toISOString();
+  const mountain = (name, summaryAge = 4, changeAge = 72, feedAge = 1) => ({
+    Name: name, LastUpdate: date(feedAge), SnowReport: { LastUpdate: date(summaryAge), TotalOpenTrails: 1, TotalTrails: 2 },
+    MountainAreas: [{ Trails: [{ StatusEnglish: 'open', Grooming: 'Yes', UpdateDate: date(changeAge) }, { StatusEnglish: 'closed', Grooming: 'No', UpdateDate: date(changeAge) }] }]
+  });
+  const parse = (Resorts, winter = true) => parseMtnfeedPayload({ Resorts }, { parseTime: reportTimestamp, parseDepth: parseSingleDepth, expectedCount: Resorts.length, winter, now });
+  const current = parse([mountain('A'), mountain('B', 6, 48)]);
+  assert.equal(current.metrics.runsOpen, 2);
+  assert.equal(current.metrics.runsTotal, 4);
+  assert.equal(current.metrics.groomedRuns, null, 'old row grooming is not inferred');
+  assert.equal(current.terrainReportedAt, date(6), 'oldest daily summary, not the rendering clock');
+  assert.equal(current.terrainTimestampKind, 'reported');
+  for (const bad of [mountain('B', 25), mountain('B', 4, 169), mountain('B', 4, 72, 9)]) {
+    const parsed = parse([mountain('A'), bad]);
+    assert.equal(parsed.terrainStatus, 'unverified');
+    assert.equal(parsed.metrics.runsOpen, null, 'one invalid member prevents partial totals');
+  }
+  const summer = parse([mountain('A')], false);
+  assert.equal(summer.metrics.runsOpen, null);
+  const checkedAt = date(0);
+  const later = assessConditions({ ...current, status: 'ok', checkedAt }, checkedAt, now + 19 * 3600000);
+  assert.equal(later.terrainStatus, 'stale');
+  assert.equal(later.metrics.runsOpen, null);
+});
+
+test('Sugar Bowl uses dated visible mountain summary, not snow-only fields or grooming totals', () => {
+  const terrain = `<div id="mountain_summary_01_03"><div class="headline_02 b2"><span data-update-id="conditions_number_openruns">49</span><span>/105</span></div><div>Trails Open</div></div>`;
+  const page = sugarBowlPage('12/31/2026 10:50 AM') + '<!-- 99/105 Trails Open -->' + '<p>7 /11 Lifts Open</p>' + terrain;
+  const result = parseSugarBowlTerrain(page, 'America/Los_Angeles');
+  assert.deepEqual(result.metrics, { runsOpen: 49, runsTotal: 105, liftsOpen: 7 });
+  assert.equal(result.terrainReportedAt, '2026-12-31T18:50:00.000Z');
+  assert.equal(parseSugarBowlTerrain(page.replace('Trails Open</div>', 'Summer Trails</div>'), 'America/Los_Angeles').terrainStatus, 'unavailable');
+  assert.equal(parseSugarBowlTerrain(page.replace('>49</span>', '>106</span>'), 'America/Los_Angeles').terrainStatus, 'unavailable');
+});
+
+test('Sunshine extracts only visible current winter status rings and keeps terrain independent of snow failure', async t => {
+  const ring = (open, total, label) => `<figure class="total"><div><div class="value">${open}</div><div class="total">of ${total}</div></div><figcaption>${label} Open</figcaption></figure>`;
+  const now = Date.parse('2026-12-31T19:00:00Z');
+  const page = `<!-- ${ring(999, 999, 'trails')} -->` + ring(12, 12, 'lifts') + ring(103, 139, 'trails');
+  const result = parseBanffSunshineTerrain(page, now);
+  assert.deepEqual(result.metrics, { runsOpen: 103, runsTotal: 139, liftsOpen: 12 });
+  assert.equal(result.terrainTimestampKind, 'checked');
+  assert.equal(parseBanffSunshineTerrain(ring(140, 139, 'trails'), now).terrainStatus, 'unavailable');
+  assert.equal(parseBanffSunshineTerrain(ring(1, 2, 'biking trails'), now).terrainStatus, 'unavailable');
+  t.mock.timers.enable({ apis: ['Date'], now });
+  t.mock.method(globalThis, 'fetch', async url => String(url).endsWith('/terrain') ? new Response(page) : new Response('missing report', { status: 404 }));
+  const report = await collectEntry({ name: 'Sunshine', adapter: 'banffsunshine', conditionsUrl: 'https://example.com/snow', terrainUrl: 'https://example.com/terrain', timezone: 'America/Edmonton' });
+  assert.equal(report.terrainStatus, 'ready');
+  assert.equal(report.metrics.runsOpen, 103);
+  assert.equal(report.snowStatus, 'error');
 });

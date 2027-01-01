@@ -1,13 +1,13 @@
 import { powderAlert } from './powder-alert.js?v=20261109-powder-alert';
 import { preservationExplanation } from './snow-preservation.js?v=20261109-preservation';
-import { isQualityMetric, qualityAssessment, qualityExplanation, forecastTradeoffs } from './snow-quality.js?v=20261109-preservation';
+import { isQualityMetric, qualityAssessment, qualityExplanation, forecastTradeoffs } from './snow-quality.js?v=20270101-partial-today';
 import { RESORT_AREAS, availableSubregions, regionMatches } from './resort-regions.js?v=20261225-sierra';
 import { PASS_FILTERS, REGION_FILTERS } from './constants.js?v=20261225-sierra';
 import { state, saveFavorites } from './state.js?v=20270101-lift-percentage';
 import { resorts } from './resorts.js?v=20270101-lift-percentage';
 import { formatInches, formatRunAccess, formatPassLabel } from './utils.js?v=20261106-mountain-weather';
 import { fetchSnowfallCatalog, currentSnowfall, seasonSourceText } from './season-snowfall.js?v=20261121-season-reports';
-import { HEATMAP_METRICS, rankResorts, heatColor, layoutHeatmap, isMutedRow, MUTED_TILE_COLOR, liftPercentage, liftTileStatus, metricColorRange } from './heatmap-metrics.js?v=20270101-lift-percentage';
+import { HEATMAP_METRICS, rankResorts, heatColor, layoutHeatmap, isMutedRow, MUTED_TILE_COLOR, liftPercentage, liftTileStatus, metricColorRange } from './heatmap-metrics.js?v=20270101-partial-today';
 import { icon } from './ui-icons.js?v=20261021-sources-verified';
 import { currentSnowStatus, loadCurrentSnow } from './current-snow.js?v=20261106-mountain-weather';
 import { weatherLocationLabel } from './weather-location.js?v=20261106-mountain-weather';
@@ -69,7 +69,7 @@ function updateTileSnow(tile, resort) {
   }
   const row = visibleRows.find(row => row.resort.id === resort.id);
   if (row && metric().id === 'liftsOpen') tile.title = `${liftTileStatus(resort)} · ${provenance(resort)}`;
-  if (row) tile.setAttribute('aria-label', `${resort.name}, ${metric().label}: ${row.value === null ? (metric().id === 'liftsOpen' ? 'No information found' : 'Unavailable') : amount(row.value)}. Open resort details.${metric().id === 'powderAlert' ? ' ' + powderCopy(resort) : ''}${demo ? ' Snow animation demo.' : snowing ? ' Snowing now, weather-model estimate.' : ''}`);
+  if (row) tile.setAttribute('aria-label', `${resort.name}, ${metric().label}: ${row.value === null ? (metric().id === 'liftsOpen' ? 'No information found' : 'Unavailable') : rowAmount(row)}. Open resort details.${metric().id === 'powderAlert' ? ' ' + powderCopy(resort) : ''}${demo ? ' Snow animation demo.' : snowing ? ' Snowing now, weather-model estimate.' : ''}`);
 }
 
 function updateSnowTiles() {
@@ -160,6 +160,12 @@ function amount(value, id = metric().id) {
   return formatInches(value).replace(/cm$/, ' cm');
 }
 
+function rowAmount(row) {
+  const formatted = amount(row.value);
+  return metric().id === 'bestToday' && row.value !== null && qualityAssessment(row.resort, 'bestToday').partial
+    ? '≥' + formatted : formatted;
+}
+
 function provenance(resort, id = metric().id) {
   if (id === 'powderAlert') return powderAlert(resort.liveForecast).reason;
   if (isQualityMetric(id)) return qualityAssessment(resort, id).reason;
@@ -213,6 +219,7 @@ function heatmapRows(list) {
 function tilePeriod(row) {
   if (metric().id === 'liftsOpen') return liftTileStatus(row.resort);
   if (row.value === null) return 'Not available';
+  if (metric().id === 'bestToday' && qualityAssessment(row.resort, 'bestToday').partial) return 'minimum points';
   if (metric().id === 'runsOpen') return `${row.resort.metrics.runsOpen} of ${row.resort.metrics.runsTotal} runs`;
   return metric().caption;
 }
@@ -305,7 +312,7 @@ export function refreshHeatmapPreview(resort) {
     const color = row.muted ? MUTED_TILE_COLOR : heatColor(row.value, ...metricColorRange(metric().id,values));
     applyTileColor(tile, color);
     tile.classList.toggle('is-missing',row.value===null);
-    tile.querySelector('.heat-value').textContent = amount(row.value);
+    tile.querySelector('.heat-value').textContent = rowAmount(row);
     tile.querySelector('.heat-period').textContent = tilePeriod(row);
     tile.querySelector('.heat-source').textContent = provenance(row.resort);
     const powderDetails=tile.querySelector('.powder-tile-details');
@@ -407,7 +414,7 @@ export function renderDashboard() {
     root.style.height = '430px';
     const empty = document.createElement('div');
     empty.className = 'heatmap-empty';
-    empty.textContent = metric().id === 'powderAlert' ? 'No qualifying incoming powder days in the available current forecasts. Powder Alert needs at least 6″ / approximately 15 cm on an incoming day. Try Biggest forecast to explore other snowfall.' : isQualityMetric(metric().id) ? 'No eligible resorts. These rankings require verified open ski runs, a current operating report, and complete weather inputs. Try Snow potential to explore snowfall without verified opening status.' : state.passFilter === 'favorites' ? 'No saved resorts yet. Explore the heatmap and save a resort from its preview or full details.' : 'No resorts match these filters. Try another region, pass, or search.';
+    empty.textContent = metric().id === 'powderAlert' ? 'No qualifying incoming powder days in the available current forecasts. Powder Alert needs at least 6″ / approximately 15 cm on an incoming day. Try Biggest forecast to explore other snowfall.' : isQualityMetric(metric().id) ? 'No eligible resorts. These rankings require verified open ski runs, a current operating report, a current 24-hour snowfall report, and complete weather inputs. Try Snow potential to explore snowfall without verified opening status.' : state.passFilter === 'favorites' ? 'No saved resorts yet. Explore the heatmap and save a resort from its preview or full details.' : 'No resorts match these filters. Try another region, pass, or search.';
     root.appendChild(empty);
     return;
   }
@@ -422,8 +429,8 @@ export function renderDashboard() {
     tile.classList.toggle('snow-demo-white', snowDemoWhite && row === visibleRows[0]);
     const color = muted ? MUTED_TILE_COLOR : heatColor(value, min, max);
     applyTileColor(tile, color);
-    tile.setAttribute('aria-label', `${resort.name}, ${metric().label}: ${value === null ? (metric().id === 'liftsOpen' ? 'No information found' : 'Unavailable') : amount(value)}. Open resort details.`);
-    tile.innerHTML = `<strong class="heat-name">${escape(resort.name)}</strong><span class="heat-value">${amount(value)}</span><span class="heat-period">${escape(tilePeriod(row))}</span><span class="heat-source">${escape(provenance(resort))}</span>${metric().id === 'powderAlert' ? `<span class="powder-tile-details">${powderTileMarkup(resort)}</span>` : ''}`;
+    tile.setAttribute('aria-label', `${resort.name}, ${metric().label}: ${value === null ? (metric().id === 'liftsOpen' ? 'No information found' : 'Unavailable') : rowAmount(row)}. Open resort details.`);
+    tile.innerHTML = `<strong class="heat-name">${escape(resort.name)}</strong><span class="heat-value">${rowAmount(row)}</span><span class="heat-period">${escape(tilePeriod(row))}</span><span class="heat-source">${escape(provenance(resort))}</span>${metric().id === 'powderAlert' ? `<span class="powder-tile-details">${powderTileMarkup(resort)}</span>` : ''}`;
     updateTileSnow(tile, resort);
     tile.addEventListener('pointerenter', (event) => { if (event.pointerType === 'touch' || preview.matches(':hover')) return; clearTimeout(showTimer); clearTimeout(hideTimer); showTimer = setTimeout(() => showPreview(resort, tile, true), 120); });
     tile.addEventListener('pointerleave', (event) => { clearTimeout(showTimer); if (!preview.contains(event.relatedTarget)) hideTimer = setTimeout(hideHeatmapPreview, 110); });

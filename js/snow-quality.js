@@ -36,18 +36,32 @@ export function qualityAssessment(resort, metric, now = Date.now()) {
   const window = metric === 'bestToday' ? quality.today : quality.upcoming;
   const factors = weatherFactors(window);
   if (!factors) return unavailable(window?.reason || 'Incomplete weather inputs');
-  let snow;
+  let snow, missingSnowWindows = [];
   if (metric === 'bestToday') {
     const m = resort.metrics;
     if (resort.liveSnowStatus !== 'ready' || !isFresh(resort.liveSnowReportedAt,
         resort.liveConditionsKind === 'model' ? SNAPSHOT_MAX_AGE_MS : REPORT_MAX_AGE_MS, now)
-        || ![m.snow24h, m.snow48h, m.snow72h].every(valid)
-        || m.snow24h > m.snow48h || m.snow48h > m.snow72h) return unavailable('Recent snowfall unavailable');
-    snow = m.snow24h + .5 * (m.snow48h - m.snow24h) + .25 * (m.snow72h - m.snow48h);
+        || !valid(m.snow24h)) return unavailable('Recent snowfall unavailable');
+    // Preserve a fresh actual 24h report rather than replacing it with model snow.
+    // For missing older windows, use only the conservative lower bound. An increment
+    // spanning 24–72h gets the oldest possible weight; unreported snow adds no credit.
+    // Missing is still unknown, never a measured zero.
+    let previous = m.snow24h;
+    snow = previous;
+    for (const [hours, weight] of [[48, .5], [72, .25]]) {
+      const total = m['snow' + hours + 'h'];
+      if (total == null) { missingSnowWindows.push(hours); continue; }
+      if (!valid(total) || total < previous) return unavailable('Recent snowfall unavailable');
+      snow += weight * (total - previous);
+      previous = total;
+    }
   } else snow = forecast.forecast72h;
   const value = Math.round(10 * snow * Object.values(factors).reduce((a,b) => a * b, 1));
-  return { value, snowInches: snow, weather: window, factors,
-    reason: metric === 'bestToday' ? 'Experimental score · Verified open terrain' : 'Experimental score · Opening not checked' };
+  const partial = missingSnowWindows.length > 0;
+  return { value, snowInches: snow, weather: window, factors, partial, missingSnowWindows,
+    reason: metric === 'bestToday'
+      ? (partial ? 'Partial snowfall · Minimum score' : 'Experimental score · Verified open terrain')
+      : 'Experimental score · Opening not checked' };
 }
 
 export function qualityExplanation(result, useMetric = false) {
@@ -58,7 +72,7 @@ export function qualityExplanation(result, useMetric = false) {
   const snow = useMetric ? `${(result.snowInches * 2.54).toFixed(1)} cm` : `${result.snowInches.toFixed(1)}″`;
   const penalties = Object.entries(result.factors).filter(([,value]) => value < 1)
     .map(([key,value]) => `${key === 'refreeze' ? 'Freeze–thaw' : key[0].toUpperCase() + key.slice(1)} −${Math.round((1-value)*100)}%`);
-  return `${result.value} points · ${snow} snow basis · ${weather.rainMm.toFixed(1)} mm rain · ${wind(weather.windMph)} ${useMetric ? 'km/h' : 'mph'} wind / ${wind(weather.gustMph)} ${useMetric ? 'km/h' : 'mph'} gusts · ${temp(weather.minTempF)}–${temp(weather.maxTempF)}°${useMetric ? 'C' : 'F'}${penalties.length ? ' · ' + penalties.join(' · ') : ' · No weather deductions'} · ${result.reason}. Model at one mountain elevation; future opening and lift operation are not guaranteed.`;
+  return `${result.partial ? 'At least ' : ''}${result.value} points · ${snow} snow basis · ${weather.rainMm.toFixed(1)} mm rain · ${wind(weather.windMph)} ${useMetric ? 'km/h' : 'mph'} wind / ${wind(weather.gustMph)} ${useMetric ? 'km/h' : 'mph'} gusts · ${temp(weather.minTempF)}–${temp(weather.maxTempF)}°${useMetric ? 'C' : 'F'}${penalties.length ? ' · ' + penalties.join(' · ') : ' · No weather deductions'} · ${result.reason}.${result.partial ? ' Missing ' + result.missingSnowWindows.map(hours => hours + 'h').join(' and ') + ' snowfall totals; older unreported snow is not counted. Verified open ski runs.' : ''} Model at one mountain elevation; future opening and lift operation are not guaranteed.`;
 }
 
 // Describe the forecast directly; aggregate summaries cannot identify which day a risk occurs.

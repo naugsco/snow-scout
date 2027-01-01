@@ -15,8 +15,8 @@ import {
   renderDashboard, renderFilters, renderUpdatedAt, filteredResorts,
   ensureSelectionVisible, toggleFavorite, setOnResortClick,
   setOnCompareToggle, loadHeatmapSeason, hideHeatmapPreview, refreshHeatmapPreview, reportPreviewForecastError, refreshCurrentSnow, refreshPowderAlerts
-} from './dashboard.js?v=20270101-lift-percentage';
-import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20270101-lift-percentage';
+} from './dashboard.js?v=20270101-partial-today';
+import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20270101-partial-today';
 import { icon, hydrateIcons } from './ui-icons.js?v=20261021-sources-verified';
 import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-lift-percentage';
 import { parseHash, updateHash, initRouter } from './router.js?v=20270101-lift-percentage';
@@ -167,7 +167,7 @@ const metricButtons = new Map(HEATMAP_METRICS.map((metric) => {
   if (metric.id === 'score') button.title = 'Experimental snow potential: 1.1 × 72h forecast + 1.35 × weather-preserved snow credit from 14 days of hourly history. Opening status is not checked. See How snow rankings work.';
   if (metric.id === 'powderAlert') button.title = 'Highest qualifying day score: snowfall inches × 10 × 0.5^(days away ÷ 3). Minimum 6 inches. Today counts remaining forecast snowfall only. Opening status is not checked.';
   if (metric.id === 'liftsOpen') button.title = 'Percentage of reported open ski lifts, with verified open and total counts. Missing, stale and out-of-season reports stay gray.';
-  if (metric.id === 'bestToday') button.title = 'Experimental weather-adjusted snow points. Requires verified open ski runs and complete current weather data. See How snow rankings work.';
+  if (metric.id === 'bestToday') button.title = 'Experimental weather-adjusted snow points. Requires verified open ski runs, 24-hour snowfall and complete current weather data. Missing older snowfall produces a minimum score. See How snow rankings work.';
   button.addEventListener('click', () => { selectMetric(metric.id); centerActiveMetric(); });
   return [metric.id, button];
 }));

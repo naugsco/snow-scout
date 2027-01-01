@@ -108,3 +108,39 @@ test('old upcoming links select Biggest forecast while preserving other filters'
     assert.deepEqual(parseHash([]),{sortMode:'forecast72h',regionFilter:'north-america:Colorado',passFilter:'ikon'});
   } finally {globalThis.location=old;}
 });
+
+test('fresh 24h snowfall with missing older totals ranks at a labeled conservative lower bound', () => {
+  for (const [patch, score, missing] of [
+    [{snow72h:null},60,[72]],
+    [{snow48h:null},60,[48]],
+    [{snow48h:null,snow72h:null},40,[48,72]],
+    [{snow24h:0,snow48h:null,snow72h:null},0,[48,72]],
+    [{snow24h:17,snow48h:null,snow72h:62},283,[48]],
+    [{snow24h:19,snow48h:41,snow72h:null},300,[72]]
+  ]) {
+    const r=resort();Object.assign(r.metrics,patch);
+    const result=qualityAssessment(r,'bestToday',now);
+    assert.equal(result.value,score);
+    assert.equal(result.partial,true);
+    assert.deepEqual(result.missingSnowWindows,missing);
+    assert.equal(rankResorts([r],'bestToday').length,1);
+    assert.match(qualityExplanation(result), /^At least \d+ points/);
+    assert.match(qualityExplanation(result), /Missing .*snowfall totals/);
+    assert.match(qualityExplanation(result), /Verified open ski runs/);
+  }
+});
+test('partial data never overrides opening, freshness, or cumulative validity requirements', () => {
+  for (const modify of [
+    r=>{r.metrics.runsOpen=0},
+    r=>{r.liveTerrainStatus='error'},
+    r=>{r.liveSnowReportedAt='2020-01-01T00:00:00Z'},
+    r=>{r.metrics.snow24h=null},
+    r=>{r.metrics.snow72h=3},
+    r=>{r.metrics.snow72h=-1},
+    r=>{r.liveForecast.skiQuality.today.windMph=null},
+  ]) {
+    const r=resort();r.metrics.snow48h=null;modify(r);
+    assert.equal(qualityAssessment(r,'bestToday',now).value,null);
+  }
+  assert.equal(qualityAssessment(resort(),'bestToday',now).partial,false);
+});

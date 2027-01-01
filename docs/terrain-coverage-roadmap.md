@@ -113,6 +113,8 @@ Do a common provider/API inventory first. Many European reports publish open kil
 
 Source health separately counts run-count, piste-distance, lift-count and lift-only coverage. The optional **Lifts reported open** filter distinguishes positive, explicit zero and unavailable report values, combined with existing geography/pass filters. Daily report availability is not live lift-motor telemetry. Vail and MountainFeed now expose separately validated lift summaries in existing winter connections where actual report evidence reconciles; this improves filter coverage without new external provider subscriptions. ReportPal lift denominators are retained when explicit. No grooming is inferred from lifts.
 
+Production follow-up: the initial GitHub-hosted refresh reached 10 European reports; Tignes, Val d’Isère and KitzSki returned connection timeouts despite successful local probes. Added the official Val d’Isère server-rendered eight-sector report (four scoped sectors each) as primary with Tignes widget fallback, plus the Kitzbühel official tourism lift-only alternative, without accepting stale values or bypassing access controls. The Niseko primary roster intermittently differed between environments, so it now falls back to the official Niseko United widget's complete public, dated and schedule-aware lift feed. Sierra-at-Tahoe returned an upstream connection reset; monitor normal refreshes.
+
 
 ## Wave 4 — 8 southern hemisphere destinations (target 106 configured, not necessarily open)
 

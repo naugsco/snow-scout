@@ -26,7 +26,7 @@ import {
   parseNorquayTerrain, parseSkiBig3Terrain, parseTremblantTerrain, parseWhitefaceTerrain
 } from './north-america-terrain.mjs';
 
-import { HAKUBA_MEMBERS, parseHakubaTerrain, parseRusutsuTerrain, parseNisekoTerrain, parseAraiTerrain } from './japan-terrain.mjs';
+import { HAKUBA_MEMBERS, NISEKO_FEEDS, parseHakubaTerrain, parseRusutsuTerrain, parseNisekoTerrain, parseNisekoFeed, parseAraiTerrain } from './japan-terrain.mjs';
 
 import * as europe from './europe-terrain.mjs';
 
@@ -491,11 +491,15 @@ async function parseEurope(entry) {
     case 'swiss':
       parsed=europe.parseSwissSnow(await fetchText(entry.reportUrl),entry.reportName);
       break;
-    case 'kitz':parsed=europe.parseKitz(await fetchText(entry.reportUrl));break;
+    case 'kitz':
+      try {parsed=europe.parseKitz(await fetchText(entry.reportUrl));}
+      catch(error){parsed=europe.parseKitzAlternate(await fetchText(entry.alternateUrl));sources.terrain=entry.alternateUrl;parsed.issues.push('Primary KitzSki report currently unreachable: '+error.message);}
+      break;
     case 'tignes-val': {
       const body=new URLSearchParams({action:'get_lumiplan_data_pistes',saison:'hiver',station:entry.station,type:'details',lang:'en_US'}).toString();
-      parsed=europe.parseTignesVal(await fetchJson(entry.feedUrl,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body}),entry.key);
-      sources.feed=entry.feedUrl;break;
+      try {parsed=europe.parseTignesValSSR(await fetchText(entry.alternateUrl),entry.key);sources.terrain=entry.alternateUrl;}
+      catch(error){parsed=europe.parseTignesVal(await fetchJson(entry.feedUrl,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body}),entry.key);sources.feed=entry.feedUrl;parsed.issues.push('Alternate server-rendered page unavailable: '+error.message);}
+      break;
     }
     case 'paradiski': {
       const [arcs,stat,dyn]=await Promise.all([fetchText(entry.arcsUrl),fetchJson(entry.staticUrl,{staticResource:true}),fetchJson(entry.dynamicUrl)]);
@@ -520,6 +524,24 @@ async function parseEurope(entry) {
   return {...parsed,sources};
 }
 
+async function parseNiseko(entry) {
+  const sources={conditions:null,terrain:entry.reportUrl};
+  try{
+    const parsed=parseNisekoTerrain(await fetchText(entry.reportUrl));
+    return {...parsed,sources};
+  }catch(error){
+    const members=await Promise.all(Object.keys(NISEKO_FEEDS).map(async id=>{
+      const liftUrl=entry.feedBase+'latest-facility/backward?facilityType=lift&lang=en&skiareaId='+id;
+      const weatherUrl=entry.feedBase+'latest-weather/backward?lang=en&skiareaId='+id;
+      const [lifts,weather]=await Promise.all([fetchJson(liftUrl),fetchJson(weatherUrl)]);
+      sources['lift'+id]=liftUrl;sources['weather'+id]=weatherUrl;
+      return {id,lifts,weather};
+    }));
+    const parsed=parseNisekoFeed(members);
+    parsed.issues.push('Primary Grand Hirafu roster unavailable: '+error.message);
+    return {...parsed,sources:{...sources,terrain:entry.alternateUrl}};
+  }
+}
 async function parseEntry(entry) {
   switch (entry.adapter) {
     case 'terrain-html': return parseTerrainHtml(entry);
@@ -527,6 +549,7 @@ async function parseEntry(entry) {
     case 'rusutsu': return parseRusutsu(entry);
     case 'arai': return parseArai(entry);
     case 'europe-terrain': return parseEurope(entry);
+    case 'niseko': return parseNiseko(entry);
     case 'aspen': return parseAspen(entry);
     case 'red-dispatch': return parseRed(entry);
     case 'skibig3': return parseSkiBig3(entry);

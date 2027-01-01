@@ -93,3 +93,14 @@ test('All four Japanese destinations now have canonical official source configur
  for(const name of ['hakuba valley','niseko united','rusutsu','lotte arai'])assert.notEqual(src.get(name).adapter,'open-meteo');
  assert.equal(src.get('hakuba valley').timezone,'Asia/Tokyo');
 });
+test('Official Niseko widget backup requires exact four-member public rosters and current corroboration',()=>{
+ const at=Date.parse('2027-01-01T04:30:00Z');
+ const dt=new Date(at).toISOString();
+ const members=Object.entries(p.NISEKO_FEEDS).map(([id,ids])=>({id,lifts:{results:ids.map((id,i)=>({id,name:'Lift '+id,status:i===0?'OPERATION_TEMPORARILY_SUSPENDED':'OPERATING',start_time:'8:30',end_time:'16:00',updateDate:dt}))},weather:{results:[{updateDate:dt},{updateDate:dt}]}}));
+ const result=p.parseNisekoFeed(members,at);
+ assert.deepEqual(result.metrics,{liftsOpen:23,liftsTotal:27});
+ const bad=structuredClone(members);bad[0].lifts.results.pop();assert.throws(()=>p.parseNisekoFeed(bad,at),/incomplete/);
+ const stale=structuredClone(members);stale[0].weather.results[0].updateDate='2026-12-28T00:00:00Z';assert.throws(()=>p.parseNisekoFeed(stale,at),/stale/);
+ // All operating lifts are outside the actual published hours later in the day.
+ assert.equal(p.parseNisekoFeed(members,Date.parse('2027-01-01T10:00:00Z')).metrics.liftsOpen,0);
+});

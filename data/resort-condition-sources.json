@@ -793,12 +793,13 @@
   {
     "key": "niseko united",
     "name": "Niseko United",
-    "adapter": "terrain-html",
-    "terrainParser": "niseko",
+    "adapter": "niseko",
     "lat": 42.8625,
     "lon": 140.6875,
     "timezone": "Asia/Tokyo",
-    "reportUrl": "https://www.grand-hirafu.jp/snow/status/"
+    "reportUrl": "https://www.grand-hirafu.jp/snow/status/",
+    "alternateUrl": "https://www.niseko.ne.jp/en/niseko-lift-status/",
+    "feedBase": "https://web-api.yukiyama.biz/web-api/"
   },
   {
     "key": "lotte arai",
@@ -876,7 +877,8 @@
     "timezone": "Europe/Paris",
     "reportUrl": "https://en.tignes.net/skiing/ski-area/lifts-and-pistes-live-opening",
     "feedUrl": "https://en.tignes.net/wp-admin/admin-ajax.php",
-    "station": "653"
+    "station": "653",
+    "alternateUrl": "https://www.valdisere.com/en/live/ski-map/"
   },
   {
     "key": "val d'isère",
@@ -888,7 +890,8 @@
     "timezone": "Europe/Paris",
     "reportUrl": "https://en.tignes.net/skiing/ski-area/lifts-and-pistes-live-opening",
     "feedUrl": "https://en.tignes.net/wp-admin/admin-ajax.php",
-    "station": "664"
+    "station": "664",
+    "alternateUrl": "https://www.valdisere.com/en/live/ski-map/"
   },
   {
     "key": "chamonix",
@@ -931,7 +934,8 @@
     "lat": 47.4492,
     "lon": 12.3919,
     "timezone": "Europe/Paris",
-    "reportUrl": "https://www.kitzbueheler-alpen.com/en/bri/news/open-lifts.html"
+    "reportUrl": "https://www.kitzbueheler-alpen.com/en/bri/news/open-lifts.html",
+    "alternateUrl": "https://www.kitzbuehel.com/en/activities/ski-resort/"
   },
   {
     "key": "lech zürs am arlberg",

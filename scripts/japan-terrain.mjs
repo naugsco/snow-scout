@@ -157,3 +157,42 @@ export function parseAraiTerrain(courses,lifts,now=Date.now()) {
   return dated({runsOpen:courseRows.open,runsTotal:ARAI_COURSES.length,liftsOpen:liftRows.open},oldest([courseRows.at,liftRows.at]),
     ['Lotte Arai: 14 designated ski courses (including named off-piste courses in the official Course list), not separate freeriding zones. Only fully skiable courses counted open; both dated course and lift reports required.']);
 }
+
+// Niseko United's public website uses Yukiyama's numeric resort IDs for its
+// own live status widget. Source state-change timestamps may be old for
+// unchanged facilities: require a current daily public weather update and
+// at least one recent lift-state change in every member resort, not a new
+// retrieval clock standing alone. Only explicitly operating in today's
+// published time window qualifies; the schedule cannot turn a hold into open.
+export const NISEKO_FEEDS={
+ '393':[1315,1316,1317,1318,1319,1320],
+ '394':[1321,1322,1323,1324,1325,1326,1327,1328],
+ '390':[250,257,248,251,252,255,256,258,259],
+ '379':[2767,1312,1313,1314]
+};
+export function parseNisekoFeed(members,now=Date.now()){
+ if(!Array.isArray(members)||members.length!==4||new Set(members.map(x=>x.id)).size!==4)fail('Niseko provider four-member roster incomplete.');
+ const local=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(now));
+ const minutes=value=>{const m=String(value??'').match(/^(\d{1,2}):(\d{2})$/);return m&&Number(m[1])<24&&Number(m[2])<60?Number(m[1])*60+Number(m[2]):null;};
+ const at=minutes(local);if(at===null)fail('Niseko local clock unavailable.');
+ const states=new Set(['OPERATING','OPERATION_SLOWED','STANDBY','OPERATION_TEMPORARILY_SUSPENDED','SUSPENDED','TODAY_CLOSED']);
+ const componentReports=[];
+ for(const {id,lifts,weather} of members){
+  const ids=NISEKO_FEEDS[id],rows=lifts?.results,w=weather?.results;
+  if(!ids||!Array.isArray(rows)||rows.length!==ids.length||new Set(rows.map(r=>r.id)).size!==ids.length||ids.some(i=>!rows.some(r=>r.id===i)))fail('Niseko provider lift roster incomplete.');
+  if(!Array.isArray(w)||w.length<2||w.some(r=>!isFresh(r.updateDate,REPORT_MAX_AGE_MS,now)))fail('Niseko provider daily winter report missing/stale.');
+  if(!rows.some(r=>isFresh(r.updateDate,7*REPORT_MAX_AGE_MS,now)))fail('Niseko provider lacks recent independent lift-state evidence.');
+  let open=0;
+  for(const r of rows){
+   if(!r.name||!states.has(r.status)||!Number.isFinite(Date.parse(r.updateDate))||Date.parse(r.updateDate)>now+5*60000)fail('Niseko provider unknown lift state.');
+   if(!['OPERATING','OPERATION_SLOWED'].includes(r.status))continue;
+   const from=minutes(r.start_time),to=minutes(r.end_time);
+   if(from===null||to===null||from===to)fail('Niseko operating lift has invalid published operating times.');
+   if(from<to?at>=from&&at<to:at>=from||at<to)open++;
+  }
+  componentReports.push({name:id,liftsOpen:open,liftsTotal:rows.length,terrainReportedAt:new Date(now).toISOString()});
+ }
+ return {...dated({liftsOpen:componentReports.reduce((n,r)=>n+r.liftsOpen,0),liftsTotal:componentReports.reduce((n,r)=>n+r.liftsTotal,0)},new Date(now).toISOString(),
+ ['Niseko United official widget provider: all four complete daily reports and exact lift IDs; actual operating/slow states constrained to the published operating times. No run counts inferred.']),
+ terrainTimestampKind:'checked',componentReports};
+}

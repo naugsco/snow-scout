@@ -111,3 +111,14 @@ test('Mtnfeed lift counts require reconciled member rosters and recent change ev
  const bad=structuredClone(r);bad.MountainAreas[0].Lifts.pop();assert.equal(parseMtnfeedPayload({Resorts:[bad]},options).metrics.liftsOpen,undefined);
  assert.equal(parseMtnfeedPayload({Resorts:[r]},{...options,winter:false}).metrics.liftsOpen,null);
 });
+test('alternate Val d’Isère server-rendered page counts scoped alpine status, not forecast or fun zones',()=>{
+ const row=(n,st,icon)=>`<li class="item"><span class="${icon}"></span><span class="title">${n}</span><span class="status closed">${st}</span></li>`;
+ const html='Opening of slopes and lifts'+['GRANDE MOTTE','TOVIERE','PALET','AIGUILLE PERCEE'].map(a=>`<span class="sector-name">${a}</span><div class="valnum pistes"><span class="val">2/2</span></div><div class="valnum remontees"><span class="val">1/1</span></div><ul class="sector-content list-unstyled">${row('A','Open','wicon-009-station-ski-alpin')}${row('B','Coming soon','wicon-009-station-ski-alpin')}${row('Park','Open','wicon-snowpark')}</ul><ul class="sector-content list-unstyled">${row('Chair','Closed','lift')}</ul>`).join('');
+ assert.deepEqual(p.parseTignesValSSR(html,'tignes',now).metrics,{runsOpen:4,runsTotal:8,liftsOpen:0,liftsTotal:4});
+ assert.throws(()=>p.parseTignesValSSR(html.replace('TOVIERE','PALET'),'tignes',now));
+});
+test('Kitz alternate official tourism summary provides only lifts, not assumed run counts',()=>{
+ const r=p.parseKitzAlternate('KitzSki ski area <div class="openlifts-description ps-1">56 / 59 now open</div>',now);
+ assert.deepEqual(r.metrics,{liftsOpen:56,liftsTotal:59});
+ assert.throws(()=>p.parseKitzAlternate('KitzSki ski area <div class="openlifts-description ps-1">60 / 59 now open</div>',now));
+});

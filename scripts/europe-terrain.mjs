@@ -265,3 +265,47 @@ export function parseDolomiti(html,now=Date.now()){
  const [pisteKmOpen,pisteKmTotal]=pair(m[1],m[2],true);
  return checked({pisteKmOpen,pisteKmTotal},now,'Dolomiti official full-network piste kilometres, not a subset of its twelve areas.');
 }
+
+// Val d’Isère destination site server-renders both Tignes and Val d’Isère
+// separately. Same named alpine sectors as the official Tignes AJAX widget.
+// Only actual ski-alpin icons qualify; fun, sledging and touring rows do not.
+export function parseTignesValSSR(html,destination,now=Date.now()){
+ const p=visibleHtml(html);
+ if(!/Opening of slopes and lifts/i.test(text(p)))fail('Alternate Tignes/Val d’Isère actual status section missing.');
+ const expected=destination==='tignes'?TIGNES:VALDISERE,seen=new Set();
+ const metrics={runsOpen:0,runsTotal:0,liftsOpen:0,liftsTotal:0};
+ const headings=[...p.matchAll(/<span class="sector-name">([^<]+)<\/span><div class="valnum pistes"><span class="val">(\d+)\/(\d+)<\/span>/gi)];
+ for(const heading of headings){
+  const name=text(heading[1]);if(!expected.includes(name))continue;
+  if(seen.has(name))fail('Alternate Tignes/Val duplicate sector.');
+  seen.add(name);
+  const start=heading.index,end=p.indexOf('<span class="sector-name">',start+heading[0].length);
+  const b=p.slice(start,end<0?undefined:end),l=b.match(/<div class="valnum remontees"><span class="val">(\d+)\/(\d+)<\/span>/i);
+  const lists=[...b.matchAll(/<ul class="sector-content list-unstyled">([\s\S]*?)<\/ul>/gi)];
+  if(lists.length<2||!l)fail('Alternate Tignes/Val sector table incomplete.');
+  for(const [i,group] of lists.slice(0,2).entries()){
+   const rows=[...group[1].matchAll(/<li class="item"[^>]*>([\s\S]*?)<\/li>/gi)];
+   const names=new Set();let count=0;
+   for(const [,row] of rows){
+    if(i===0&&!/wicon-009-station-ski-alpin/.test(row))continue;
+    const n=text(row.match(/<span class="title">([\s\S]*?)<\/span>/i)?.[1]);
+    const st=status(text(row.match(/<span class="status [^"]+">([^<]+)<\/span>/i)?.[1]));
+    if(!n||names.has(n))fail('Alternate Tignes/Val row missing or duplicate.');
+    names.add(n);count++;
+    const prefix=i===0?'runs':'lifts';metrics[prefix+'Total']++;metrics[prefix+'Open']+=+(st==='open');
+   }
+   const denominator=Number(i===0?heading[3]:l[2]);
+   if(i===0?(rows.length<denominator||count<denominator-4||count>denominator):(count!==denominator))fail('Alternate Tignes/Val detailed inventory does not reconcile.');
+  }
+ }
+ if(seen.size!==4)fail('Alternate Tignes/Val complete four-sector report unavailable.');
+ return checked(metrics,now,'Official Val d’Isère destination server-rendered live-status page, all four scoped alpine sectors. Counts actual opened ski-alpin rows only; coming soon excluded.');
+}
+export function parseKitzAlternate(html,now=Date.now()){
+ const p=visibleHtml(html),t=text(p);
+ if(!/KitzSki ski area/i.test(t))fail('Kitzbühel tourism operator scope missing.');
+ const m=text(p.match(/<div class="openlifts-description ps-1">([\s\S]*?)<\/div>/i)?.[1]).match(/^(\d+)\s*\/\s*(\d+)\s+now open$/i);
+ if(!m)fail('Kitzbühel tourism live lift summary missing.');
+ const [liftsOpen,liftsTotal]=pair(m[1],m[2]);
+ return checked({liftsOpen,liftsTotal},now,'Official Kitzbühel tourism live lift summary; individual piste count not verified in alternate source.');
+}

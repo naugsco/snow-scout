@@ -23,8 +23,10 @@ test('reported lift filter does not confuse unknown, stale, zero or open values'
 test('multilingual statuses only count explicitly open and exclude forecast, suspension and preparation',()=>{
  for(const s of ['Open','Ouvert','Ouverte','Offen','Aperto'])assert.equal(p.euroStatus(s),'open');
  for(const s of ['Forecast','Prévision','In preparation','scheduled','on_hold'])assert.equal(p.euroStatus(s),'pending');
- for(const s of ['Fermé','Closed (off season)','Out of service','chiuso'])assert.equal(p.euroStatus(s),'closed');
+ for(const s of ['Fermé','Closed (off season)','Out of service','chiuso','Closed danger of wind/colde','Closed danger of wind/cold','Closed due to wind','Closed due to strong winds','Closed due tu atmosphere','Closed due to atmosphere'])assert.equal(p.euroStatus(s),'closed');
  assert.equal(p.euroStatus('—'),null);
+ assert.equal(p.euroStatus('Open tomorrow'),null);
+ assert.equal(p.euroStatus('Closed?'),null);
 });
 const swiss=(name='Crans - Montana',clock='01.01.2027, 04:00')=>`<title>Snow report ${name}: weather</title><h2>Winter sports report</h2>Lifts open 10/24 <h3>Piste</h3>Pistes open (open today/total) 84.9/141.1 km <p>Runs down to resort 2/5</p>Cross-country skiing 0.0/18.4 km Last update: ${clock}`;
 test('Swiss winter reports use named destination and explicit alpine km, never runs down to village or Nordic km',()=>{
@@ -85,6 +87,16 @@ test('Diavolezza only uses its six named numbered slopes, ignores Lagalb, not en
  const html='<table>'+['01','2a','2b','03','04','05','21'].map((id,i)=>row(id,i===1?'Diavolezza Gletscher':'Run '+id,i===6?'Open':i===0?'Open':'Out of service')).join('')+'</table>';
  assert.deepEqual(p.parseDiavolezza(html,now).metrics,{runsOpen:1,runsTotal:6});
  assert.throws(()=>p.parseDiavolezza(html.replace('data-label="Nr.">05','data-label="Nr.">25'),now));
+});
+test('Diavolezza wind/cold closures count closed; full exact lift labels required',()=>{
+ const row=(id,n,st)=>`<tr><td><span data-label="Nr.">${id}</span></td><td>${n}</td><td><span class="status">${st}</span></td></tr>`;
+ const lifts=(name,type,st)=>`<div><p class="margin-bottom-none">${name}<br><span class="description color-gray">${type}</span></p></div><div class="small-4"><p class="status text-right medium-text-left">${st}</p></div>`;
+ const liftHtml=lifts('Diavolezza','LSB','Open')+lifts('Diavolezzafirn','SSB 4','Closed danger of wind/colde')+lifts('Zauberteppich Alp Bondo','Magic Carpet','Closed due tu atmosphere')+lifts('Ponylift Diavolezza','Pony','Open')+lifts('Lagalb','LSB','Open');
+ const html=liftHtml+'<table>'+['01','2a','2b','03','04','05'].map((id,i)=>row(id,i===1?'Diavolezza Gletscher':'Run '+id,i===0?'Open':'Closed danger of wind/colde')).join('')+'</table>';
+ assert.deepEqual(p.parseDiavolezza(html,now).metrics,{runsOpen:1,runsTotal:6,liftsOpen:2,liftsTotal:4});
+ assert.deepEqual(p.parseDiavolezza(html.replace('>Open</p>','>Open tomorrow</p>'),now).metrics,{runsOpen:1,runsTotal:6});
+ assert.deepEqual(p.parseDiavolezza(html+liftHtml,now).metrics,{runsOpen:1,runsTotal:6});
+ assert.throws(()=>p.parseDiavolezza(html.replace('>Closed danger of wind/colde</span>','>Unknown status</span>'),now),/Unknown European operation status/);
 });
 test('Lech complete region tables use stable ids, exclude ski routes and fail if load-more remains',()=>{
  const row=(id,type)=>`<tr><td headers="liveInfoTable-name">Facility ${id}</td><td headers="liveInfoTable-state">open</td><td headers="liveInfoTable-type">${type}</td><td><button data-url="x?focus=R_${id}_group"></button></td></tr>`;

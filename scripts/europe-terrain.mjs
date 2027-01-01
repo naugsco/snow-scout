@@ -16,7 +16,7 @@ const oldest=dates=>[...dates].sort((a,b)=>Date.parse(a)-Date.parse(b))[0];
 
 export function euroStatus(status){const s=String(status??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replaceAll('_',' ');
  if(['open','opened','ouvert','ouverte','offen','aperto','aperta'].includes(s))return 'open';
- if(['closed','close','closed (off season)','ferme','fermee','out of service','out period','out of period','geschlossen','chiuso','chiusa','end of season','closed due tu atmosphere'].includes(s))return 'closed';
+ if(['closed','close','closed (off season)','ferme','fermee','out of service','out period','out of period','geschlossen','chiuso','chiusa','end of season','closed due tu atmosphere','closed due to atmosphere','closed danger of wind/colde','closed danger of wind/cold','closed due to wind','closed due to strong winds','closed due to wind/cold'].includes(s))return 'closed';
  if(['forecast','coming soon','in preparation','prevision','scheduled','planned','delayed','on hold','hold','in preparazione','in vorbereitung','partly open','limited operation possible'].includes(s))return 'pending';
  return null;
 }
@@ -230,9 +230,17 @@ export function parseDiavolezza(html,now=Date.now()){
  if(seen.size!==expected.size)fail('Diavolezza alpine roster incomplete.');
  // The transport roster mixes mountain access, carpet and Lagalb; use only
  // four named Diavolezza installations, never the joint resort's lift count.
- const t=text(p),m=t.match(/Diavolezza Lagalb Open\s*\d+\s*\/\s*\d+\s+Interactive Card\s+Diavolezza LSB\s+(Open|Out of service|In preparation|Closed due tu atmosphere)[\s\S]*?Diavolezzafirn SSB 4\s+(Open|Out of service|In preparation|Closed due tu atmosphere)[\s\S]*?Zauberteppich Alp Bondo Magic Carpet\s+(Open|Out of service|In preparation|Closed due tu atmosphere)[\s\S]*?Ponylift Diavolezza Pony\s+(Open|Out of service|In preparation|Closed due tu atmosphere)/i);
+ // Read complete status labels, not a prefix such as "Open" in "Open tomorrow".
+ const liftNames=new Set(['Diavolezza LSB','Diavolezzafirn SSB 4','Zauberteppich Alp Bondo Magic Carpet','Ponylift Diavolezza Pony']);
+ const lifts=new Map();let validLifts=true;
+ for(const [,name,raw] of p.matchAll(/<p class="margin-bottom-none">((?:(?!<\/p>)[^])*)<\/p>\s*<\/div>\s*<div[^>]+>\s*<p class="status text-right medium-text-left">([^]*?)<\/p>/gi)){
+  const n=text(name);if(!liftNames.has(n))continue;
+  const state=euroStatus(text(raw));
+  if(!state||lifts.has(n)){validLifts=false;continue;}
+  lifts.set(n,state);
+ }
  const metrics={runsOpen,runsTotal:expected.size};
- if(m){metrics.liftsOpen=m.slice(1).filter(x=>status(x)==='open').length;metrics.liftsTotal=4;}
+ if(validLifts&&lifts.size===liftNames.size){metrics.liftsOpen=[...lifts.values()].filter(x=>x==='open').length;metrics.liftsTotal=liftNames.size;}
  return checked(metrics,now,'Diavolezza-only numbered alpine slopes, excludes separate Lagalb, touring routes, and night-training duplicate.');
 }
 export function parseLech(slopes,lifts,now=Date.now()){

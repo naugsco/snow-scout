@@ -2,13 +2,13 @@ import { selectWebcams, attachCameraError, webcamCatalogState } from './webcams.
 import { potentialPowderDays } from './forecast-planning.js?v=20261109-16day';
 import { preservationExplanation } from './snow-preservation.js?v=20261109-preservation';
 import './detail-card.js?v=20261109-selectable-bars';
-import { state } from './state.js?v=20261021-sources-verified';
+import { state } from './state.js?v=20270101-europe-operations';
 import {
   formatInches, formatTemperature, formatRunAccess, formatPassLabel,
   getPassTone, getSourceKeyForResort, getConditionsPageForResort, getWebcamPageForResort,
   withCacheBust, webcamStreams
 } from './utils.js?v=20261106-mountain-weather';
-import { resorts } from './resorts.js?v=20261021-sources-verified';
+import { resorts } from './resorts.js?v=20270101-europe-operations';
 import { weatherLocation, weatherLocationLabel } from './weather-location.js?v=20261106-mountain-weather';
 import { createSnowfallChart, DETAIL_SNOWFALL_PLOT_HEIGHT, snowfallBarHeight } from './snowfall-chart.js?v=20261119-resort-controls';
 import { TRAIL_MAP_VIEWPORTS } from './trail-map-viewports.js?v=20261021-sources-verified';
@@ -64,7 +64,8 @@ function summarizeOperationsSnapshot(resort) {
   if (Number.isFinite(resort.metrics.runsOpen) || Number.isFinite(resort.metrics.runsTotal)) {
     parts.push(formatRunAccess(resort.metrics));
   }
-  if (Number.isFinite(resort.metrics.liftsOpen)) parts.push(`${resort.metrics.liftsOpen} reported lift services operating`);
+  if (Number.isFinite(resort.metrics.liftsOpen)) parts.push(`${resort.metrics.liftsOpen}${Number.isFinite(resort.metrics.liftsTotal) ? '/'+resort.metrics.liftsTotal : ''} lifts reported open`);
+  if (Number.isFinite(resort.metrics.pisteKmOpen)) parts.push(`${resort.metrics.pisteKmOpen}${Number.isFinite(resort.metrics.pisteKmTotal) ? '/'+resort.metrics.pisteKmTotal : ''} km of pistes reported open`);
   if (Number.isFinite(resort.metrics.groomedRuns)) {
     parts.push(`${resort.metrics.groomedRuns} groomed`);
   }
@@ -328,7 +329,8 @@ export function renderDetailPanel() {
   terrainStats.innerHTML = `
     <span><strong>${resort.metrics.runsOpen ?? '—'}</strong> of ${resort.metrics.runsTotal ?? '—'} runs</span>
     <span><strong>${resort.metrics.groomedRuns ?? '—'}</strong> open groomed</span>
-    ${Number.isFinite(resort.metrics.liftsOpen) ? `<span><strong>${resort.metrics.liftsOpen}</strong> reported lift services operating</span>` : ''}
+    ${Number.isFinite(resort.metrics.liftsOpen) ? `<span><strong>${resort.metrics.liftsOpen}${Number.isFinite(resort.metrics.liftsTotal)?'/'+resort.metrics.liftsTotal:''}</strong> lift services reported open</span>` : ''}
+    ${Number.isFinite(resort.metrics.pisteKmOpen) ? `<span><strong>${resort.metrics.pisteKmOpen}${Number.isFinite(resort.metrics.pisteKmTotal)?'/'+resort.metrics.pisteKmTotal:''}</strong> km of pistes reported open</span>` : ''}
   `;
 
   // === CONDITIONS ACTIONS (external links) ===

@@ -810,5 +810,161 @@
     "reportUrl": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
     "courseUrl": "https://api.lottehotel.com/api/arai/skcmList",
     "liftUrl": "https://api.lottehotel.com/api/arai/gndlList"
+  },
+  {
+    "key": "andermatt-sedrun",
+    "name": "Andermatt-Sedrun",
+    "adapter": "europe-terrain",
+    "terrainParser": "swiss",
+    "lat": 46.6342,
+    "lon": 8.5942,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://snow.myswitzerland.com/snow_reports/andermatt-oberalp-sedrun-111/",
+    "reportName": "Andermatt-Oberalp-Sedrun"
+  },
+  {
+    "key": "verbier",
+    "name": "Verbier (4 Vallées)",
+    "adapter": "europe-terrain",
+    "terrainParser": "verbier",
+    "lat": 46.0969,
+    "lon": 7.2286,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://verbier4vallees.ch/en/useful-information/live-information-winter"
+  },
+  {
+    "key": "crans-montana",
+    "name": "Crans-Montana",
+    "adapter": "europe-terrain",
+    "terrainParser": "swiss",
+    "lat": 46.3167,
+    "lon": 7.4833,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://snow.myswitzerland.com/snow_reports/crans-montana-142/",
+    "reportName": "Crans - Montana"
+  },
+  {
+    "key": "les 3 vallées",
+    "name": "Les 3 Vallées",
+    "adapter": "europe-terrain",
+    "terrainParser": "three-vallees",
+    "lat": 45.3833,
+    "lon": 6.5833,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+  },
+  {
+    "key": "paradiski",
+    "name": "Paradiski",
+    "adapter": "europe-terrain",
+    "terrainParser": "paradiski",
+    "lat": 45.5667,
+    "lon": 6.85,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://www.lesarcs.com/en/discover-les-arcs/les-arcs-destination/paradiski",
+    "arcsUrl": "https://www.lesarcs.com/en/practical-guide-les-arcs/ski-resorts-and-ski-lifts",
+    "staticUrl": "https://ouvertures.la-plagne.com/datas_statics.json",
+    "dynamicUrl": "https://ouvertures.la-plagne.com/datas_dynamics.json"
+  },
+  {
+    "key": "tignes",
+    "name": "Tignes",
+    "adapter": "europe-terrain",
+    "terrainParser": "tignes-val",
+    "lat": 45.4681,
+    "lon": 6.9064,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://en.tignes.net/skiing/ski-area/lifts-and-pistes-live-opening",
+    "feedUrl": "https://en.tignes.net/wp-admin/admin-ajax.php",
+    "station": "653"
+  },
+  {
+    "key": "val d'isère",
+    "name": "Val d'Isère",
+    "adapter": "europe-terrain",
+    "terrainParser": "tignes-val",
+    "lat": 45.4481,
+    "lon": 6.9806,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://en.tignes.net/skiing/ski-area/lifts-and-pistes-live-opening",
+    "feedUrl": "https://en.tignes.net/wp-admin/admin-ajax.php",
+    "station": "664"
+  },
+  {
+    "key": "chamonix",
+    "name": "Chamonix (Mont Blanc)",
+    "adapter": "europe-terrain",
+    "terrainParser": "lumiplan",
+    "lat": 45.9237,
+    "lon": 6.8694,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://en.chamonix.com/informations-remontees-mecaniques-en-temps-reel",
+    "feedUrl": "https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&region=alpes&pays=france&lang=en&isMarge=false",
+    "terrainScope": "chamonix"
+  },
+  {
+    "key": "zermatt",
+    "name": "Zermatt",
+    "adapter": "europe-terrain",
+    "terrainParser": "swiss",
+    "lat": 46.0207,
+    "lon": 7.7491,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://snow.myswitzerland.com/snow_reports/zermatt-matterhorn-ski-paradise-170/",
+    "reportName": "Zermatt - Matterhorn Ski Paradise"
+  },
+  {
+    "key": "st. moritz",
+    "name": "St. Moritz (Diavolezza)",
+    "adapter": "europe-terrain",
+    "terrainParser": "diavolezza",
+    "lat": 46.4131,
+    "lon": 9.9975,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://www.corvatsch-diavolezza.ch/en/current-news/facilities-and-slopes?infosnow=pisten"
+  },
+  {
+    "key": "kitzbühel",
+    "name": "Kitzbühel",
+    "adapter": "europe-terrain",
+    "terrainParser": "kitz",
+    "lat": 47.4492,
+    "lon": 12.3919,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://www.kitzbueheler-alpen.com/en/bri/news/open-lifts.html"
+  },
+  {
+    "key": "lech zürs am arlberg",
+    "name": "Lech Zürs am Arlberg",
+    "adapter": "europe-terrain",
+    "terrainParser": "lech",
+    "lat": 47.2083,
+    "lon": 10.1419,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+    "slopeUrl": "https://www.skiarlberg.at/en/live-info/table/slopes?regionId=4&loadMore=1&orderState=ASC&orderDifficulty=ASC",
+    "liftUrl": "https://www.skiarlberg.at/en/live-info/table/lifts?regionId=4&loadMore=1&orderState=ASC"
+  },
+  {
+    "key": "dolomiti superski",
+    "name": "Dolomiti Superski",
+    "adapter": "europe-terrain",
+    "terrainParser": "dolomiti",
+    "lat": 46.5367,
+    "lon": 11.8439,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://www.dolomitisuperski.com/en/live-info/open-slopes"
+  },
+  {
+    "key": "megève",
+    "name": "Megève",
+    "adapter": "europe-terrain",
+    "terrainParser": "lumiplan",
+    "lat": 45.8569,
+    "lon": 6.6178,
+    "timezone": "Europe/Paris",
+    "reportUrl": "https://www.megeve-tourisme.fr/en/informations-pratiques/infos-live/",
+    "feedUrl": "https://bulletinv3.lumiplan.pro/bulletin.php?isSoir=false&lang=en&station=megeve",
+    "terrainScope": "megeve"
   }
 ]

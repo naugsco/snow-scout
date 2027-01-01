@@ -1,10 +1,11 @@
+import { liftReportMatches } from './condition-data.js?v=20270101-europe-operations';
 import { powderAlert } from './powder-alert.js?v=20261109-powder-alert';
 import { preservationExplanation } from './snow-preservation.js?v=20261109-preservation';
 import { isQualityMetric, qualityAssessment, qualityExplanation, forecastTradeoffs } from './snow-quality.js?v=20261109-preservation';
 import { RESORT_AREAS, availableSubregions, regionMatches } from './resort-regions.js?v=20261225-sierra';
 import { PASS_FILTERS, REGION_FILTERS } from './constants.js?v=20261225-sierra';
-import { state, saveFavorites } from './state.js?v=20261021-sources-verified';
-import { resorts } from './resorts.js?v=20261021-sources-verified';
+import { state, saveFavorites } from './state.js?v=20270101-europe-operations';
+import { resorts } from './resorts.js?v=20270101-europe-operations';
 import { formatInches, formatRunAccess, formatPassLabel } from './utils.js?v=20261106-mountain-weather';
 import { fetchSnowfallCatalog, currentSnowfall, seasonSourceText } from './season-snowfall.js?v=20261121-season-reports';
 import { HEATMAP_METRICS, rankResorts, heatColor, layoutHeatmap, isMutedRow, MUTED_TILE_COLOR } from './heatmap-metrics.js?v=20261227-runs-percent';
@@ -90,7 +91,7 @@ export function baseFilteredResorts() {
     if (query && !resort.name.toLowerCase().includes(query)) return false;
     if (state.passFilter === 'favorites' && !state.favorites.has(resort.id)) return false;
     if (!['all', 'favorites'].includes(state.passFilter) && !resort.passes.includes(state.passFilter)) return false;
-    return regionMatches(resort, state.regionFilter);
+    return regionMatches(resort, state.regionFilter) && liftReportMatches(resort,state.liftFilter || 'all');
   });
   if (state.sortMode === 'alpha') return list.sort((a, b) => a.name.localeCompare(b.name));
   if (state.sortMode === 'daysSinceSnow') return list.sort((a, b) => (a.metrics.daysSinceSnow ?? Infinity) - (b.metrics.daysSinceSnow ?? Infinity));
@@ -117,9 +118,10 @@ export function toggleFavorite(id) {
 export function setOnResortClick(handler) { onResortClick = handler; }
 export function setOnCompareToggle(handler) { onCompareToggle = handler; }
 
-export function renderFilters(selectPassFilter, selectRegionFilter) {
+export function renderFilters(selectPassFilter, selectRegionFilter, selectLiftFilter) {
   const passSelect = document.getElementById('pass-select');
   const regionSelect = document.getElementById('region-select');
+  const liftSelect = document.getElementById('lift-select');
   if (!passSelect.options.length) {
     for (const filter of PASS_FILTERS.filter((item) => item.id !== 'favorites')) passSelect.add(new Option(filter.id === 'all' ? 'All passes' : filter.label.replace(/^[^A-Za-z]+/, ''), filter.id));
     for (const filter of REGION_FILTERS) {
@@ -137,11 +139,13 @@ export function renderFilters(selectPassFilter, selectRegionFilter) {
     }
     passSelect.addEventListener('change', () => selectPassFilter(passSelect.value));
     regionSelect.addEventListener('change', () => selectRegionFilter(regionSelect.value));
+    liftSelect?.addEventListener('change', () => selectLiftFilter(liftSelect.value));
     document.getElementById('saved-view').addEventListener('click', () => selectPassFilter('favorites'));
     document.getElementById('explore-view').addEventListener('click', () => selectPassFilter('all'));
   }
   passSelect.value = state.passFilter === 'favorites' ? 'all' : state.passFilter;
   regionSelect.value = state.regionFilter;
+  if(liftSelect) liftSelect.value = state.liftFilter || 'all';
   document.getElementById('saved-view').classList.toggle('active', state.passFilter === 'favorites');
   document.getElementById('explore-view').classList.toggle('active', state.passFilter !== 'favorites');
   document.getElementById('saved-view').setAttribute('aria-pressed', String(state.passFilter === 'favorites'));
@@ -430,6 +434,8 @@ export function renderUpdatedAt() {
   }
   const date = new Date(state.conditionsGeneratedAt);
   const runUnavailable = resorts.filter(r => !r.liveRunsReported).length;
-  const liftOnly = resorts.filter(r => r.liveTerrainStatus === 'ready' && !r.liveRunsReported && Number.isFinite(r.metrics.liftsOpen)).length;
-  element.textContent = `${state.conditionsLoadStatus === 'stale' ? 'Resort snapshot stale · check source times' : 'Sources checked ' + date.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${resorts.some(r => r.liveConditionsKind === 'model') ? ` · ${resorts.filter(r => r.liveSnowStatus === 'ready' && r.liveConditionsKind === 'model').length} model estimates` : ''}${runUnavailable ? ` · ${runUnavailable} run reports unavailable` : ''}${liftOnly ? ` (${liftOnly} lift-only)` : ''}`;
+  const liftOnly = resorts.filter(r => r.liveTerrainStatus === 'ready' && !r.liveRunsReported && !Number.isFinite(r.metrics.pisteKmOpen) && Number.isFinite(r.metrics.liftsOpen)).length;
+  const kmOnly = resorts.filter(r => r.liveTerrainStatus === 'ready' && !r.liveRunsReported && Number.isFinite(r.metrics.pisteKmOpen)).length;
+  const liftReports = resorts.filter(r => r.liveTerrainStatus === 'ready' && Number.isFinite(r.metrics.liftsOpen)).length;
+  element.textContent = `${state.conditionsLoadStatus === 'stale' ? 'Resort snapshot stale · check source times' : 'Sources checked ' + date.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${resorts.some(r => r.liveConditionsKind === 'model') ? ` · ${resorts.filter(r => r.liveSnowStatus === 'ready' && r.liveConditionsKind === 'model').length} model estimates` : ''}${runUnavailable ? ` · ${runUnavailable} run reports unavailable` : ''}${liftOnly ? ` (${liftOnly} lift-only)` : ''}${kmOnly ? ` · ${kmOnly} piste km reports` : ''} · ${liftReports}/${resorts.length} lift reports`;
 }

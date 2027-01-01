@@ -1,4 +1,4 @@
-import { isFresh } from './condition-data.js?v=20261021-sources-verified';
+import { isFresh } from './condition-data.js?v=20270101-europe-operations';
 
 export const PRESERVATION_HOURS = 14 * 24;
 const HOUR = 3600;

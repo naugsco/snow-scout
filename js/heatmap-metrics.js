@@ -2,7 +2,7 @@ import { currentSnowfall } from './season-snowfall.js?v=20261121-season-reports'
 
 import { isQualityMetric, qualityAssessment } from './snow-quality.js?v=20261109-preservation';
 
-import { isFresh } from './condition-data.js?v=20261021-sources-verified';
+import { isFresh } from './condition-data.js?v=20270101-europe-operations';
 import { preservationCredit } from './snow-preservation.js?v=20261109-preservation';
 import { forecastIsCurrent } from './weather-data.js?v=20261109-powder-alert';
 

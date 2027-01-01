@@ -2,7 +2,7 @@
 export const SNAPSHOT_MAX_AGE_MS = 8 * 60 * 60 * 1000;
 export const REPORT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 export const SNOW_KEYS = ['snow24h', 'snow48h', 'snow72h', 'daysSinceSnow', 'baseDepth', 'tempF'];
-export const TERRAIN_KEYS = ['runsOpen', 'runsTotal', 'groomedRuns', 'liftsOpen'];
+export const TERRAIN_KEYS = ['runsOpen', 'runsTotal', 'groomedRuns', 'liftsOpen', 'liftsTotal', 'pisteKmOpen', 'pisteKmTotal'];
 export const CONDITION_KEYS = [...SNOW_KEYS, ...TERRAIN_KEYS];
 
 export function emptyMetrics() {
@@ -34,11 +34,16 @@ export function normalizeConditionMetrics(input = {}) {
   if (issues.length) {
     for (const key of [...snow, 'daysSinceSnow']) metrics[key] = null;
   }
-  for (const key of TERRAIN_KEYS) {
+  for (const key of TERRAIN_KEYS.filter(k => !k.startsWith('pisteKm'))) {
     if (metrics[key] !== null && !Number.isInteger(metrics[key])) {
       metrics[key] = null;
       issues.push(`Invalid ${key} count.`);
     }
+  }
+  if (metrics.liftsTotal === 0) metrics.liftsTotal = null;
+  if (metrics.pisteKmTotal === 0) metrics.pisteKmTotal = null;
+  for (const [open,total] of [['liftsOpen','liftsTotal'],['pisteKmOpen','pisteKmTotal']]) {
+    if (metrics[open] !== null && metrics[total] !== null && metrics[open] > metrics[total]) { metrics[open] = null; metrics[total] = null; issues.push('Inconsistent '+open+' / '+total+' fields.'); }
   }
   if (metrics.runsTotal === 0) metrics.runsTotal = null;
   if (metrics.runsOpen !== null && metrics.runsTotal !== null && metrics.runsOpen > metrics.runsTotal) {
@@ -75,4 +80,15 @@ export function assessConditions(entry, snapshotAt, now = Date.now()) {
   if (terrainStatus !== 'ready') TERRAIN_KEYS.forEach((key) => { metrics[key] = null; });
   if (entry?.temperatureKind === 'model' && !isFresh(entry.temperatureReportedAt, SNAPSHOT_MAX_AGE_MS, now)) metrics.tempF = null;
   return { metrics, snowStatus, terrainStatus, issues };
+}
+
+// A reported open lift count is not telemetry; unknown and explicit zero remain distinct.
+export function liftReportMatches(resort, filter='all') {
+  if(filter==='all')return true;
+  const n=resort?.metrics?.liftsOpen;
+  const known=resort?.liveTerrainStatus==='ready'&&Number.isFinite(n);
+  if(filter==='open')return known&&n>0;
+  if(filter==='none')return known&&n===0;
+  if(filter==='unknown')return !known;
+  return true;
 }

@@ -1,6 +1,6 @@
 import { weatherUrl } from './weather-data.js?v=20261109-powder-alert';
 import { RESORT_SOURCE_ALIASES } from './constants.js?v=20261225-sierra';
-import { state } from './state.js?v=20261021-sources-verified';
+import { state } from './state.js?v=20270101-europe-operations';
 
 export function normalizeResortName(name) {
   return name

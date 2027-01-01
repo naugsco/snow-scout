@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { loadAllResorts } from '../scripts/fetch_resort_conditions.mjs';
-import { normalizeConditionMetrics, isFresh, REPORT_MAX_AGE_MS } from '../js/condition-data.js';
+import { normalizeConditionMetrics, isFresh, REPORT_MAX_AGE_MS, TERRAIN_KEYS } from '../js/condition-data.js';
 import { forecastIsCurrent } from '../js/weather-data.js';
 
 const read = async (name) => JSON.parse(await readFile(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
@@ -12,12 +12,12 @@ test('published condition snapshot covers every canonical resort and contains no
   assert.equal(data.schemaVersion, 2);
   assert.deepEqual(Object.keys(data.resorts).sort(), [...loadAllResorts().keys()].sort());
   for (const [key, entry] of Object.entries(data.resorts)) {
-    assert.deepEqual(normalizeConditionMetrics(entry.metrics).metrics, entry.metrics, key);
+    assert.deepEqual(normalizeConditionMetrics(entry.metrics).metrics, { liftsTotal:null,pisteKmOpen:null,pisteKmTotal:null,...entry.metrics }, key);
     for (const [status, stamp, fields] of [
       [entry.snowStatus, entry.snowReportedAt, ['snow24h', 'snow48h', 'snow72h', 'daysSinceSnow', 'baseDepth', 'tempF']],
-      [entry.terrainStatus, entry.terrainReportedAt, ['runsOpen', 'runsTotal', 'groomedRuns', 'liftsOpen']]
+      [entry.terrainStatus, entry.terrainReportedAt, TERRAIN_KEYS]
     ]) {
-      if (status !== 'ready') assert.ok(fields.every(field => entry.metrics[field] === null), key);
+      if (status !== 'ready') assert.ok(fields.every(field => entry.metrics[field] == null), key);
       else assert.ok(isFresh(stamp, (fields[0] === 'snow24h' ? entry.snowSourceKind === 'model' || entry.adapter === 'open-meteo' : ['checked', 'feed'].includes(entry.terrainTimestampKind)) ? 8 * 3600000 : REPORT_MAX_AGE_MS, Date.parse(entry.checkedAt)), key);
     }
     if (entry.adapter === 'open-meteo') {

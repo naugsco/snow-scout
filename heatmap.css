@@ -26,7 +26,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .map-view-button:hover { border-color: #2589ef; }
 .heatmap-app .dashboard-area { flex: none; display: block; overflow: visible; padding: 18px 24px 16px; position: static; }
 .heatmap-controls { display: flex; flex-direction: column; gap: 16px; }
-.heatmap-search-filters { display: flex; gap: 10px; align-items: center; }
+.heatmap-search-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .heatmap-search, .heatmap-select { position: relative; display: flex; gap: 10px; align-items: center; height: 48px; border: 1px solid var(--heat-line); border-radius: 8px; background: #ffffff03; padding: 0 14px; }
 .heatmap-search { width: clamp(210px, 22vw, 350px); }
 .heatmap-search input { padding: 0; width: 100%; min-width: 0; color: var(--text); background: none; border: 0; font: inherit; font-size: 14px; outline-offset: 7px; }

@@ -1,4 +1,4 @@
-import { resorts } from './resorts.js?v=20261021-sources-verified';
+import { resorts } from './resorts.js?v=20270101-europe-operations';
 import { formatInches } from './utils.js?v=20261106-mountain-weather';
 import { rankedSnowfall, fetchSnowfallCatalog, seasonSourceText } from './season-snowfall.js?v=20261121-season-reports';
 

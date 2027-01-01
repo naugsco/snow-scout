@@ -50,6 +50,24 @@ export function parseMtnfeedPayload(feed, { parseTime, parseDepth, expectedCount
     runsTotal: sumComplete(snow.map(s => number(s.TotalTrails))),
     groomedRuns: sumComplete(resorts.map(openGroomed))
   };
+  // A resort's independently reported lift summary is usable only when all
+  // member lift rosters reconcile with their explicit totals and recent state.
+  const liftReports=resorts.map(r=>{
+    const open=number(r.SnowReport.TotalOpenLifts),total=number(r.SnowReport.TotalLifts);
+    const rows=(r.MountainAreas || []).flatMap(a=>a.Lifts || []);
+    const ids=new Set(rows.map(l=>l.Id));
+    if(!Number.isInteger(open)||!Number.isInteger(total)||total<=0||open<0||open>total||
+        rows.length!==total||ids.size!==total||rows.some(l=>l.Id==null||!l.Name||! /^(open|closed|hold|on hold|scheduled|standby|delayed)$/i.test(l.StatusEnglish||''))||
+        rows.filter(l=>isOpen(l.StatusEnglish)).length!==open||
+        !isFresh(parseTime(r.LastUpdate),SNAPSHOT_MAX_AGE_MS,now)||
+        !isFresh(parseTime(r.SnowReport.LastUpdate),REPORT_MAX_AGE_MS,now)||
+        !rows.some(l=>isFresh(parseTime(l.UpdateDate),REPORT_MAX_AGE_MS,now)))return null;
+    return {open,total};
+  });
+  if(winter&&liftReports.every(Boolean)){
+    metrics.liftsOpen=sumComplete(liftReports.map(r=>r.open));
+    metrics.liftsTotal=sumComplete(liftReports.map(r=>r.total));
+  }
   if (metrics.runsOpen === 0) metrics.groomedRuns = 0;
   if (metrics.runsTotal === 0) { metrics.runsTotal = null; metrics.runsOpen = null; metrics.groomedRuns = null; }
   // UpdateDate is a *state-change* clock, not a daily observation. An unchanged open
@@ -76,7 +94,7 @@ export function parseMtnfeedPayload(feed, { parseTime, parseDepth, expectedCount
   const extendedEvidence = evidence.some(e => e.positive && e.corroborated && !e.dailyChange);
   // On the extended state-change path, only the dated headline counts are current.
   if (extendedEvidence) metrics.groomedRuns = null;
-  if (staleOpen || !winter) for (const key of ['runsOpen','runsTotal','groomedRuns']) metrics[key] = null;
+  if (staleOpen || !winter) for (const key of ['runsOpen','runsTotal','groomedRuns','liftsOpen','liftsTotal']) metrics[key] = null;
   const hasPositive = evidence.some(e => e.positive);
   return {
     snowReportedAt: oldest(snow.map(s => parseTime(s.LastUpdate))),
@@ -126,7 +144,7 @@ export function parseReportPalPayload(payload) {
       runsOpen: staleOpen ? null : open, runsTotal: staleOpen ? null : number(counts.numTrailsTotal),
       // Count groomed runs available to ski; flags on closed trails are not open groomed terrain.
       groomedRuns: staleOpen ? null : open === 0 ? 0 : rows.length ? rows.filter(t => isOpen(t.status) && t.groomed === true).length : null,
-      liftsOpen: staleOpen ? null : number(counts.numLiftsOpen) },
+      liftsOpen: staleOpen ? null : number(counts.numLiftsOpen), ...(Number.isInteger(number(counts.numLiftsTotal))&&number(counts.numLiftsTotal)>0?{liftsTotal:staleOpen?null:number(counts.numLiftsTotal)}:{}) },
     seasonTotalInches: unitValue('snowSeasonTotal'),
     note: `Winter terrain from ${payload.name}'s official ReportPal feed. Summer facilities are excluded.`,
     componentReports: locations.map(l => ({ name: l.name, snow24h: number(l.snow24Hours?.inches) }))

@@ -12,7 +12,7 @@ const forecasts = await read('data/resort-forecasts.json');
 const sources = await read('data/resort-condition-sources.json');
 const configured = collectionEntries(sources);
 const now = Date.now();
-const fields = ['snow24h','snow48h','snow72h','baseDepth','tempF','runsOpen','runsTotal','groomedRuns','liftsOpen'];
+const fields = ['snow24h','snow48h','snow72h','baseDepth','tempF','runsOpen','runsTotal','groomedRuns','liftsOpen','liftsTotal','pisteKmOpen','pisteKmTotal'];
 const records = [...loadAllResorts()].map(([key, resort]) => {
   const source = conditions.resorts[key];
   const current = chooseConditions(source, conditions.generatedAt, forecasts.resorts[key], now);
@@ -32,7 +32,9 @@ const coverage = { resorts: records.length, officialConfigured: count(r=>r.offic
   reportedSnow: count(r=>r.snowStatus==='ready'&&r.snowKind==='reported'), modeledSnow: count(r=>r.snowStatus==='ready'&&r.snowKind==='model'),
   terrain: count(r=>r.terrainStatus==='ready'),
   runReports: count(r=>r.terrainStatus==='ready'&&Number.isFinite(r.metrics.runsOpen)),
-  liftOnly: count(r=>r.terrainStatus==='ready'&&!Number.isFinite(r.metrics.runsOpen)&&Number.isFinite(r.metrics.liftsOpen)), forecast: count(r=>r.forecastStatus==='ready'),
+  liftOnly: count(r=>r.terrainStatus==='ready'&&!Number.isFinite(r.metrics.runsOpen)&&!Number.isFinite(r.metrics.pisteKmOpen)&&Number.isFinite(r.metrics.liftsOpen)),
+  pisteKmReports: count(r=>r.terrainStatus==='ready'&&Number.isFinite(r.metrics.pisteKmOpen)),
+  liftReports: count(r=>r.terrainStatus==='ready'&&Number.isFinite(r.metrics.liftsOpen)), forecast: count(r=>r.forecastStatus==='ready'),
   fields: Object.fromEntries(fields.map(field=>[field,count(r=>Number.isFinite(r.metrics[field]))])) };
 const byAdapter = {};
 for(const record of records) {
@@ -55,10 +57,13 @@ const lines=['# Resort source repair and reliability report','',`Checked ${resul
  `| Explicit model alternatives for recent conditions | ${coverage.modeledSnow}/106 |`,
  `| Current official winter terrain snapshots | ${coverage.terrain}/106 |`,
  `| Current official run counts | ${coverage.runReports}/106 |`,
- `| Lift-only reports (no run count) | ${coverage.liftOnly}/106 |`,
+ `| Lift-only reports (no run count or piste km) | ${coverage.liftOnly}/106 |`,
+ `| Piste kilometre reports | ${coverage.pisteKmReports}/106 |`,
+ `| Verified lift counts | ${coverage.liftReports}/106 |`,
  `| Current model forecasts | ${coverage.forecast}/106 |`,'',
  '| Field | Available destinations |','| --- | --- |',...fields.map(field=>`| ${field} | ${coverage.fields[field]}/106 |`),'',
  '## Diagnoses and repairs','',
+ '- Phase Three Alps: official operator and local tourism winter reports; piste kilometres and lift totals are separate typed metrics. Forecast, hold and preparation states are not counted as open. Separate member sectors or composite inventories are required.',
  '- Phase Two Japan: Rusutsu reconciles the 37 named alpine runs (50 separately reported sections) and 18 lifts. Hakuba and Niseko aggregate all member lift services only; do not present lift-only reports as verified run counts. Arai uses the official dated 14-course and five-lift API lists; separate freeriding zones excluded.',
  '- Phase One North America: direct Aspen four-mountain, RED dispatch, dated official winter reports, and scoped current alpine tables add operations independently of snow. SkiBig3 requires all three member reports, with a missing denominator withheld; candidate Tremblant and Whiteface sources fail closed on access challenges.',
  '- Alta: the full `conditions.dated_at` was ignored in favor of a time-only display label. The collector now resolves the full timestamp in America/Denver and collects the published temperature and operation totals.',

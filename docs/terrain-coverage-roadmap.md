@@ -90,6 +90,30 @@ Counts are a timestamped validation example, not permanent availability. Arai an
 
 Do a common provider/API inventory first. Many European reports publish open kilometres or percentage of pistes instead of count. Add explicitly typed optional `pisteKmOpen`, `pisteKmTotal` (and separately lift totals) with UI labels and units; never convert km to runs or use percentage as a run count. Reuse a multilingual status/units adapter. A resort with only verified km or lifts can display those fields but must not count as run-count coverage. Keep the actual source link and coverage scope.
 
+### Phase Three implementation — January 1, 2027
+
+13 of 14 new official source configurations returned validated operation reports in two live probes. Dolomiti Superski's official full-area report returned HTTP 403, including its alternate official host; it remains unavailable without an accessible authorized source. Local conditions were mostly before opening hours, so reported zero **open now** or pending report states do not mean a resort is closed for the day. Forecast/preparation/hold states never become open runs. Piste-distance and lifts are not proxies for run counts.
+
+| Destination | First verified report (around 06:14 CET, Jan 1) | Scope |
+| --- | --- | --- |
+| Andermatt-Sedrun | 92.3/103.3 km, 20/21 lifts | [Swiss Tourism local-partner report](https://snow.myswitzerland.com/snow_reports/andermatt-oberalp-sedrun-111/), Andermatt–Oberalp–Sedrun only, not Disentis. |
+| Verbier (4 Vallées) | 1/89 alpine runs, 1/66 lifts | [Operator dated four-area subreports](https://verbier4vallees.ch/en/useful-information/live-information-winter); excludes yellow itineraries and connection-only routes. |
+| Crans-Montana | 84.9/141.1 km, 10/24 lifts | [Swiss Tourism partner report](https://snow.myswitzerland.com/snow_reports/crans-montana-142/); alpine distance, not village return runs or Nordic. |
+| Les 3 Vallées | 0/158 lifts; run count withheld during forecasts | [Official detail tables](https://www.les3vallees.com/en/live/lifts-and-trails-opening); headline includes forecast openings and differs in inventory scope from detailed rows. Use actual states and publish headline run count only when forecasts resolve and open numerator reconciles. |
+| Paradiski | 0/254 alpine runs | [Les Arcs/Peisey-Vallandry](https://www.lesarcs.com/en/practical-guide-les-arcs/ski-resorts-and-ski-lifts) plus [La Plagne official static/dynamic lists](https://ouvertures.la-plagne.com/?lang=en); both members required. Vanoise Express lift overlap unresolved, so no aggregate lift count. |
+| Tignes | 0/79 alpine runs, 0/35 lifts | [Tignes operator widget](https://en.tignes.net/skiing/ski-area/lifts-and-pistes-live-opening), four Tignes sectors only. |
+| Val d'Isère | 0/78 alpine runs, 0/37 lifts | Same operator widget, four Val d'Isère sectors only. Forecast is not open; excludes shared links and Nordic/pedestrian areas. |
+| Chamonix | 29/124 alpine runs, 0/61 lifts | [Tourism-linked dated Lumiplan bulletin](https://en.chamonix.com/informations-remontees-mecaniques-en-temps-reel): nine Chamonix valley alpine areas; excludes Aiguille du Midi and Montenvers. |
+| Zermatt | 0/361 km, 0/33 local lifts | [Swiss Tourism report](https://snow.myswitzerland.com/snow_reports/zermatt-matterhorn-ski-paradise-170/): international piste network distance; local reported Zermatt lift inventory, not all Italian lifts. |
+| St. Moritz (Diavolezza) | 3/6 alpine runs, 2/4 lifts | [Operator status](https://www.corvatsch-diavolezza.ch/en/current-news/facilities-and-slopes?infosnow=pisten): Diavolezza-only numbered alpine pistes and named lifts, excludes Lagalb, Corvatsch, touring and duplicate night-training piste. |
+| Kitzbühel | 79/104 runs, 55/58 lifts | [KitzSki report via Brixental tourism](https://www.kitzbueheler-alpen.com/en/bri/news/open-lifts.html); distinct from SkiWelt. |
+| Lech Zürs | 35/52 alpine runs, 16/32 lifts | [Ski Arlberg region 4 official full tables](https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs); stable map identifiers; excludes other regions and freeride routes. |
+| Dolomiti Superski | Unavailable | [Official full-network slopes](https://www.dolomitisuperski.com/en/live-info/open-slopes) denies automated requests; do not infer network totals from partial areas. |
+| Megève | 0/60 alpine runs, 0/27 lifts | [Tourism-linked official Lumiplan report](https://bulletinv3.lumiplan.pro/bulletin.php?isSoir=false&lang=en&station=megeve): Rochebrune/Côte 2000 and Mont d'Arbois operator sectors only, excludes other Évasion Mont-Blanc resorts and shared Jaillet/Portes du Mont-Blanc sector. |
+
+Source health separately counts run-count, piste-distance, lift-count and lift-only coverage. The optional **Lifts reported open** filter distinguishes positive, explicit zero and unavailable report values, combined with existing geography/pass filters. Daily report availability is not live lift-motor telemetry. Vail and MountainFeed now expose separately validated lift summaries in existing winter connections where actual report evidence reconciles; this improves filter coverage without new external provider subscriptions. ReportPal lift denominators are retained when explicit. No grooming is inferred from lifts.
+
+
 ## Wave 4 — 8 southern hemisphere destinations (target 106 configured, not necessarily open)
 
 | Destination | Source approach |

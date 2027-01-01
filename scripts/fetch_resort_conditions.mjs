@@ -28,6 +28,8 @@ import {
 
 import { HAKUBA_MEMBERS, parseHakubaTerrain, parseRusutsuTerrain, parseNisekoTerrain, parseAraiTerrain } from './japan-terrain.mjs';
 
+import * as europe from './europe-terrain.mjs';
+
 const USER_AGENT = 'SnowScoutConditionFetcher/1.0 (+https://local.snowscout)';
 
 function normalizeResortName(name) {
@@ -203,8 +205,12 @@ export function summarizeVailTerrain(terrainFeed, html = '') {
   const textCounts = visibleHtml(html).match(/<div\s+class="terrain_summary__tab_main"\s+data-terrain-status-id="runs">\s*<div\s+class="terrain_summary__tab_main__text"[^>]*>\s*<div>\s*<span\s+class="c118__number1--v1">\s*(\d+)\s*<\/span>\s*<span\s+class="c118__number2--v1">\s*\/\s*(\d+)\s*<\/span>/i);
   const runsTotal = parseNumber(total?.[1] ?? textCounts?.[2]) || (trails.length || null);
   const runsOpen = parseNumber(open?.[1] ?? textCounts?.[1]) ?? (trails.length ? trails.filter((trail) => trail.IsOpen === true).length : null);
+  const liftCircle=visibleHtml(html).match(/<div\s+class="terrain_summary__tab_main"\s+data-terrain-status-id="lifts">\s*<div\s+class="terrain_summary__circle"([^>]+)>/i);
+  const liftOpen=parseNumber(liftCircle?.[1].match(/data-open="(\d+)"/i)?.[1]);
+  const liftTotal=parseNumber(liftCircle?.[1].match(/data-total="(\d+)"/i)?.[1]);
+  const validLifts=trails.length>0&&Number.isInteger(liftOpen)&&Number.isInteger(liftTotal)&&liftTotal>0&&liftOpen>=0&&liftOpen<=liftTotal;
   return {
-    runsTotal, runsOpen,
+    runsTotal, runsOpen, ...(validLifts?{liftsOpen:liftOpen,liftsTotal:liftTotal}:{}),
     // No open runs means zero open groomed runs; otherwise require actual trail rows.
     groomedRuns: runsOpen === 0 ? 0 : trails.length && trails.every((trail) => typeof trail.IsGroomed === 'boolean')
       ? trails.filter((trail) => trail.IsOpen === true && trail.IsGroomed === true).length : null
@@ -478,12 +484,49 @@ async function parseArai(entry) {
   return {...parseAraiTerrain(courses,lifts),sources:{conditions:null,terrain:entry.reportUrl,courses:entry.courseUrl,lifts:entry.liftUrl}};
 }
 
+async function parseEurope(entry) {
+  let parsed;
+  const sources={conditions:null,terrain:entry.reportUrl};
+  switch(entry.terrainParser){
+    case 'swiss':
+      parsed=europe.parseSwissSnow(await fetchText(entry.reportUrl),entry.reportName);
+      break;
+    case 'kitz':parsed=europe.parseKitz(await fetchText(entry.reportUrl));break;
+    case 'tignes-val': {
+      const body=new URLSearchParams({action:'get_lumiplan_data_pistes',saison:'hiver',station:entry.station,type:'details',lang:'en_US'}).toString();
+      parsed=europe.parseTignesVal(await fetchJson(entry.feedUrl,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body}),entry.key);
+      sources.feed=entry.feedUrl;break;
+    }
+    case 'paradiski': {
+      const [arcs,stat,dyn]=await Promise.all([fetchText(entry.arcsUrl),fetchJson(entry.staticUrl,{staticResource:true}),fetchJson(entry.dynamicUrl)]);
+      parsed=europe.parseParadiski(europe.parseLesArcs(arcs),europe.parseLaPlagne(stat,dyn));
+      sources.lesArcs=entry.arcsUrl;sources.laPlagne=entry.dynamicUrl;sources.laPlagneInventory=entry.staticUrl;break;
+    }
+    case 'three-vallees':parsed=europe.parseThreeVallees(await fetchText(entry.reportUrl));break;
+    case 'verbier':parsed=europe.parseVerbier(await fetchText(entry.reportUrl));break;
+    case 'lumiplan':
+      parsed=europe.parseLumiplan(await fetchText(entry.feedUrl),entry.terrainScope);
+      sources.feed=entry.feedUrl;break;
+    case 'diavolezza':parsed=europe.parseDiavolezza(await fetchText(entry.reportUrl));break;
+    case 'lech': {
+      const opts={method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:''};
+      const [slopes,lifts]=await Promise.all([fetchJson(entry.slopeUrl,opts),fetchJson(entry.liftUrl,opts)]);
+      parsed=europe.parseLech(slopes,lifts);
+      sources.slopes=entry.slopeUrl;sources.lifts=entry.liftUrl;break;
+    }
+    case 'dolomiti':parsed=europe.parseDolomiti(await fetchText(entry.reportUrl));break;
+    default:throw new Error('Unknown Europe operations adapter.');
+  }
+  return {...parsed,sources};
+}
+
 async function parseEntry(entry) {
   switch (entry.adapter) {
     case 'terrain-html': return parseTerrainHtml(entry);
     case 'hakuba': return parseHakuba(entry);
     case 'rusutsu': return parseRusutsu(entry);
     case 'arai': return parseArai(entry);
+    case 'europe-terrain': return parseEurope(entry);
     case 'aspen': return parseAspen(entry);
     case 'red-dispatch': return parseRed(entry);
     case 'skibig3': return parseSkiBig3(entry);

@@ -26,7 +26,7 @@ function weatherFixture(at = now) {
 
 test('all 106 canonical resorts start with no generated condition values', async () => {
   globalThis.localStorage = { getItem: () => null };
-  const { resorts } = await import('../js/resorts.js?v=20261021-sources-verified');
+  const { resorts } = await import('../js/resorts.js?v=20270101-europe-operations');
   assert.equal(resorts.length, 106);
   assert.equal(loadAllResorts().size, resorts.length);
   for (const resort of resorts) {
@@ -130,7 +130,7 @@ test('missing weather is not zero, wrong units/dates and partial 72h forecasts r
 
 test('loader clears old condition fields on null, missing entries, and errors; preserves independent forecast', async () => {
   globalThis.localStorage = { getItem: () => null };
-  const { resorts } = await import('../js/resorts.js?v=20261021-sources-verified');
+  const { resorts } = await import('../js/resorts.js?v=20270101-europe-operations');
   const { applyLiveConditions } = await import('../js/data-loader.js');
   const heavenly = resorts.find(r => r.name === 'Heavenly');
   heavenly.metrics.runsOpen = 24; heavenly.metrics.groomedRuns = 18; heavenly.metrics.forecast72h = 3;
@@ -179,7 +179,7 @@ test('an incomplete combined destination cannot silently display just its first 
 });
 
 test('failed forecast fetch clears prior forecast values and errors are surfaced', async () => {
-  const { resorts } = await import('../js/resorts.js?v=20261021-sources-verified');
+  const { resorts } = await import('../js/resorts.js?v=20270101-europe-operations');
   const { loadLiveForecastForResort } = await import('../js/data-loader.js');
   const resort = resorts.find(r => r.name === 'Heavenly');
   resort.metrics.forecast72h = 12;
@@ -196,7 +196,7 @@ test('failed forecast fetch clears prior forecast values and errors are surfaced
 
 test('small positive snowfall never formats as zero', async () => {
   const { formatInches } = await import('../js/utils.js?v=20261106-mountain-weather');
-  const { state } = await import('../js/state.js?v=20261021-sources-verified');
+  const { state } = await import('../js/state.js?v=20270101-europe-operations');
   state.useMetric = false;
   assert.equal(formatInches(0.03), '<0.1"');
   assert.equal(formatInches(0), '0"');
@@ -208,8 +208,8 @@ test('small positive snowfall never formats as zero', async () => {
 
 test('conditions and forecasts expire while a browser tab stays open', async () => {
   const { loadOptionalSourceData, expireStaleWeather } = await import('../js/data-loader.js');
-  const { resorts } = await import('../js/resorts.js?v=20261021-sources-verified');
-  const { state } = await import('../js/state.js?v=20261021-sources-verified');
+  const { resorts } = await import('../js/resorts.js?v=20270101-europe-operations');
+  const { state } = await import('../js/state.js?v=20270101-europe-operations');
   const checkedAt = new Date().toISOString();
   const forecast = parseWeather(weatherFixture(new Date(checkedAt)), weatherUrl(resorts.find(r=>r.name==='Heavenly')), new Date(checkedAt)).forecast;
   const originalFetch = globalThis.fetch;

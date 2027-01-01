@@ -1,7 +1,7 @@
-import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-japan-operations';
-import { state, saveFavorites } from './state.js?v=20261021-sources-verified';
-import { resorts } from './resorts.js?v=20261021-sources-verified';
-import { loadOptionalSourceData, loadLiveForecastForResort } from './data-loader.js?v=20270101-japan-operations';
+import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-europe-operations';
+import { state, saveFavorites } from './state.js?v=20270101-europe-operations';
+import { resorts } from './resorts.js?v=20270101-europe-operations';
+import { loadOptionalSourceData, loadLiveForecastForResort } from './data-loader.js?v=20270101-europe-operations';
 import { mountainUrl } from './mountain-config.js?v=20261021-sources-verified';
 import { DEFAULT_WEBCAM_PAGES } from './constants.js?v=20261225-sierra';
 import { webcamPages } from './utils.js?v=20261106-mountain-weather';

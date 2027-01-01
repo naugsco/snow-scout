@@ -25,6 +25,7 @@ export const state = {
   passFilter: 'all',
   regionFilter: 'all',
   statusFilter: 'all',
+  liftFilter: 'all',
   freshMode: '24h',
   searchQuery: '',
   sortMode: 'score',

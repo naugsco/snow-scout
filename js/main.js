@@ -1,26 +1,26 @@
 import { bindTVMode } from './tv-mode.js?v=20261107-resort-view';
 import { bindOutboundClicks } from './outbound-clicks.js?v=20261121-clicks';
-import { openTripComparison, refreshTripComparison } from './trip-comparison.js?v=20270101-japan-operations';
+import { openTripComparison, refreshTripComparison } from './trip-comparison.js?v=20270101-europe-operations';
 import { DEFAULT_WEBCAM_PAGES } from './constants.js?v=20261225-sierra';
-import { state, setUseMetric, setTheme } from './state.js?v=20261021-sources-verified';
+import { state, setUseMetric, setTheme } from './state.js?v=20270101-europe-operations';
 import { normalizeResortName, getSourceKeyForResort, webcamPages } from './utils.js?v=20261106-mountain-weather';
-import { resorts } from './resorts.js?v=20261021-sources-verified';
+import { resorts } from './resorts.js?v=20270101-europe-operations';
 import {
   viewer, createMarkerEntity, updateMarkerVisibility, updateMarkerStyles,
   syncHoverCardToEntity, screenSpaceHandler, resortForScreenPosition,
   updateZoomReadout, setAutoRotate, preparePaintedGlobe
 } from './cesium-map.js?v=20261203-tile-orientation';
-import { loadOptionalSourceData, loadLiveForecastForResort, expireStaleWeather } from './data-loader.js?v=20270101-japan-operations';
+import { loadOptionalSourceData, loadLiveForecastForResort, expireStaleWeather } from './data-loader.js?v=20270101-europe-operations';
 import {
   renderDashboard, renderFilters, renderUpdatedAt, filteredResorts,
   ensureSelectionVisible, toggleFavorite, setOnResortClick,
   setOnCompareToggle, loadHeatmapSeason, hideHeatmapPreview, refreshHeatmapPreview, reportPreviewForecastError, refreshCurrentSnow, refreshPowderAlerts
-} from './dashboard.js?v=20270101-japan-operations';
+} from './dashboard.js?v=20270101-europe-operations';
 import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20261227-runs-percent';
 import { icon, hydrateIcons } from './ui-icons.js?v=20261021-sources-verified';
-import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-japan-operations';
-import { parseHash, updateHash, initRouter } from './router.js?v=20261119-mobile-powder';
-import { toggleCompareResort, refreshComparison } from './comparison.js?v=20270101-japan-operations';
+import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-europe-operations';
+import { parseHash, updateHash, initRouter } from './router.js?v=20270101-europe-operations';
+import { toggleCompareResort, refreshComparison } from './comparison.js?v=20270101-europe-operations';
 import { createWeatherLayers } from './weather-layers.js?v=20261204-buffered-weather';
 import { bindWeatherControls } from './weather-controls.js?v=20261204-buffered-weather';
 import { mountainUrl } from './mountain-config.js?v=20261021-sources-verified';
@@ -92,7 +92,7 @@ function onDataReady() {
 function applyFilters() {
   ensureSelectionVisible();
   hideHeatmapPreview();
-  renderFilters(selectPassFilter, selectRegionFilter);
+  renderFilters(selectPassFilter, selectRegionFilter, selectLiftFilter);
   renderDashboard();
   updateMarkerVisibility(visibleIds());
   updateMarkerStyles();
@@ -101,6 +101,7 @@ function applyFilters() {
 }
 function selectPassFilter(id) { usage.count('pass', id); state.passFilter = id; state.showAllResorts = false; applyFilters(); }
 function selectRegionFilter(id) { usage.count('region', id); state.regionFilter = id; state.showAllResorts = false; applyFilters(); }
+function selectLiftFilter(id) { state.liftFilter = id; state.showAllResorts = false; applyFilters(); }
 bindTVMode({ render: renderDashboard, hidePreview: hideHeatmapPreview });
 bindOutboundClicks();
 setOnResortClick(focusResort);
@@ -349,7 +350,7 @@ document.addEventListener('keydown', (event) => {
 const hashState = parseHash(resorts);
 Object.assign(state, hashState);
 if (!hashState.sortMode) state.sortMode = mobileMetrics.matches ? 'powderAlert' : 'forecast72h';
-renderFilters(selectPassFilter, selectRegionFilter);
+renderFilters(selectPassFilter, selectRegionFilter, selectLiftFilter);
 renderDashboard();
 centerActiveMetric();
 updateMarkerVisibility(visibleIds());

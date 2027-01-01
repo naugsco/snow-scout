@@ -19,6 +19,13 @@ import {
   parseSugarBowlConditions, parseSugarBowlTerrain, parseBanffSunshineConditions, parseBanffSunshineTerrain, parseSierraConditions
 } from './resort-parsers.mjs';
 
+import {
+  ASPEN_MOUNTAINS, parseAspenTerrain, parseLakeLouiseTerrain, parseSunPeaksTerrain,
+  parsePanoramaTerrain, parseRedTerrain, parseTargheeTerrain, parseMarmotTerrain,
+  parseWindhamTerrain, parseBromontTerrain, parseMassifTerrain, parseTaosTerrain,
+  parseNorquayTerrain, parseSkiBig3Terrain, parseTremblantTerrain, parseWhitefaceTerrain
+} from './north-america-terrain.mjs';
+
 const USER_AGENT = 'SnowScoutConditionFetcher/1.0 (+https://local.snowscout)';
 
 function normalizeResortName(name) {
@@ -407,8 +414,51 @@ async function parseOpenMeteo(entry) {
   };
 }
 
+// Phase-one operations adapters deliberately keep snowfall as an independent model fallback.
+const TERRAIN_HTML_PARSERS = {
+  'lake-louise': (html, zone) => parseLakeLouiseTerrain(html, zone),
+  'sun-peaks': html => parseSunPeaksTerrain(html),
+  panorama: (html, zone) => parsePanoramaTerrain(html, zone),
+  'grand-targhee': html => parseTargheeTerrain(html),
+  'marmot-basin': html => parseMarmotTerrain(html),
+  windham: (html, zone) => parseWindhamTerrain(html, zone),
+  bromont: (html, zone) => parseBromontTerrain(html, zone),
+  'le-massif': html => parseMassifTerrain(html),
+  taos: html => parseTaosTerrain(html),
+  tremblant: html => parseTremblantTerrain(html),
+  whiteface: (html, zone) => parseWhitefaceTerrain(html, zone)
+};
+async function parseTerrainHtml(entry) {
+  const fn=TERRAIN_HTML_PARSERS[entry.terrainParser];
+  if(!fn)throw new Error('Unknown winter terrain report parser.');
+  const parsed=fn(await fetchText(entry.reportUrl),entry.timezone);
+  return {...parsed,sources:{conditions:null,terrain:entry.reportUrl}};
+}
+async function parseAspen(entry) {
+  const members=await Promise.all(ASPEN_MOUNTAINS.map(async name=>{
+    const url=new URL(entry.feedUrl);url.searchParams.set('mountain',name);
+    return {name,payload:await fetchJson(url.toString())};
+  }));
+  return {...parseAspenTerrain(members,entry.timezone),sources:{conditions:null,terrain:entry.reportUrl,feed:entry.feedUrl}};
+}
+async function parseRed(entry) {
+  return {...parseRedTerrain(await fetchJson(entry.feedUrl)),sources:{conditions:null,terrain:entry.reportUrl,feed:entry.feedUrl}};
+}
+async function parseSkiBig3(entry) {
+  const urls=entry.memberUrls;
+  const [louise,sunshine,norquay]=await Promise.all([fetchText(urls.louise),fetchText(urls.sunshine),fetchText(urls.norquay)]);
+  const members=[{name:'Lake Louise',result:parseLakeLouiseTerrain(louise,entry.timezone)},
+    {name:'Banff Sunshine',result:parseBanffSunshineTerrain(sunshine)},
+    {name:'Mount Norquay',result:parseNorquayTerrain(norquay)}];
+  return {...parseSkiBig3Terrain(members),sources:{conditions:null,terrain:entry.reportUrl,lakeLouise:urls.louise,banffSunshine:urls.sunshine,mountNorquay:urls.norquay}};
+}
+
 async function parseEntry(entry) {
   switch (entry.adapter) {
+    case 'terrain-html': return parseTerrainHtml(entry);
+    case 'aspen': return parseAspen(entry);
+    case 'red-dispatch': return parseRed(entry);
+    case 'skibig3': return parseSkiBig3(entry);
     case 'killington': return parseKillington(entry);
     case 'reportpal': return parseReportPal(entry);
     case 'vail':

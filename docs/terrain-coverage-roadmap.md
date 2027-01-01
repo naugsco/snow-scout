@@ -23,6 +23,27 @@
 
 Suggested release order: Aspen, Tremblant, Lake Louise, Sun Peaks, Panorama, Red (reuse structured data or visible tables); Grand Targhee, Marmot, Windham, Whiteface, Bromont and Le Massif; Taos and SkiBig3 last because the endpoint/composite needs extra verification. The links above are source-discovery evidence, not claims that a compatible automated parser already exists.
 
+### Phase One implementation — January 1, 2027
+
+All 14 canonical destinations now have a source configuration and parser; automated live probes returned 12 verified operation reports before deployment. Whiteface's main and linked print report both returned HTTP 403 to the collector. Tremblant returned an automated-access challenge page (HTTP 200 without report content). Their fail-closed adapters are based on the public official report structure and are covered by tests; do not publish numeric data unless the normal scheduled collector can obtain and validate the actual source. A published provider documents a Tremblant MTN.XML route, but the required server environment is not public in that documentation; licensed/authorized access remains a separate step.
+
+| Verified live source | Current open / total at first live probe (Dec 31 local / Jan 1 UTC) | Source scope |
+| --- | --- | --- |
+| Aspen Snowmass | 300 / 363 | Four separately dated official JSON member reports, all required |
+| Lake Louise | 108 / unavailable | Official dated operations headline; no live total published |
+| Sun Peaks | 136 / 144 | Alpine trail report, not Nordic |
+| Panorama | 110 / 138 | Official dated winter daily report |
+| Red Mountain | 97 / 103 | Unique lift-served runs, excludes cat-access terrain |
+| Grand Targhee | 85 / 95 | Winter alpine overview |
+| Marmot Basin | 54 / 94 | All four named alpine trail areas |
+| Windham Mountain | 18 / 54 | Dated official trail status |
+| Bromont | 10 / 95 | Daytime operating inventory; night counts separate |
+| Le Massif | 14 / 53 | Winter alpine report |
+| Taos | 52 / 120 | Official full-resort conditions, not smaller map subset |
+| SkiBig3 | 255 / unavailable | Three independent sources; missing Lake Louise denominator withheld |
+
+Counts above are a timestamped diagnostic example, not permanent values or a promise of availability. No static terrain total, weather model, or unauthenticated search snippet substitutes for live operations. Snowfall remains independently modeled for these terrain-only integrations. Production coverage and additional source errors are published in [source health](https://snowscout.ski/data/resort-source-health.json). Monitor normal refreshes and investigate blocked sources without weakening validation.
+
 ## Wave 2 — 4 Japan destinations (target 84/106)
 
 | Destination | Source approach |

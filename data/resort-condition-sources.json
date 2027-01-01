@@ -642,5 +642,121 @@
     "lon": -120.0808,
     "conditionsUrl": "https://sierraattahoe.com/weather-snow-report/",
     "timezone": "America/Los_Angeles"
+  },
+  {
+    "key": "aspen snowmass",
+    "name": "Aspen Snowmass",
+    "adapter": "aspen",
+    "reportUrl": "https://www.aspensnowmass.com/four-mountains/snow-report",
+    "timezone": "America/Denver",
+    "feedUrl": "https://www.aspensnowmass.com/AspenSnowmass/SnowReport/Feed"
+  },
+  {
+    "key": "tremblant",
+    "name": "Tremblant",
+    "adapter": "terrain-html",
+    "reportUrl": "https://www.tremblant.ca/mountain-village/mountain-report",
+    "timezone": "America/Toronto",
+    "terrainParser": "tremblant"
+  },
+  {
+    "key": "lake louise",
+    "name": "Lake Louise",
+    "adapter": "terrain-html",
+    "reportUrl": "https://www.skilouise.com/snow-conditions",
+    "timezone": "America/Edmonton",
+    "terrainParser": "lake-louise"
+  },
+  {
+    "key": "sun peaks",
+    "name": "Sun Peaks",
+    "adapter": "terrain-html",
+    "reportUrl": "https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status",
+    "timezone": "America/Vancouver",
+    "terrainParser": "sun-peaks"
+  },
+  {
+    "key": "panorama",
+    "name": "Panorama",
+    "adapter": "terrain-html",
+    "reportUrl": "https://www.panoramaresort.com/panorama-today/daily-snow-report",
+    "timezone": "America/Edmonton",
+    "terrainParser": "panorama"
+  },
+  {
+    "key": "red",
+    "name": "Red Mountain",
+    "adapter": "red-dispatch",
+    "reportUrl": "https://www.redresort.com/report/",
+    "timezone": "America/Vancouver",
+    "feedUrl": "https://www.redresort.com/snow-report/report-data"
+  },
+  {
+    "key": "grand targhee",
+    "name": "Grand Targhee",
+    "adapter": "terrain-html",
+    "reportUrl": "https://www.grandtarghee.com/mountain/reports-hours/lifts-trails-report",
+    "timezone": "America/Denver",
+    "terrainParser": "grand-targhee"
+  },
+  {
+    "key": "marmot basin",
+    "name": "Marmot Basin",
+    "adapter": "terrain-html",
+    "reportUrl": "https://www.skimarmot.com/mountain/trail-map-lift-status/",
+    "timezone": "America/Edmonton",
+    "terrainParser": "marmot-basin"
+  },
+  {
+    "key": "windham mountain",
+    "name": "Windham Mountain",
+    "adapter": "terrain-html",
+    "reportUrl": "https://www.windhammountainclub.com/mountain-report/",
+    "timezone": "America/New_York",
+    "terrainParser": "windham"
+  },
+  {
+    "key": "whiteface",
+    "name": "Whiteface",
+    "adapter": "terrain-html",
+    "reportUrl": "https://whiteface.com/mountain/conditions/",
+    "timezone": "America/New_York",
+    "terrainParser": "whiteface"
+  },
+  {
+    "key": "bromont",
+    "name": "Bromont",
+    "adapter": "terrain-html",
+    "reportUrl": "https://www.bromontmontagne.com/conditions-detaillees/",
+    "timezone": "America/Toronto",
+    "terrainParser": "bromont"
+  },
+  {
+    "key": "le massif de charlevoix",
+    "name": "Le Massif de Charlevoix",
+    "adapter": "terrain-html",
+    "reportUrl": "https://www.lemassif.com/en/the-mountain/winter/lifts-trails-grooming",
+    "timezone": "America/Toronto",
+    "terrainParser": "le-massif"
+  },
+  {
+    "key": "taos",
+    "name": "Taos",
+    "adapter": "terrain-html",
+    "reportUrl": "https://www.skitaos.com/weather",
+    "timezone": "America/Denver",
+    "terrainParser": "taos"
+  },
+  {
+    "key": "skibig3",
+    "name": "SkiBig3 (Banff)",
+    "adapter": "skibig3",
+    "reportUrl": "https://www.skibig3.com/snow-conditions/",
+    "timezone": "America/Edmonton",
+    "memberUrls": {
+      "louise": "https://www.skilouise.com/snow-conditions",
+      "sunshine": "https://www.skibanff.com/the-mountain/mountain-report/lifts-trails-report",
+      "norquay": "https://banffnorquay.com/conditions/"
+    }
   }
 ]

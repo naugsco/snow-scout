@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T23:12:50.802Z",
+  "generatedAt": "2027-01-01T23:36:32.501Z",
   "conditionsGeneratedAt": "2027-01-01T23:12:50.744Z",
   "forecastsGeneratedAt": "2027-01-01T23:11:02.692Z",
   "coverage": {
@@ -17,10 +17,13 @@
     "liftReports": 80,
     "liftPercentReports": 80,
     "forecast": 106,
+    "reconstructedSnowReports": 11,
+    "reconstructedSnow48h": 2,
+    "reconstructedSnow72h": 10,
     "fields": {
       "snow24h": 103,
-      "snow48h": 100,
-      "snow72h": 80,
+      "snow48h": 102,
+      "snow72h": 90,
       "baseDepth": 96,
       "tempF": 106,
       "runsOpen": 84,
@@ -237,7 +240,7 @@
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
-        "snow72h": null,
+        "snow72h": 0,
         "daysSinceSnow": null,
         "baseDepth": 27,
         "tempF": 35.3,
@@ -249,8 +252,24 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 0,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T12:30:00.000Z",
+            "toReportAt": "2027-01-01T12:36:00.000Z",
+            "seasonCounterFrom": 83,
+            "seasonCounterTo": 83
+          }
+        }
+      },
       "missingFields": [
-        "snow72h",
         "pisteKmOpen",
         "pisteKmTotal"
       ],
@@ -291,6 +310,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "pisteKmOpen",
@@ -323,7 +343,7 @@
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
-        "snow72h": null,
+        "snow72h": 0,
         "daysSinceSnow": null,
         "baseDepth": 20,
         "tempF": 37.9,
@@ -335,8 +355,24 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 0,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T12:59:00.000Z",
+            "toReportAt": "2027-01-01T12:17:00.000Z",
+            "seasonCounterFrom": 58,
+            "seasonCounterTo": 58
+          }
+        }
+      },
       "missingFields": [
-        "snow72h",
         "groomedRuns",
         "pisteKmOpen",
         "pisteKmTotal"
@@ -378,6 +414,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "groomedRuns",
@@ -423,6 +460,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "groomedRuns",
@@ -456,7 +494,7 @@
       "metrics": {
         "snow24h": 13,
         "snow48h": 13,
-        "snow72h": null,
+        "snow72h": 13,
         "daysSinceSnow": 0,
         "baseDepth": 44,
         "tempF": 30.7,
@@ -468,8 +506,24 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 13,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T12:08:00.000Z",
+            "toReportAt": "2027-01-01T12:33:00.000Z",
+            "seasonCounterFrom": 103,
+            "seasonCounterTo": 116
+          }
+        }
+      },
       "missingFields": [
-        "snow72h",
         "groomedRuns",
         "pisteKmOpen",
         "pisteKmTotal"
@@ -499,7 +553,7 @@
       "metrics": {
         "snow24h": 19,
         "snow48h": 41,
-        "snow72h": null,
+        "snow72h": 61,
         "daysSinceSnow": 0,
         "baseDepth": 88,
         "tempF": 28.2,
@@ -511,8 +565,24 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 61,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T13:33:00.000Z",
+            "toReportAt": "2027-01-01T13:33:00.000Z",
+            "seasonCounterFrom": 143,
+            "seasonCounterTo": 204
+          }
+        }
+      },
       "missingFields": [
-        "snow72h",
         "groomedRuns",
         "pisteKmOpen",
         "pisteKmTotal"
@@ -542,7 +612,7 @@
       "metrics": {
         "snow24h": 19,
         "snow48h": 36,
-        "snow72h": null,
+        "snow72h": 50,
         "daysSinceSnow": 0,
         "baseDepth": 72,
         "tempF": 23.1,
@@ -554,8 +624,24 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 50,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T14:43:00.000Z",
+            "toReportAt": "2027-01-01T14:55:00.000Z",
+            "seasonCounterFrom": 94,
+            "seasonCounterTo": 144
+          }
+        }
+      },
       "missingFields": [
-        "snow72h",
         "groomedRuns",
         "pisteKmOpen",
         "pisteKmTotal"
@@ -585,7 +671,7 @@
       "metrics": {
         "snow24h": 20,
         "snow48h": 37,
-        "snow72h": null,
+        "snow72h": 60,
         "daysSinceSnow": 0,
         "baseDepth": 98,
         "tempF": 26.5,
@@ -597,8 +683,24 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 60,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T15:52:00.000Z",
+            "toReportAt": "2027-01-01T14:31:00.000Z",
+            "seasonCounterFrom": 121,
+            "seasonCounterTo": 181
+          }
+        }
+      },
       "missingFields": [
-        "snow72h",
         "groomedRuns",
         "pisteKmOpen",
         "pisteKmTotal"
@@ -640,6 +742,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "pisteKmOpen",
@@ -682,6 +785,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -725,6 +829,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "pisteKmOpen",
@@ -755,7 +860,7 @@
       "metrics": {
         "snow24h": 0,
         "snow48h": 3,
-        "snow72h": null,
+        "snow72h": 10,
         "daysSinceSnow": 1,
         "baseDepth": 81,
         "tempF": 30.4,
@@ -767,8 +872,24 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 10,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-30T00:00:00.000Z",
+            "toReportAt": "2027-01-01T13:52:00.000Z",
+            "seasonCounterFrom": 163,
+            "seasonCounterTo": 173
+          }
+        }
+      },
       "missingFields": [
-        "snow72h",
         "pisteKmOpen",
         "pisteKmTotal"
       ],
@@ -809,6 +930,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "groomedRuns",
@@ -842,7 +964,7 @@
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
-        "snow72h": null,
+        "snow72h": 0,
         "daysSinceSnow": null,
         "baseDepth": 0,
         "tempF": 31.8,
@@ -854,8 +976,24 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 0,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T21:47:00.000Z",
+            "toReportAt": "2027-01-01T14:35:00.000Z",
+            "seasonCounterFrom": 9,
+            "seasonCounterTo": 9
+          }
+        }
+      },
       "missingFields": [
-        "snow72h",
         "pisteKmOpen",
         "pisteKmTotal"
       ],
@@ -896,6 +1034,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "pisteKmOpen",
@@ -938,6 +1077,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "groomedRuns",
@@ -981,6 +1121,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -1024,6 +1165,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -1068,6 +1210,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "groomedRuns",
@@ -1111,6 +1254,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "groomedRuns",
@@ -1154,6 +1298,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "pisteKmOpen",
@@ -1196,6 +1341,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -1240,6 +1386,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -1283,6 +1430,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -1326,6 +1474,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -1369,6 +1518,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow72h",
         "groomedRuns",
@@ -1400,7 +1550,7 @@
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
-        "snow72h": null,
+        "snow72h": 1,
         "daysSinceSnow": null,
         "baseDepth": 8,
         "tempF": 29.3,
@@ -1412,8 +1562,24 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 1,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T11:34:00.000Z",
+            "toReportAt": "2027-01-01T11:12:00.000Z",
+            "seasonCounterFrom": 12,
+            "seasonCounterTo": 13
+          }
+        }
+      },
       "missingFields": [
-        "snow72h",
         "groomedRuns",
         "pisteKmOpen",
         "pisteKmTotal"
@@ -1455,6 +1621,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -1499,6 +1666,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -1550,6 +1718,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -1600,6 +1769,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -1649,6 +1819,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -1698,6 +1869,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -1744,6 +1916,7 @@
         "pisteKmOpen": 73.7,
         "pisteKmTotal": 103.3
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -1789,6 +1962,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -1834,6 +2008,7 @@
         "pisteKmOpen": 75.4,
         "pisteKmTotal": 141.1
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -1879,6 +2054,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -1925,6 +2101,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -1974,6 +2151,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -2019,6 +2197,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -2064,6 +2243,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -2108,6 +2288,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -2153,6 +2334,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "baseDepth",
         "liftsOpen",
@@ -2199,6 +2381,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "liftsOpen",
@@ -2247,6 +2430,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -2291,6 +2475,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "liftsOpen",
         "liftsTotal",
@@ -2337,6 +2522,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "liftsOpen",
@@ -2385,6 +2571,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "baseDepth",
         "pisteKmOpen",
@@ -2428,6 +2615,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -2472,6 +2660,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow48h",
         "snow72h",
@@ -2515,6 +2704,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -2559,6 +2749,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "baseDepth",
         "groomedRuns",
@@ -2606,6 +2797,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow24h",
         "snow48h",
@@ -2653,6 +2845,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "liftsOpen",
@@ -2699,6 +2892,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "baseDepth",
         "pisteKmOpen",
@@ -2743,6 +2937,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -2789,6 +2984,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow24h",
         "baseDepth",
@@ -2824,7 +3020,7 @@
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 17,
-        "snow48h": null,
+        "snow48h": 43,
         "snow72h": 62,
         "daysSinceSnow": 0,
         "baseDepth": null,
@@ -2837,8 +3033,23 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow48h": {
+            "inches": 43,
+            "reportDays": [
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-30T15:14:16.000Z",
+            "toReportAt": "2027-01-01T20:28:58.000Z",
+            "seasonCounterFrom": 150,
+            "seasonCounterTo": 193
+          }
+        }
+      },
       "missingFields": [
-        "snow48h",
         "baseDepth",
         "pisteKmOpen",
         "pisteKmTotal"
@@ -2882,6 +3093,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -2926,6 +3138,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "baseDepth",
         "groomedRuns",
@@ -2971,6 +3184,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -3014,6 +3228,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -3063,6 +3278,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -3106,6 +3322,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsTotal",
         "groomedRuns",
@@ -3155,6 +3372,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsTotal",
         "groomedRuns",
@@ -3202,6 +3420,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -3246,6 +3465,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -3292,6 +3512,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -3336,6 +3557,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "baseDepth",
         "groomedRuns",
@@ -3383,6 +3605,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow48h",
         "snow72h",
@@ -3428,6 +3651,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -3472,6 +3696,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -3514,6 +3739,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -3556,6 +3782,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -3600,6 +3827,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "pisteKmOpen",
         "pisteKmTotal"
@@ -3644,6 +3872,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -3688,6 +3917,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "liftsOpen",
@@ -3734,6 +3964,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -3777,6 +4008,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -3826,6 +4058,7 @@
         "pisteKmOpen": 0,
         "pisteKmTotal": 361
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -3871,6 +4104,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -3916,6 +4150,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -3964,6 +4199,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -4010,6 +4246,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -4059,6 +4296,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -4109,6 +4347,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -4156,6 +4395,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -4203,6 +4443,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -4253,6 +4494,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -4297,6 +4539,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "baseDepth",
         "groomedRuns",
@@ -4342,6 +4585,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -4386,6 +4630,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -4430,6 +4675,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -4461,8 +4707,8 @@
       "forecastStatus": "ready",
       "metrics": {
         "snow24h": 18,
-        "snow48h": null,
-        "snow72h": null,
+        "snow48h": 37,
+        "snow72h": 59,
         "daysSinceSnow": 0,
         "baseDepth": 103,
         "tempF": 24,
@@ -4474,9 +4720,35 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow48h": {
+            "inches": 37,
+            "reportDays": [
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-30T14:05:00.000Z",
+            "toReportAt": "2027-01-01T20:19:00.000Z",
+            "seasonCounterFrom": 202,
+            "seasonCounterTo": 239
+          },
+          "snow72h": {
+            "inches": 59,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T22:33:00.000Z",
+            "toReportAt": "2027-01-01T20:19:00.000Z",
+            "seasonCounterFrom": 180,
+            "seasonCounterTo": 239
+          }
+        }
+      },
       "missingFields": [
-        "snow48h",
-        "snow72h",
         "groomedRuns",
         "pisteKmOpen",
         "pisteKmTotal"
@@ -4516,6 +4788,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -4565,6 +4838,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "snow24h",
         "snow48h",
@@ -4612,6 +4886,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -4657,6 +4932,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsTotal",
         "groomedRuns",
@@ -4703,6 +4979,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -4747,6 +5024,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "groomedRuns",
         "pisteKmOpen",
@@ -4790,6 +5068,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -4839,6 +5118,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -4890,6 +5170,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -4941,6 +5222,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",
@@ -4991,6 +5273,7 @@
         "pisteKmOpen": null,
         "pisteKmTotal": null
       },
+      "snowfallReconstruction": null,
       "missingFields": [
         "runsOpen",
         "runsTotal",

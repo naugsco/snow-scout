@@ -1,13 +1,13 @@
 import { powderAlert } from './powder-alert.js?v=20261109-powder-alert';
 import { preservationExplanation } from './snow-preservation.js?v=20261109-preservation';
-import { isQualityMetric, qualityAssessment, qualityExplanation, forecastTradeoffs } from './snow-quality.js?v=20270101-partial-today';
+import { isQualityMetric, qualityAssessment, qualityExplanation, forecastTradeoffs } from './snow-quality.js?v=20270101-snow-reconstruction';
 import { RESORT_AREAS, availableSubregions, regionMatches } from './resort-regions.js?v=20261225-sierra';
 import { PASS_FILTERS, REGION_FILTERS } from './constants.js?v=20261225-sierra';
 import { state, saveFavorites } from './state.js?v=20270101-lift-percentage';
 import { resorts } from './resorts.js?v=20270101-lift-percentage';
 import { formatInches, formatRunAccess, formatPassLabel } from './utils.js?v=20261106-mountain-weather';
 import { fetchSnowfallCatalog, currentSnowfall, seasonSourceText } from './season-snowfall.js?v=20261121-season-reports';
-import { HEATMAP_METRICS, rankResorts, heatColor, layoutHeatmap, isMutedRow, MUTED_TILE_COLOR, liftPercentage, liftTileStatus, metricColorRange } from './heatmap-metrics.js?v=20270101-partial-today';
+import { HEATMAP_METRICS, rankResorts, heatColor, layoutHeatmap, isMutedRow, MUTED_TILE_COLOR, liftPercentage, liftTileStatus, metricColorRange } from './heatmap-metrics.js?v=20270101-snow-reconstruction';
 import { icon } from './ui-icons.js?v=20261021-sources-verified';
 import { currentSnowStatus, loadCurrentSnow } from './current-snow.js?v=20261106-mountain-weather';
 import { weatherLocationLabel } from './weather-location.js?v=20261106-mountain-weather';
@@ -162,8 +162,12 @@ function amount(value, id = metric().id) {
 
 function rowAmount(row) {
   const formatted = amount(row.value);
-  return metric().id === 'bestToday' && row.value !== null && qualityAssessment(row.resort, 'bestToday').partial
-    ? '≥' + formatted : formatted;
+  if (row.value === null) return formatted;
+  if (metric().id === 'bestToday') {
+    const q=qualityAssessment(row.resort,'bestToday');
+    return (q.reconstructed?.length ? '≈' : q.partial ? '≥' : '') + formatted;
+  }
+  return row.resort.liveSnowfallReconstruction?.windows?.[metric().id] ? '≈'+formatted : formatted;
 }
 
 function provenance(resort, id = metric().id) {
@@ -187,6 +191,7 @@ function provenance(resort, id = metric().id) {
   }
   if (status !== 'ready') return status === 'seasonally-unavailable' ? 'Winter ski season closed' : status === 'stale' ? 'Stale report withheld' : `Report ${status || 'unavailable'}`;
   if (id === 'runsOpen') return 'Resort report';
+  if (resort.liveSnowfallReconstruction?.windows?.[id]) return 'Reconstructed · Daily reports';
   return resort.liveConditionsKind === 'model' ? 'Model estimate' : 'Resort report';
 }
 
@@ -219,7 +224,12 @@ function heatmapRows(list) {
 function tilePeriod(row) {
   if (metric().id === 'liftsOpen') return liftTileStatus(row.resort);
   if (row.value === null) return 'Not available';
-  if (metric().id === 'bestToday' && qualityAssessment(row.resort, 'bestToday').partial) return 'minimum points';
+  if (metric().id === 'bestToday') {
+    const q=qualityAssessment(row.resort,'bestToday');
+    if(q.partial)return q.reconstructed?.length?'approx. minimum points':'minimum points';
+    if(q.reconstructed?.length)return 'approx. points';
+  }
+  if(row.resort.liveSnowfallReconstruction?.windows?.[metric().id])return 'daily report total';
   if (metric().id === 'runsOpen') return `${row.resort.metrics.runsOpen} of ${row.resort.metrics.runsTotal} runs`;
   return metric().caption;
 }
@@ -274,7 +284,7 @@ function showPreview(resort, tile, fromPointer = false) {
     <div class="preview-head"><div><h2>${escape(resort.name)}</h2><p>${escape(resort.regionLabel)} · ${escape(formatPassLabel(resort))}</p></div>
       <button class="preview-favorite ${state.favorites.has(resort.id) ? 'is-saved' : ''}" aria-label="${state.favorites.has(resort.id) ? 'Unsave' : 'Save'} ${escape(resort.name)}">${icon('star')}</button></div>
     <div class="preview-stats">${[
-      ['snowflake', 'Fresh 24h', formatInches(m.snow24h), 'snow24h'], ['snowflake', 'Fresh 48h', formatInches(m.snow48h), 'snow48h'],
+      ['snowflake', 'Fresh 24h', formatInches(m.snow24h), 'snow24h'], ['snowflake', resort.liveSnowfallReconstruction?.windows?.snow48h ? '48h · reconstructed' : 'Fresh 48h', (resort.liveSnowfallReconstruction?.windows?.snow48h ? '≈' : '')+formatInches(m.snow48h), 'snow48h'],
       ['cloud', 'Forecast 72h', formatInches(m.forecast72h), 'forecast72h'], metric().id === 'liftsOpen' ? ['cable-car', 'Lifts open', liftText, 'liftsOpen'] : ['mountain', 'Runs open', runs, 'runsOpen']
     ].map(([symbol, label, value, key]) => `<div>${icon(symbol)}<span>${label}</span><strong data-preview-stat="${key}">${escape(value)}</strong></div>`).join('')}</div>
     <div class="preview-forecast"><p>Daily forecast (${state.useMetric ? 'cm' : 'in'})</p><div class="preview-bars">${previewBars(resort)}</div></div>

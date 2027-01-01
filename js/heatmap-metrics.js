@@ -1,6 +1,6 @@
 import { currentSnowfall } from './season-snowfall.js?v=20261121-season-reports';
 
-import { isQualityMetric, qualityAssessment } from './snow-quality.js?v=20270101-partial-today';
+import { isQualityMetric, qualityAssessment } from './snow-quality.js?v=20270101-snow-reconstruction';
 
 import { isFresh } from './condition-data.js?v=20270101-lift-percentage';
 import { preservationCredit } from './snow-preservation.js?v=20261109-preservation';

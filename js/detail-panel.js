@@ -265,11 +265,11 @@ export function renderDetailPanel() {
   const barHeight = amount => snowfallBarHeight(amount, maxSnowfall, DETAIL_SNOWFALL_PLOT_HEIGHT);
   snowBars.style.setProperty('--snowfall-plot-height', `${DETAIL_SNOWFALL_PLOT_HEIGHT}px`);
   snowBars.innerHTML = `
-    <span class="detail-snow-bars-label">Recent snowfall <em class="bars-total">${resort.liveConditionsKind === 'model' ? 'Model estimate' : 'Resort report'} · cumulative</em></span>
+    <span class="detail-snow-bars-label">Recent snowfall <em class="bars-total">${resort.liveConditionsKind === 'model' ? 'Model estimate' : resort.liveSnowfallReconstruction ? 'Resort + reconstructed reports' : 'Resort report'} · cumulative</em></span>
     <div class="detail-snow-bars-row">${recent.map((amount, index) => `
       <div class="detail-snow-bar-col">
         <div class="detail-snow-bar"><div class="detail-snow-bar-fill recent-bar" style="height:${barHeight(amount)}px"></div></div>
-        <strong>${formatInches(amount)}</strong><span>Last ${(index + 1) * 24}h</span>
+        <strong>${resort.liveSnowfallReconstruction?.windows?.['snow'+(index+1)*24+'h']?'≈':''}${formatInches(amount)}</strong><span>${resort.liveSnowfallReconstruction?.windows?.['snow'+(index+1)*24+'h'] ? (index+1)+' daily reports' : 'Last '+(index+1)*24+'h'}</span>
       </div>`).join('')}
     </div>`;
 

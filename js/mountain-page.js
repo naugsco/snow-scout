@@ -1,7 +1,7 @@
-import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-lift-percentage';
+import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-snow-reconstruction';
 import { state, saveFavorites } from './state.js?v=20270101-lift-percentage';
 import { resorts } from './resorts.js?v=20270101-lift-percentage';
-import { loadOptionalSourceData, loadLiveForecastForResort } from './data-loader.js?v=20270101-lift-percentage';
+import { loadOptionalSourceData, loadLiveForecastForResort } from './data-loader.js?v=20270101-snow-reconstruction';
 import { mountainUrl } from './mountain-config.js?v=20261021-sources-verified';
 import { DEFAULT_WEBCAM_PAGES } from './constants.js?v=20261225-sierra';
 import { webcamPages } from './utils.js?v=20261106-mountain-weather';

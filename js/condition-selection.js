@@ -16,6 +16,7 @@ export function chooseConditions(entry, snapshotAt, forecast, now = Date.now()) 
       for (const key of SNOW_KEYS) selected.metrics[key] = modeled[key];
       selected.snowStatus = 'ready';
       selected.snowSourceKind = 'model';
+      delete selected.snowfallReconstruction;
       selected.snowReportedAt = forecast.recentConditionsAt;
       selected.temperatureKind = 'model';
       selected.temperatureReportedAt = forecast.recentConditionsAt;

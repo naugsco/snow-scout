@@ -79,7 +79,7 @@ Old snapshots remain usable for snowfall but cannot supply quality scores.
 
 Today uses fresh reported/model snowfall with consistent cumulative windows:
 `snow24h + .5 × (snow48h − snow24h) + .25 × (snow72h − snow48h)`.
-A fresh 24h value is required. If an older cumulative window is missing, the score is a conservative lower bound (shown as ≥): only reported amounts contribute, and any increment spanning a missing window gets the oldest possible weight. Unknown snow is not counted as a measured zero. Invalid or decreasing cumulative totals still exclude the score. No reported/model windows are mixed. No forecast snowfall contributes. Its weather window is the union of the last
+A fresh 24h value is required. Before scoring, missing 48h/72h totals can be reconstructed from consecutive local-day official reports with matching season-counter increments and any overlapping directly published windows. Such values and scores are approximate (≈), not exact rolling-hour measurements. Missing older windows without independently reconcilable history remain unavailable. If an older cumulative window is missing, the score is a conservative lower bound (shown as ≥): only reported amounts contribute, and any increment spanning a missing window gets the oldest possible weight. Unknown snow is not counted as a measured zero. Invalid or decreasing cumulative totals still exclude the score. No reported/model windows are mixed. No forecast snowfall contributes. Its weather window is the union of the last
 24 hourly intervals and today's 09:00–16:00 hours in the resort's timezone.
 Overlapping hours are counted once. This includes past weather affecting snow
 preservation and the ski day's weather; at night it still describes that local

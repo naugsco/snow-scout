@@ -25,7 +25,7 @@ const records = [...loadAllResorts()].map(([key, resort]) => {
     checkedAt: source?.checkedAt, snowReportedAt: current.snowReportedAt, officialSnowReportedAt: source?.officialSnowReportedAt || source?.snowReportedAt,
     terrainReportedAt: source?.terrainReportedAt,
     forecastStatus: forecastIsCurrent(forecasts.resorts[key], now) ? 'ready' : 'unavailable',
-    metrics: current.metrics, missingFields: fields.filter(field => !Number.isFinite(current.metrics[field])),
+    metrics: current.metrics, snowfallReconstruction: current.snowStatus==='ready'&&current.snowSourceKind==='reported'?current.snowfallReconstruction||null:null, missingFields: fields.filter(field => !Number.isFinite(current.metrics[field])),
     sources: source?.sources, issues: [...(source?.issues || []), source?.sourceError, source?.error].filter(Boolean) };
 });
 const count = predicate => records.filter(predicate).length;
@@ -38,6 +38,7 @@ const coverage = { resorts: records.length, officialConfigured: count(r=>r.offic
   liftOnly: count(r=>r.terrainStatus==='ready'&&!Number.isFinite(r.metrics.runsOpen)&&!Number.isFinite(r.metrics.pisteKmOpen)&&Number.isFinite(r.metrics.liftsOpen)),
   pisteKmReports: count(r=>r.terrainStatus==='ready'&&Number.isFinite(r.metrics.pisteKmOpen)),
   liftReports: count(r=>r.terrainStatus==='ready'&&Number.isFinite(r.metrics.liftsOpen)), liftPercentReports: count(hasLiftPercentage), forecast: count(r=>r.forecastStatus==='ready'),
+  reconstructedSnowReports: count(r=>!!r.snowfallReconstruction), reconstructedSnow48h: count(r=>!!r.snowfallReconstruction?.windows?.snow48h), reconstructedSnow72h: count(r=>!!r.snowfallReconstruction?.windows?.snow72h),
   fields: Object.fromEntries(fields.map(field=>[field,count(r=>Number.isFinite(r.metrics[field]))])) };
 const byAdapter = {};
 for(const record of records) {

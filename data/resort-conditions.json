@@ -16,11 +16,11 @@
       "sourceUpdatedText": "Updated January 01, 2027 at 5:36 AM MST",
       "snowStatus": "ready",
       "terrainStatus": "ready",
-      "note": "Snow Groomed",
+      "note": "Snow Groomed Missing cumulative snowfall reconstructed from consecutive local daily resort reports reconciled to the season counter. Approximate report-day totals, not exact rolling hours.",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
-        "snow72h": null,
+        "snow72h": 0,
         "daysSinceSnow": null,
         "baseDepth": 27,
         "tempF": 35.3,
@@ -49,7 +49,24 @@
       "primarySnowStatus": "ready",
       "officialSnowReportedAt": "2027-01-01T12:36:00.000Z",
       "temperatureKind": "model",
-      "temperatureReportedAt": "2027-01-01T23:00:00.000Z"
+      "temperatureReportedAt": "2027-01-01T23:00:00.000Z",
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 0,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T12:30:00.000Z",
+            "toReportAt": "2027-01-01T12:36:00.000Z",
+            "seasonCounterFrom": 83,
+            "seasonCounterTo": 83
+          }
+        }
+      }
     },
     "beaver creek": {
       "status": "ok",
@@ -103,11 +120,11 @@
       "sourceUpdatedText": "Updated January 01, 2027 at 5:17 AM MST",
       "snowStatus": "ready",
       "terrainStatus": "ready",
-      "note": "Variable",
+      "note": "Variable Missing cumulative snowfall reconstructed from consecutive local daily resort reports reconciled to the season counter. Approximate report-day totals, not exact rolling hours.",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
-        "snow72h": null,
+        "snow72h": 0,
         "daysSinceSnow": null,
         "baseDepth": 20,
         "tempF": 37.9,
@@ -136,7 +153,24 @@
       "primarySnowStatus": "ready",
       "officialSnowReportedAt": "2027-01-01T12:17:00.000Z",
       "temperatureKind": "model",
-      "temperatureReportedAt": "2027-01-01T23:00:00.000Z"
+      "temperatureReportedAt": "2027-01-01T23:00:00.000Z",
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 0,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T12:59:00.000Z",
+            "toReportAt": "2027-01-01T12:17:00.000Z",
+            "seasonCounterFrom": 58,
+            "seasonCounterTo": 58
+          }
+        }
+      }
     },
     "keystone": {
       "status": "ok",
@@ -231,11 +265,11 @@
       "sourceUpdatedText": "Updated January 01, 2027 at 5:33 AM MST",
       "snowStatus": "ready",
       "terrainStatus": "ready",
-      "note": "Powder",
+      "note": "Powder Missing cumulative snowfall reconstructed from consecutive local daily resort reports reconciled to the season counter. Approximate report-day totals, not exact rolling hours.",
       "metrics": {
         "snow24h": 13,
         "snow48h": 13,
-        "snow72h": null,
+        "snow72h": 13,
         "daysSinceSnow": 0,
         "baseDepth": 44,
         "tempF": 30.7,
@@ -264,7 +298,24 @@
       "primarySnowStatus": "ready",
       "officialSnowReportedAt": "2027-01-01T12:33:00.000Z",
       "temperatureKind": "model",
-      "temperatureReportedAt": "2027-01-01T23:00:00.000Z"
+      "temperatureReportedAt": "2027-01-01T23:00:00.000Z",
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 13,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T12:08:00.000Z",
+            "toReportAt": "2027-01-01T12:33:00.000Z",
+            "seasonCounterFrom": 103,
+            "seasonCounterTo": 116
+          }
+        }
+      }
     },
     "kirkwood": {
       "status": "ok",
@@ -277,11 +328,11 @@
       "sourceUpdatedText": "Updated January 01, 2027 at 5:33 AM PST",
       "snowStatus": "ready",
       "terrainStatus": "ready",
-      "note": "Powder",
+      "note": "Powder Missing cumulative snowfall reconstructed from consecutive local daily resort reports reconciled to the season counter. Approximate report-day totals, not exact rolling hours.",
       "metrics": {
         "snow24h": 19,
         "snow48h": 41,
-        "snow72h": null,
+        "snow72h": 61,
         "daysSinceSnow": 0,
         "baseDepth": 88,
         "tempF": 28.2,
@@ -310,7 +361,24 @@
       "primarySnowStatus": "ready",
       "officialSnowReportedAt": "2027-01-01T13:33:00.000Z",
       "temperatureKind": "model",
-      "temperatureReportedAt": "2027-01-01T23:00:00.000Z"
+      "temperatureReportedAt": "2027-01-01T23:00:00.000Z",
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 61,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T13:33:00.000Z",
+            "toReportAt": "2027-01-01T13:33:00.000Z",
+            "seasonCounterFrom": 143,
+            "seasonCounterTo": 204
+          }
+        }
+      }
     },
     "heavenly": {
       "status": "ok",
@@ -323,11 +391,11 @@
       "sourceUpdatedText": "Updated January 01, 2027 at 6:55 AM PST",
       "snowStatus": "ready",
       "terrainStatus": "ready",
-      "note": "Wet Snow",
+      "note": "Wet Snow Missing cumulative snowfall reconstructed from consecutive local daily resort reports reconciled to the season counter. Approximate report-day totals, not exact rolling hours.",
       "metrics": {
         "snow24h": 19,
         "snow48h": 36,
-        "snow72h": null,
+        "snow72h": 50,
         "daysSinceSnow": 0,
         "baseDepth": 72,
         "tempF": 23.1,
@@ -356,7 +424,24 @@
       "primarySnowStatus": "ready",
       "officialSnowReportedAt": "2027-01-01T14:55:00.000Z",
       "temperatureKind": "model",
-      "temperatureReportedAt": "2027-01-01T23:00:00.000Z"
+      "temperatureReportedAt": "2027-01-01T23:00:00.000Z",
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 50,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T14:43:00.000Z",
+            "toReportAt": "2027-01-01T14:55:00.000Z",
+            "seasonCounterFrom": 94,
+            "seasonCounterTo": 144
+          }
+        }
+      }
     },
     "northstar": {
       "status": "ok",
@@ -369,11 +454,11 @@
       "sourceUpdatedText": "Updated January 01, 2027 at 6:31 AM PST",
       "snowStatus": "ready",
       "terrainStatus": "ready",
-      "note": "Variable",
+      "note": "Variable Missing cumulative snowfall reconstructed from consecutive local daily resort reports reconciled to the season counter. Approximate report-day totals, not exact rolling hours.",
       "metrics": {
         "snow24h": 20,
         "snow48h": 37,
-        "snow72h": null,
+        "snow72h": 60,
         "daysSinceSnow": 0,
         "baseDepth": 98,
         "tempF": 26.5,
@@ -402,7 +487,24 @@
       "primarySnowStatus": "ready",
       "officialSnowReportedAt": "2027-01-01T14:31:00.000Z",
       "temperatureKind": "model",
-      "temperatureReportedAt": "2027-01-01T23:00:00.000Z"
+      "temperatureReportedAt": "2027-01-01T23:00:00.000Z",
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 60,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T15:52:00.000Z",
+            "toReportAt": "2027-01-01T14:31:00.000Z",
+            "seasonCounterFrom": 121,
+            "seasonCounterTo": 181
+          }
+        }
+      }
     },
     "stowe": {
       "status": "ok",
@@ -555,11 +657,11 @@
       "sourceUpdatedText": "Updated January 01, 2027 at 5:52 AM PST",
       "snowStatus": "ready",
       "terrainStatus": "ready",
-      "note": "Early Season",
+      "note": "Early Season Missing cumulative snowfall reconstructed from consecutive local daily resort reports reconciled to the season counter. Approximate report-day totals, not exact rolling hours.",
       "metrics": {
         "snow24h": 0,
         "snow48h": 3,
-        "snow72h": null,
+        "snow72h": 10,
         "daysSinceSnow": 1,
         "baseDepth": 81,
         "tempF": 30.4,
@@ -588,7 +690,24 @@
       "primarySnowStatus": "ready",
       "officialSnowReportedAt": "2027-01-01T13:52:00.000Z",
       "temperatureKind": "model",
-      "temperatureReportedAt": "2027-01-01T23:00:00.000Z"
+      "temperatureReportedAt": "2027-01-01T23:00:00.000Z",
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 10,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-30T00:00:00.000Z",
+            "toReportAt": "2027-01-01T13:52:00.000Z",
+            "seasonCounterFrom": 163,
+            "seasonCounterTo": 173
+          }
+        }
+      }
     },
     "whistler blackcomb": {
       "status": "ok",
@@ -647,11 +766,11 @@
       "sourceUpdatedText": "Updated January 01, 2027 at 8:35 AM CST",
       "snowStatus": "ready",
       "terrainStatus": "ready",
-      "note": "Crusted",
+      "note": "Crusted Missing cumulative snowfall reconstructed from consecutive local daily resort reports reconciled to the season counter. Approximate report-day totals, not exact rolling hours.",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
-        "snow72h": null,
+        "snow72h": 0,
         "daysSinceSnow": null,
         "baseDepth": 0,
         "tempF": 31.8,
@@ -680,7 +799,24 @@
       "primarySnowStatus": "ready",
       "officialSnowReportedAt": "2027-01-01T14:35:00.000Z",
       "temperatureKind": "model",
-      "temperatureReportedAt": "2027-01-01T23:00:00.000Z"
+      "temperatureReportedAt": "2027-01-01T23:00:00.000Z",
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 0,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T21:47:00.000Z",
+            "toReportAt": "2027-01-01T14:35:00.000Z",
+            "seasonCounterFrom": 9,
+            "seasonCounterTo": 9
+          }
+        }
+      }
     },
     "mt brighton": {
       "status": "ok",
@@ -1257,11 +1393,11 @@
       "sourceUpdatedText": "Updated January 01, 2027 at 6:12 AM EST",
       "snowStatus": "ready",
       "terrainStatus": "ready",
-      "note": "Snow Groomed",
+      "note": "Snow Groomed Missing cumulative snowfall reconstructed from consecutive local daily resort reports reconciled to the season counter. Approximate report-day totals, not exact rolling hours.",
       "metrics": {
         "snow24h": 0,
         "snow48h": 0,
-        "snow72h": null,
+        "snow72h": 1,
         "daysSinceSnow": null,
         "baseDepth": 8,
         "tempF": 29.3,
@@ -1290,7 +1426,24 @@
       "primarySnowStatus": "ready",
       "officialSnowReportedAt": "2027-01-01T11:12:00.000Z",
       "temperatureKind": "model",
-      "temperatureReportedAt": "2027-01-01T23:00:00.000Z"
+      "temperatureReportedAt": "2027-01-01T23:00:00.000Z",
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow72h": {
+            "inches": 1,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T11:34:00.000Z",
+            "toReportAt": "2027-01-01T11:12:00.000Z",
+            "seasonCounterFrom": 12,
+            "seasonCounterTo": 13
+          }
+        }
+      }
     },
     "laurel mountain": {
       "status": "ok",
@@ -2784,10 +2937,10 @@
       "sourceUpdatedText": "2027-01-01T12:28:58-0800",
       "snowStatus": "ready",
       "terrainStatus": "ready",
-      "note": "Packed Powder",
+      "note": "Packed Powder Missing cumulative snowfall reconstructed from consecutive local daily resort reports reconciled to the season counter. Approximate report-day totals, not exact rolling hours.",
       "metrics": {
         "snow24h": 17,
-        "snow48h": null,
+        "snow48h": 43,
         "snow72h": 62,
         "daysSinceSnow": 0,
         "baseDepth": null,
@@ -2819,7 +2972,23 @@
       "primarySnowStatus": "ready",
       "officialSnowReportedAt": "2027-01-01T20:28:58.000Z",
       "temperatureKind": "model",
-      "temperatureReportedAt": "2027-01-01T23:00:00.000Z"
+      "temperatureReportedAt": "2027-01-01T23:00:00.000Z",
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow48h": {
+            "inches": 43,
+            "reportDays": [
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-30T15:14:16.000Z",
+            "toReportAt": "2027-01-01T20:28:58.000Z",
+            "seasonCounterFrom": 150,
+            "seasonCounterTo": 193
+          }
+        }
+      }
     },
     "killington": {
       "status": "ok",
@@ -4520,11 +4689,11 @@
       "sourceUpdatedText": "01/01/2027 12:19 PM",
       "snowStatus": "ready",
       "terrainStatus": "ready",
-      "note": "Summit (8,383 ft) values from the official Sugar Bowl conditions page.",
+      "note": "Summit (8,383 ft) values from the official Sugar Bowl conditions page. Missing cumulative snowfall reconstructed from consecutive local daily resort reports reconciled to the season counter. Approximate report-day totals, not exact rolling hours.",
       "metrics": {
         "snow24h": 18,
-        "snow48h": null,
-        "snow72h": null,
+        "snow48h": 37,
+        "snow72h": 59,
         "daysSinceSnow": 0,
         "baseDepth": 103,
         "tempF": 24,
@@ -4552,7 +4721,35 @@
       "primarySnowStatus": "ready",
       "officialSnowReportedAt": "2027-01-01T20:19:00.000Z",
       "temperatureKind": "reported",
-      "temperatureReportedAt": "2027-01-01T20:19:00.000Z"
+      "temperatureReportedAt": "2027-01-01T20:19:00.000Z",
+      "snowfallReconstruction": {
+        "method": "official-report-day-sum",
+        "windows": {
+          "snow48h": {
+            "inches": 37,
+            "reportDays": [
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-30T14:05:00.000Z",
+            "toReportAt": "2027-01-01T20:19:00.000Z",
+            "seasonCounterFrom": 202,
+            "seasonCounterTo": 239
+          },
+          "snow72h": {
+            "inches": 59,
+            "reportDays": [
+              "2026-12-30",
+              "2026-12-31",
+              "2027-01-01"
+            ],
+            "fromReportAt": "2026-12-29T22:33:00.000Z",
+            "toReportAt": "2027-01-01T20:19:00.000Z",
+            "seasonCounterFrom": 180,
+            "seasonCounterTo": 239
+          }
+        }
+      }
     },
     "whiteface": {
       "status": "ok",

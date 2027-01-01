@@ -13,6 +13,7 @@ import { weatherUrl, parseWeather, forecastIsCurrent } from '../js/weather-data.
 import { chooseConditions } from '../js/condition-selection.js';
 import { plausibleSeasonTotal } from '../js/season-snowfall.js';
 import { zonedTimestamp } from './source-time.mjs';
+import { addSnapshot, reconstructSnapshot } from './snow-report-history.mjs';
 import {
   parseAltaPayload, parseMtnfeedPayload, parsePowdrPayload, parsePowdrLifts, parseReportPalPayload, parseMcTerrain,
   parseAbasinTerrain, parseKillingtonTerrain, parseJacksonHoleTerrain, parseRevelstokeTerrain, htmlText, visibleHtml,
@@ -734,7 +735,16 @@ async function main() {
   const summary = {};
   for (const result of Object.values(results)) summary[result.status] = (summary[result.status] || 0) + 1;
   await ensureOutputDir();
-  await writeFile(OUTPUT_PATH, JSON.stringify({ schemaVersion: 2, generatedAt: new Date().toISOString(), summary, resorts: results }, null, 2) + '\n');
+  const snapshot = { schemaVersion: 2, generatedAt: new Date().toISOString(), summary, resorts: results };
+  const historyPath = path.join(DATA_DIR, 'snow-report-history.json');
+  let history;
+  try { history=JSON.parse(await readFile(historyPath,'utf8')); }
+  catch(error) { if(error.code!=='ENOENT')throw error; }
+  history=addSnapshot(history,snapshot,forecasts.resorts);
+  const reconstructed=reconstructSnapshot(snapshot,history,forecasts.resorts);
+  await writeFile(historyPath,JSON.stringify(history,null,2)+'\n');
+  await writeFile(OUTPUT_PATH, JSON.stringify(reconstructed, null, 2) + '\n');
+  console.log('Reconstructed snowfall for '+Object.values(reconstructed.resorts).filter(r=>r.snowfallReconstruction).length+' resorts.');
   process.stdout.write(`Saved ${OUTPUT_PATH}\n${JSON.stringify(summary)}\n`);
   if (!summary.ok) throw new Error('No current resort data could be collected.');
 }

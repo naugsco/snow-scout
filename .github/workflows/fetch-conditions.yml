@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test tests/conditions.test.mjs tests/source-repair.test.mjs tests/north-america-terrain.test.mjs tests/japan-terrain.test.mjs tests/europe-terrain.test.mjs tests/southern-terrain.test.mjs tests/weather-location.test.mjs tests/current-snow.test.mjs tests/snow-preservation.test.mjs tests/powder-alert.test.mjs tests/weather-request.test.mjs
+      - run: node --test tests/conditions.test.mjs tests/source-repair.test.mjs tests/north-america-terrain.test.mjs tests/japan-terrain.test.mjs tests/europe-terrain.test.mjs tests/southern-terrain.test.mjs tests/weather-location.test.mjs tests/current-snow.test.mjs tests/snow-preservation.test.mjs tests/powder-alert.test.mjs tests/weather-request.test.mjs tests/snow-report-history.test.mjs
       - run: node scripts/fetch_resort_forecasts.mjs
         id: forecasts
         env:
@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/resort-conditions.json data/resort-forecasts.json data/resort-source-health.json
+          git add data/resort-conditions.json data/resort-forecasts.json data/resort-source-health.json data/snow-report-history.json
           git diff --cached --quiet || git commit -m "chore: update resort data"
           # Commits may land while this job runs (code pushes, the other data job); replay on top.
           git pull --rebase --autostash origin main

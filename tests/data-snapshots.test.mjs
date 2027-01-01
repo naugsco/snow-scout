@@ -25,6 +25,19 @@ test('published condition snapshot covers every canonical resort and contains no
       assert.equal(entry.metrics.runsTotal, null, key);
       assert.equal(entry.metrics.groomedRuns, null, key);
     }
+    if(entry.snowfallReconstruction) {
+      assert.equal(entry.snowSourceKind,'reported',key);
+      assert.equal(entry.snowStatus,'ready',key);
+      assert.equal(entry.snowfallReconstruction.method,'official-report-day-sum',key);
+      for(const [field,w] of Object.entries(entry.snowfallReconstruction.windows)){
+        assert.ok(['snow48h','snow72h'].includes(field),key);
+        assert.equal(w.inches,entry.metrics[field],key);
+        assert.equal(w.reportDays.length,Number(field.slice(4,-1))/24,key);
+        assert.ok(Math.abs(w.seasonCounterTo-w.seasonCounterFrom-w.inches)<.011,key);
+        assert.equal(w.toReportAt,entry.snowReportedAt,key);
+        assert.ok(Date.parse(w.fromReportAt)<Date.parse(w.toReportAt),key);
+      }
+    }
     for (const url of Object.values(entry.sources || {})) {
       if (!url) continue;
       assert.ok(![...new URL(url).searchParams.keys()].some(key => /token|secret|auth/i.test(key)), key);

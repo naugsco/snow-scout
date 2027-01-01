@@ -144,3 +144,14 @@ test('partial data never overrides opening, freshness, or cumulative validity re
   }
   assert.equal(qualityAssessment(resort(),'bestToday',now).partial,false);
 });
+
+test('reconstructed older snowfall is scored but identified as approximate',()=>{
+  const r=resort();
+  r.liveSnowfallReconstruction={method:'official-report-day-sum',windows:{snow72h:{inches:12}}};
+  const result=qualityAssessment(r,'bestToday',now);
+  assert.equal(result.value,70);
+  assert.deepEqual(result.reconstructed,['snow72h']);
+  assert.match(qualityExplanation(result),/^Approximately 70 points/);
+  assert.match(qualityExplanation(result),/72h totals reconstructed.*not exact rolling hours/);
+  assert.match(result.reason,/Approx. score/);
+});

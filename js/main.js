@@ -1,6 +1,6 @@
 import { bindTVMode } from './tv-mode.js?v=20261107-resort-view';
 import { bindOutboundClicks } from './outbound-clicks.js?v=20261121-clicks';
-import { openTripComparison, refreshTripComparison } from './trip-comparison.js?v=20270101-lift-percentage';
+import { openTripComparison, refreshTripComparison } from './trip-comparison.js?v=20270101-snow-reconstruction';
 import { DEFAULT_WEBCAM_PAGES } from './constants.js?v=20261225-sierra';
 import { state, setUseMetric, setTheme } from './state.js?v=20270101-lift-percentage';
 import { normalizeResortName, getSourceKeyForResort, webcamPages } from './utils.js?v=20261106-mountain-weather';
@@ -10,17 +10,17 @@ import {
   syncHoverCardToEntity, screenSpaceHandler, resortForScreenPosition,
   updateZoomReadout, setAutoRotate, preparePaintedGlobe
 } from './cesium-map.js?v=20261203-tile-orientation';
-import { loadOptionalSourceData, loadLiveForecastForResort, expireStaleWeather } from './data-loader.js?v=20270101-lift-percentage';
+import { loadOptionalSourceData, loadLiveForecastForResort, expireStaleWeather } from './data-loader.js?v=20270101-snow-reconstruction';
 import {
   renderDashboard, renderFilters, renderUpdatedAt, filteredResorts,
   ensureSelectionVisible, toggleFavorite, setOnResortClick,
   setOnCompareToggle, loadHeatmapSeason, hideHeatmapPreview, refreshHeatmapPreview, reportPreviewForecastError, refreshCurrentSnow, refreshPowderAlerts
-} from './dashboard.js?v=20270101-partial-today';
-import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20270101-partial-today';
+} from './dashboard.js?v=20270101-snow-reconstruction';
+import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20270101-snow-reconstruction';
 import { icon, hydrateIcons } from './ui-icons.js?v=20261021-sources-verified';
-import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-lift-percentage';
+import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-snow-reconstruction';
 import { parseHash, updateHash, initRouter } from './router.js?v=20270101-lift-percentage';
-import { toggleCompareResort, refreshComparison } from './comparison.js?v=20270101-lift-percentage';
+import { toggleCompareResort, refreshComparison } from './comparison.js?v=20270101-snow-reconstruction';
 import { createWeatherLayers } from './weather-layers.js?v=20261204-buffered-weather';
 import { bindWeatherControls } from './weather-controls.js?v=20261204-buffered-weather';
 import { mountainUrl } from './mountain-config.js?v=20261021-sources-verified';

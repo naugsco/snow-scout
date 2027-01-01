@@ -9,7 +9,7 @@ import {
 import { DEFAULT_CONDITION_PAGES } from './constants.js?v=20261225-sierra';
 
 import { CONDITION_KEYS, isFresh } from './condition-data.js?v=20270101-lift-percentage';
-import { chooseConditions } from './condition-selection.js?v=20270101-lift-percentage';
+import { chooseConditions } from './condition-selection.js?v=20270101-snow-reconstruction';
 import { parseWeather, forecastIsCurrent, forecastMatchesLocation, weatherUrl } from './weather-data.js?v=20261109-powder-alert';
 
 // Initialize conditionPages with defaults
@@ -30,6 +30,7 @@ export function applyLiveConditions(conditionCatalog, snapshotAt, now = Date.now
     resort.liveTerrainStatus = assessment.terrainStatus;
     resort.liveConditionsStatus = assessment.snowStatus === 'ready' || assessment.terrainStatus === 'ready' ? 'ready'
       : assessment.snowStatus === 'stale' ? 'stale' : 'error';
+    resort.liveSnowfallReconstruction = assessment.snowStatus === 'ready' && live?.snowSourceKind === 'reported' ? live.snowfallReconstruction || null : null;
     resort.liveConditionsKind = live?.snowSourceKind || (live?.adapter === 'open-meteo' ? 'model' : 'reported');
     resort.liveTerrainTimestampKind = live?.terrainTimestampKind || 'reported';
     resort.liveTemperatureKind = live?.temperatureKind || resort.liveConditionsKind;
@@ -204,9 +205,9 @@ export async function loadOptionalSourceData(onDataReady) {
 export function expireStaleWeather(onDataReady, now = Date.now()) {
   let changed = false;
   if (conditionSnapshot) {
-    const previous = JSON.stringify(resorts.map(r => [r.metrics, r.liveSnowStatus, r.liveTerrainStatus, r.liveConditionsKind]));
+    const previous = JSON.stringify(resorts.map(r => [r.metrics, r.liveSnowStatus, r.liveTerrainStatus, r.liveConditionsKind, r.liveSnowfallReconstruction]));
     applyLiveConditions(conditionSnapshot.resorts, conditionSnapshot.generatedAt, now);
-    changed = previous !== JSON.stringify(resorts.map(r => [r.metrics, r.liveSnowStatus, r.liveTerrainStatus, r.liveConditionsKind]));
+    changed = previous !== JSON.stringify(resorts.map(r => [r.metrics, r.liveSnowStatus, r.liveTerrainStatus, r.liveConditionsKind, r.liveSnowfallReconstruction]));
     state.conditionsLoadStatus = isFresh(conditionSnapshot.generatedAt, undefined, now) ? 'ready' : 'stale';
     state.conditionErrorCount = resorts.filter((resort) => resort.liveSnowStatus !== 'ready').length;
   }

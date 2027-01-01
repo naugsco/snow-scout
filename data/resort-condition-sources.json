@@ -758,5 +758,57 @@
       "sunshine": "https://www.skibanff.com/the-mountain/mountain-report/lifts-trails-report",
       "norquay": "https://banffnorquay.com/conditions/"
     }
+  },
+  {
+    "key": "rusutsu",
+    "name": "Rusutsu",
+    "adapter": "rusutsu",
+    "lat": 42.75,
+    "lon": 140.5667,
+    "timezone": "Asia/Tokyo",
+    "reportUrl": "https://rusutsu.com/en/lift-and-trail-status/",
+    "feedUrl": "https://rusutsu.com/assets/partial/ajax/trail-and-lift/get-front.php"
+  },
+  {
+    "key": "hakuba valley",
+    "name": "Hakuba Valley",
+    "adapter": "hakuba",
+    "lat": 36.6983,
+    "lon": 137.8319,
+    "timezone": "Asia/Tokyo",
+    "reportUrl": "https://www.hakubavalley.com/en/weather_en/",
+    "memberUrls": {
+      "jiigatake": "https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/",
+      "kashimayari": "https://www.hakubavalley.com/en/weather_en/detail_kashimayari_en/",
+      "sanosaka": "https://www.hakubavalley.com/en/weather_en/detail_sanosaka_en/",
+      "goryu": "https://www.hakubavalley.com/en/weather_en/detail_goryu_en/",
+      "hakuba47": "https://www.hakubavalley.com/en/weather_en/detail_hakuba47_en/",
+      "happo": "https://www.hakubavalley.com/en/weather_en/detail_happo_en/",
+      "iwatake": "https://www.hakubavalley.com/en/weather_en/detail_iwatake_en/",
+      "tsugaike": "https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/",
+      "norikura": "https://www.hakubavalley.com/en/weather_en/detail_norikura_en/",
+      "cortina": "https://www.hakubavalley.com/en/weather_en/detail_cortina_en/"
+    }
+  },
+  {
+    "key": "niseko united",
+    "name": "Niseko United",
+    "adapter": "terrain-html",
+    "terrainParser": "niseko",
+    "lat": 42.8625,
+    "lon": 140.6875,
+    "timezone": "Asia/Tokyo",
+    "reportUrl": "https://www.grand-hirafu.jp/snow/status/"
+  },
+  {
+    "key": "lotte arai",
+    "name": "Lotte Arai",
+    "adapter": "arai",
+    "lat": 36.9481,
+    "lon": 138.2,
+    "timezone": "Asia/Tokyo",
+    "reportUrl": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
+    "courseUrl": "https://api.lottehotel.com/api/arai/skcmList",
+    "liftUrl": "https://api.lottehotel.com/api/arai/gndlList"
   }
 ]

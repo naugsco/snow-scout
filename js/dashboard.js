@@ -429,5 +429,7 @@ export function renderUpdatedAt() {
     return;
   }
   const date = new Date(state.conditionsGeneratedAt);
-  element.textContent = `${state.conditionsLoadStatus === 'stale' ? 'Resort snapshot stale · check source times' : 'Sources checked ' + date.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${resorts.some(r => r.liveConditionsKind === 'model') ? ` · ${resorts.filter(r => r.liveSnowStatus === 'ready' && r.liveConditionsKind === 'model').length} model estimates` : ''}${resorts.some(r => r.liveTerrainStatus !== 'ready') ? ` · ${resorts.filter(r => r.liveTerrainStatus !== 'ready').length} terrain reports unavailable` : ''}`;
+  const runUnavailable = resorts.filter(r => !r.liveRunsReported).length;
+  const liftOnly = resorts.filter(r => r.liveTerrainStatus === 'ready' && !r.liveRunsReported && Number.isFinite(r.metrics.liftsOpen)).length;
+  element.textContent = `${state.conditionsLoadStatus === 'stale' ? 'Resort snapshot stale · check source times' : 'Sources checked ' + date.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${resorts.some(r => r.liveConditionsKind === 'model') ? ` · ${resorts.filter(r => r.liveSnowStatus === 'ready' && r.liveConditionsKind === 'model').length} model estimates` : ''}${runUnavailable ? ` · ${runUnavailable} run reports unavailable` : ''}${liftOnly ? ` (${liftOnly} lift-only)` : ''}`;
 }

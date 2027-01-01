@@ -26,6 +26,8 @@ import {
   parseNorquayTerrain, parseSkiBig3Terrain, parseTremblantTerrain, parseWhitefaceTerrain
 } from './north-america-terrain.mjs';
 
+import { HAKUBA_MEMBERS, parseHakubaTerrain, parseRusutsuTerrain, parseNisekoTerrain, parseAraiTerrain } from './japan-terrain.mjs';
+
 const USER_AGENT = 'SnowScoutConditionFetcher/1.0 (+https://local.snowscout)';
 
 function normalizeResortName(name) {
@@ -110,10 +112,10 @@ function publicUrl(value) {
   return url.toString();
 }
 
-async function fetchResponse(url, { staticResource = false } = {}) {
+async function fetchResponse(url, { staticResource = false, method = 'GET', headers = {}, body } = {}) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const response = await fetch(url, { headers: { 'user-agent': USER_AGENT, 'accept-language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(20000) });
+      const response = await fetch(url, { method, body, headers: { 'user-agent': USER_AGENT, 'accept-language': 'en-US,en;q=0.9', ...headers }, signal: AbortSignal.timeout(20000) });
       if ([502, 503, 504].includes(response.status) && attempt === 0) {
         await response.body?.cancel();
         await new Promise(resolve => setTimeout(resolve, 1000));
@@ -426,7 +428,8 @@ const TERRAIN_HTML_PARSERS = {
   'le-massif': html => parseMassifTerrain(html),
   taos: html => parseTaosTerrain(html),
   tremblant: html => parseTremblantTerrain(html),
-  whiteface: (html, zone) => parseWhitefaceTerrain(html, zone)
+  whiteface: (html, zone) => parseWhitefaceTerrain(html, zone),
+  niseko: html => parseNisekoTerrain(html)
 };
 async function parseTerrainHtml(entry) {
   const fn=TERRAIN_HTML_PARSERS[entry.terrainParser];
@@ -453,9 +456,34 @@ async function parseSkiBig3(entry) {
   return {...parseSkiBig3Terrain(members),sources:{conditions:null,terrain:entry.reportUrl,lakeLouise:urls.louise,banffSunshine:urls.sunshine,mountNorquay:urls.norquay}};
 }
 
+async function parseHakuba(entry) {
+  // Ten member reports, two bounded groups to avoid a burst of requests.
+  const members=[];
+  for(let i=0;i<HAKUBA_MEMBERS.length;i+=5) {
+    members.push(...await Promise.all(HAKUBA_MEMBERS.slice(i,i+5).map(async name=>({
+      name,html:await fetchText(entry.memberUrls[name])
+    }))));
+  }
+  return {...parseHakubaTerrain(members),sources:{conditions:null,terrain:entry.reportUrl,...entry.memberUrls}};
+}
+async function parseRusutsu(entry) {
+  return {...parseRusutsuTerrain(await fetchJson(entry.feedUrl)),sources:{conditions:null,terrain:entry.reportUrl,feed:entry.feedUrl}};
+}
+
+async function parseArai(entry) {
+  // Public read-only list operations called by the official slope-guide page.
+  // No sign-in, cookies, tokens, or private data required.
+  const options={method:'POST',headers:{'content-type':'application/json',accept:'application/json',LangCd:'en',CurrencyCd:'JPY',Origin:'https://www.lottehotel.com'},body:JSON.stringify({lnggCd:'en'})};
+  const [courses,lifts]=await Promise.all([fetchJson(entry.courseUrl,options),fetchJson(entry.liftUrl,options)]);
+  return {...parseAraiTerrain(courses,lifts),sources:{conditions:null,terrain:entry.reportUrl,courses:entry.courseUrl,lifts:entry.liftUrl}};
+}
+
 async function parseEntry(entry) {
   switch (entry.adapter) {
     case 'terrain-html': return parseTerrainHtml(entry);
+    case 'hakuba': return parseHakuba(entry);
+    case 'rusutsu': return parseRusutsu(entry);
+    case 'arai': return parseArai(entry);
     case 'aspen': return parseAspen(entry);
     case 'red-dispatch': return parseRed(entry);
     case 'skibig3': return parseSkiBig3(entry);

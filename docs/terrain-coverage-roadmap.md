@@ -55,6 +55,20 @@ Counts above are a timestamped diagnostic example, not permanent values or a pro
 
 Build a reused Japanese/English status normalizer (closed, suspended, planned, open, unknown); timestamps in Asia/Tokyo. Preserve closed vs unknown.
 
+### Phase Two implementation — January 1, 2027
+
+All four destinations now have official source configurations. Two publish exact current run counts; the other two publish explicitly labeled lift-service reports only. The source-health audit separately reports all current terrain connections, destinations with live run counts, and lift-only connections. The dashboard continues to count missing run reports even when a lift report is available; the resort details and comparisons show reported operating lift services.
+
+| Destination | Verified first live probe (Jan 1 JST) | Source scope |
+| --- | --- | --- |
+| Rusutsu | 32 / 37 runs fully open; 15 lift services | [Official operations page](https://rusutsu.com/en/lift-and-trail-status/) uses [public JSON](https://rusutsu.com/assets/partial/ajax/trail-and-lift/get-front.php). All 50 status sections reconcile to the 37 named alpine runs on the official map; only entirely open runs count, separately reported parks excluded. |
+| Lotte Arai | 1 / 14 courses fully open; 1 lift service | [Official slope guide](https://www.lottehotel.com/arai-resort/en/snow/slopes-guide) uses public read-only Course and Gondola & Lift list operations. All 14 designated courses and five lifts required, separate freeriding zones excluded. The public prerendered page proved stale; use the dated public live lists instead. |
+| Hakuba Valley | 53 operating lift services; runs unavailable | [Official valley member detail pages](https://www.hakubavalley.com/en/weather_en/) contain ten individually dated lift rosters, but only qualitative course availability. All ten required; night/sunrise duplicates, partial gondola segment, and sightseeing-only services withheld. Grouped operator rows count once. |
+| Niseko United | 20 operating lift services; runs unavailable | [Grand Hirafu's official winter status page](https://www.grand-hirafu.jp/snow/status/) server-renders lift rosters for all four member areas. Slowed operations count, hold and closure do not. Separate official Hanazono and Hirafu current course tables exist; current complete Annupuri and Village course inventories were not verified. Do not publish a partial count as the entire network. |
+
+Counts are a timestamped validation example, not permanent availability. Arai and Rusutsu use actual report timestamps; Hakuba uses the oldest member report. Niseko uses a checked snapshot corroborated by the current dated winter page, not the unrelated snow clock as a terrain report time. All local clocks resolve in Asia/Tokyo. Grooming remains unavailable until verified. To complete run-count coverage, locate authoritative current alpine course inventories across all ten Hakuba resorts and all four Niseko resorts, or use an authorized licensed equivalent. Do not convert qualitative course availability, lift count, or separate freeriding areas into run totals.
+
+
 ## Wave 3 — 14 European destinations (target 98/106)
 
 | Destination | Source approach |

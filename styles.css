@@ -1572,6 +1572,7 @@ button {
 /* Terrain stats row */
 .detail-terrain-stats {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   margin-top: 6px;
   margin-bottom: 10px;

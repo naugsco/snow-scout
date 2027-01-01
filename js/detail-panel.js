@@ -64,6 +64,7 @@ function summarizeOperationsSnapshot(resort) {
   if (Number.isFinite(resort.metrics.runsOpen) || Number.isFinite(resort.metrics.runsTotal)) {
     parts.push(formatRunAccess(resort.metrics));
   }
+  if (Number.isFinite(resort.metrics.liftsOpen)) parts.push(`${resort.metrics.liftsOpen} reported lift services operating`);
   if (Number.isFinite(resort.metrics.groomedRuns)) {
     parts.push(`${resort.metrics.groomedRuns} groomed`);
   }
@@ -327,6 +328,7 @@ export function renderDetailPanel() {
   terrainStats.innerHTML = `
     <span><strong>${resort.metrics.runsOpen ?? '—'}</strong> of ${resort.metrics.runsTotal ?? '—'} runs</span>
     <span><strong>${resort.metrics.groomedRuns ?? '—'}</strong> open groomed</span>
+    ${Number.isFinite(resort.metrics.liftsOpen) ? `<span><strong>${resort.metrics.liftsOpen}</strong> reported lift services operating</span>` : ''}
   `;
 
   // === CONDITIONS ACTIONS (external links) ===

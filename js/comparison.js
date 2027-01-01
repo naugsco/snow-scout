@@ -1,4 +1,4 @@
-import { openTripComparison } from './trip-comparison.js?v=20261121-season-reports';
+import { openTripComparison } from './trip-comparison.js?v=20270101-japan-operations';
 import { resorts } from './resorts.js?v=20261021-sources-verified';
 import { formatInches, formatRunAccess, formatPassLabel, getPassTone, formatTemperature } from './utils.js?v=20261106-mountain-weather';
 import { createSnowfallChart } from './snowfall-chart.js?v=20261109-selectable-bars';
@@ -88,6 +88,7 @@ function renderCompareOverlay() {
     { key: 'forecast72h', label: 'Forecast 72h', format: (v) => formatInches(v), best: 'max' },
     { key: 'baseDepth', label: 'Base Depth', format: (v) => formatInches(v), best: 'max' },
     { key: 'runsOpen', label: 'Runs Open', format: (v) => Number.isFinite(v) ? String(v) : '—', best: 'max' },
+    { key: 'liftsOpen', label: 'Reported operating lift services', format: (v) => Number.isFinite(v) ? String(v) : '—', best: null },
     { key: 'groomedRuns', label: 'Open groomed', format: (v) => Number.isFinite(v) ? String(v) : '—', best: 'max' },
     { key: 'tempF', label: 'Temp', format: (v) => formatTemperature(v), best: null },
     { key: 'daysSinceSnow', label: 'Days Since Snow', format: (v) => Number.isFinite(v) ? `${v}d` : '—', best: 'min' }
@@ -116,7 +117,7 @@ function renderCompareOverlay() {
     col.appendChild(header);
     const source = document.createElement('p');
     source.className = 'detail-note';
-    source.textContent = `${resort.liveConditionsKind === 'model' ? 'Modeled recent conditions' : 'Resort report'} · Snow: ${resort.liveSnowStatus || 'unavailable'} · Terrain: ${resort.liveTerrainStatus || 'unavailable'} · Forecast: ${resort.liveForecastStatus === 'ready' ? 'model' : 'unavailable'}`;
+    source.textContent = `${resort.liveConditionsKind === 'model' ? 'Modeled recent conditions' : 'Resort report'} · Snow: ${resort.liveSnowStatus || 'unavailable'} · Terrain: ${resort.liveTerrainStatus === 'ready' && !Number.isFinite(resort.metrics.runsOpen) && Number.isFinite(resort.metrics.liftsOpen) ? 'lift-only' : resort.liveTerrainStatus || 'unavailable'} · Forecast: ${resort.liveForecastStatus === 'ready' ? 'model' : 'unavailable'}`;
     col.appendChild(source);
 
 

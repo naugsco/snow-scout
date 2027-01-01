@@ -42,6 +42,7 @@ export function applyLiveConditions(conditionCatalog, snapshotAt, now = Date.now
     resort.liveNote = [...new Set([
       assessment.snowStatus === 'ready' ? live?.note : `Current snow report ${assessment.snowStatus}.`,
       assessment.terrainStatus !== 'ready' ? `Terrain status ${assessment.terrainStatus}.` : null,
+      ...(assessment.terrainStatus === 'ready' && !Number.isFinite(resort.metrics.runsOpen) && Number.isFinite(resort.metrics.liftsOpen) ? ['Lift-service status only; current run count unavailable.'] : []),
       ...assessment.issues
     ].filter(Boolean))].join(' ');
     resort.liveSources = { ...(resort.liveSources || {}), ...(live?.sources || {}) };

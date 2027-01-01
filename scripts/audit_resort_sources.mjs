@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { loadAllResorts, collectionEntries } from './fetch_resort_conditions.mjs';
 import { chooseConditions } from '../js/condition-selection.js';
+import { hasLiftPercentage } from './resort-parsers.mjs';
 import { forecastIsCurrent } from '../js/weather-data.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,7 +37,7 @@ const coverage = { resorts: records.length, officialConfigured: count(r=>r.offic
   runReports: count(r=>r.terrainStatus==='ready'&&Number.isFinite(r.metrics.runsOpen)),
   liftOnly: count(r=>r.terrainStatus==='ready'&&!Number.isFinite(r.metrics.runsOpen)&&!Number.isFinite(r.metrics.pisteKmOpen)&&Number.isFinite(r.metrics.liftsOpen)),
   pisteKmReports: count(r=>r.terrainStatus==='ready'&&Number.isFinite(r.metrics.pisteKmOpen)),
-  liftReports: count(r=>r.terrainStatus==='ready'&&Number.isFinite(r.metrics.liftsOpen)), forecast: count(r=>r.forecastStatus==='ready'),
+  liftReports: count(r=>r.terrainStatus==='ready'&&Number.isFinite(r.metrics.liftsOpen)), liftPercentReports: count(hasLiftPercentage), forecast: count(r=>r.forecastStatus==='ready'),
   fields: Object.fromEntries(fields.map(field=>[field,count(r=>Number.isFinite(r.metrics[field]))])) };
 const byAdapter = {};
 for(const record of records) {
@@ -65,6 +66,7 @@ const lines=['# Resort source repair and reliability report','',`Checked ${resul
  `| Lift-only reports (no run count or piste km) | ${coverage.liftOnly}/106 |`,
  `| Piste kilometre reports | ${coverage.pisteKmReports}/106 |`,
  `| Verified lift counts | ${coverage.liftReports}/106 |`,
+ `| Verified lift percentages | ${coverage.liftPercentReports}/106 |`,
  `| Current model forecasts | ${coverage.forecast}/106 |`,'',
  '| Field | Available destinations |','| --- | --- |',...fields.map(field=>`| ${field} | ${coverage.fields[field]}/106 |`),'',
  '## Diagnoses and repairs','',

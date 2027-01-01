@@ -56,7 +56,7 @@ export function parseRusutsuTerrain(payload, now = Date.now()) {
     runsOpen += groups.filter(ids=>ids.every(id=>rows.get(id)==='open')).length;
   }
   const liftStates=exactRows(payload?.lift,RUSUTSU_LIFTS,'Rusutsu lifts');
-  return dated({runsOpen,runsTotal,liftsOpen:[...liftStates.values()].filter(s=>s==='open').length},at,
+  return dated({runsOpen,runsTotal,liftsOpen:[...liftStates.values()].filter(s=>s==='open').length,liftsTotal:liftStates.size},at,
     ['Rusutsu: all 37 named alpine runs across West, East and Isola. Split sections count once and only fully open runs qualify. Separate parks excluded; grooming not verified.']);
 }
 
@@ -88,14 +88,14 @@ export function parseHakubaMember(html, name, now=Date.now()) {
     seen.set(label,s);
   }
   if(!seen.size)fail('Hakuba ski lift services missing.');
-  return {name,terrainReportedAt:at,liftsOpen:[...seen.values()].filter(s=>s==='open').length};
+  return {name,terrainReportedAt:at,liftsOpen:[...seen.values()].filter(s=>s==='open').length,liftsTotal:seen.size};
 }
 export function parseHakubaTerrain(members, now=Date.now()) {
   if(!Array.isArray(members)||members.length!==HAKUBA_MEMBERS.length||
       new Set(members.map(x=>x.name)).size!==HAKUBA_MEMBERS.length||
       HAKUBA_MEMBERS.some(name=>!members.some(x=>x.name===name)))fail('Hakuba ten-resort report incomplete.');
   const rows=members.map(({name,html})=>parseHakubaMember(html,name,now));
-  return {...dated({liftsOpen:rows.reduce((sum,r)=>sum+r.liftsOpen,0)},oldest(rows.map(r=>r.terrainReportedAt)),
+  return {...dated({liftsOpen:rows.reduce((sum,r)=>sum+r.liftsOpen,0),liftsTotal:rows.reduce((sum,r)=>sum+r.liftsTotal,0)},oldest(rows.map(r=>r.terrainReportedAt)),
     ['Hakuba Valley: all 10 resort lift-service reports; grouped operator services count once, night/sunrise duplicates and sightseeing-only lifts excluded. Run counts not published on the valley report.']),componentReports:rows};
 }
 
@@ -122,12 +122,12 @@ export function parseNisekoTerrain(html, now=Date.now()) {
       if(!label||seen.has(label))fail('Niseko missing/duplicate lift name.');
       seen.set(label,state(value));
     }
-    members.set(name,{name,liftsOpen:[...seen.values()].filter(s=>s==='open').length});
+    members.set(name,{name,liftsOpen:[...seen.values()].filter(s=>s==='open').length,liftsTotal:seen.size});
   }
   if(members.size!==4)fail('Niseko four-area lift roster incomplete.');
   const rows=[...members.values()];
   const at=new Date(now).toISOString();
-  return {...dated({liftsOpen:rows.reduce((sum,r)=>sum+r.liftsOpen,0)},at,
+  return {...dated({liftsOpen:rows.reduce((sum,r)=>sum+r.liftsOpen,0),liftsTotal:rows.reduce((sum,r)=>sum+r.liftsTotal,0)},at,
     ['Niseko United: all four member lift-service tables, grouped operator services count once. Slowed operation counts as operating; waiting and suspended do not. A complete current course inventory for all four is not verified.']),
     terrainTimestampKind:'checked',componentReports:rows.map(r=>({...r,terrainReportedAt:at}))};
 }
@@ -154,7 +154,7 @@ function araiRows(payload,names,nameField,statusField,codePrefix,now) {
 export function parseAraiTerrain(courses,lifts,now=Date.now()) {
   const courseRows=araiRows(courses,ARAI_COURSES,'cmnCdNm','skiCorsSnwsStCd','LH172',now);
   const liftRows=araiRows(lifts,ARAI_LIFTS,'gndlNm','gndlStCd','LH065',now);
-  return dated({runsOpen:courseRows.open,runsTotal:ARAI_COURSES.length,liftsOpen:liftRows.open},oldest([courseRows.at,liftRows.at]),
+  return dated({runsOpen:courseRows.open,runsTotal:ARAI_COURSES.length,liftsOpen:liftRows.open,liftsTotal:ARAI_LIFTS.length},oldest([courseRows.at,liftRows.at]),
     ['Lotte Arai: 14 designated ski courses (including named off-piste courses in the official Course list), not separate freeriding zones. Only fully skiable courses counted open; both dated course and lift reports required.']);
 }
 

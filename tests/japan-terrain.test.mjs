@@ -26,10 +26,10 @@ test('Japanese operations state mapping does not confuse waiting or restricted s
  assert.equal(p.japanStatus('運行待ち'),'planned');assert.equal(p.japanStatus('-'),'unknown');
 });
 test('Rusutsu consolidates 50 official alpine segments into 37 runs, excluding other facilities',()=>{
- const f=rusutsu();assert.deepEqual(p.parseRusutsuTerrain(f,now).metrics,{runsOpen:37,runsTotal:37,liftsOpen:18});
+ const f=rusutsu();assert.deepEqual(p.parseRusutsuTerrain(f,now).metrics,{runsOpen:37,runsTotal:37,liftsOpen:18,liftsTotal:18});
  f.trail.west.find(r=>r.k==='wm-bu').stat='クローズ';f.trail.east.find(r=>r.k==='em-etl').stat='一部規制あり';
  f.lift[0].stat='運行待ち';f.lift[1].stat='減速運転';
- assert.deepEqual(p.parseRusutsuTerrain(f,now).metrics,{runsOpen:35,runsTotal:37,liftsOpen:17});
+ assert.deepEqual(p.parseRusutsuTerrain(f,now).metrics,{runsOpen:35,runsTotal:37,liftsOpen:17,liftsTotal:18});
  for(const area of ['west','east','isola'])f.trail[area].forEach(r=>r.stat='クローズ');
  assert.equal(p.parseRusutsuTerrain(f,now).metrics.runsOpen,0);
 });
@@ -66,7 +66,7 @@ function niseko() {
 }
 test('Niseko lift status requires complete four-area roster, distinguishes checked vs reported clock',()=>{
  const f=niseko(),r=p.parseNisekoTerrain(f,now);
- assert.equal(r.metrics.liftsOpen,23);assert.equal(r.metrics.runsOpen,undefined);
+ assert.equal(r.metrics.liftsOpen,23);assert.equal(r.metrics.liftsTotal,27);assert.equal(r.metrics.runsOpen,undefined);
  assert.equal(r.terrainTimestampKind,'checked');assert.equal(r.terrainReportedAt,stamp);
  assert.throws(()=>p.parseNisekoTerrain(f.replace('HANAZONO</h4>','ANNUPURI</h4>'),now),/duplicate|roster/);
  assert.throws(()=>p.parseNisekoTerrain(f.replace(nrow('HANAZONO0','減速運転'),''),now),/incomplete/);
@@ -82,7 +82,7 @@ function arai(clock='2027-01-01 11:58') {
  {code:'0000',data:liftNames.map((gndlNm,i)=>({...shared,gndlNm,gndlStCd:i===0?'LH065001':i===1?'LH065002':'LH065003'}))}];
 }
 test('Arai requires both dated public lists, counts only fully skiable named courses',()=>{
- assert.deepEqual(p.parseAraiTerrain(...arai(),now).metrics,{runsOpen:1,runsTotal:14,liftsOpen:1});
+ assert.deepEqual(p.parseAraiTerrain(...arai(),now).metrics,{runsOpen:1,runsTotal:14,liftsOpen:1,liftsTotal:5});
  assert.throws(()=>p.parseAraiTerrain(...arai('2026-12-28 16:00'),now),/current dated/);
  for(const mutate of [a=>a[0].data.pop(),a=>a[1].data[1].gndlNm=a[1].data[0].gndlNm,a=>a[0].data[0].araiPublStCd='LH069001',a=>a[0].data[0].skiCorsSnwsStCd='?',a=>a[1].code='error']) {
   const a=arai();mutate(a);assert.throws(()=>p.parseAraiTerrain(...a,now));

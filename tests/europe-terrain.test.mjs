@@ -120,6 +120,7 @@ test('Mtnfeed lift counts require reconciled member rosters and recent change ev
  const r={Name:'Test',LastUpdate:stamp,SnowReport:{LastUpdate:stamp,TotalOpenLifts:1,TotalLifts:2,TotalOpenTrails:1,TotalTrails:1,AllMountain:{}},MountainAreas:[{Trails:[{StatusEnglish:'open',UpdateDate:stamp,Difficulty:'Blue',Grooming:'No'}],Lifts:[{Id:1,Name:'Lift one',StatusEnglish:'open',UpdateDate:stamp},{Id:2,Name:'Lift two',StatusEnglish:'closed',UpdateDate:stamp}]}]};
  const options={parseTime:x=>x,parseDepth:()=>null,winter:true,now};
  const result=parseMtnfeedPayload({Resorts:[r]},options);assert.equal(result.metrics.liftsOpen,1);assert.equal(result.metrics.liftsTotal,2);
+ const expected=structuredClone(r);expected.SnowReport.TotalOpenLifts=2;expected.MountainAreas[0].Lifts[0].StatusEnglish='scheduled';assert.equal(parseMtnfeedPayload({Resorts:[expected]},options).metrics.liftsOpen,0);
  const bad=structuredClone(r);bad.MountainAreas[0].Lifts.pop();assert.equal(parseMtnfeedPayload({Resorts:[bad]},options).metrics.liftsOpen,undefined);
  assert.equal(parseMtnfeedPayload({Resorts:[r]},{...options,winter:false}).metrics.liftsOpen,null);
 });

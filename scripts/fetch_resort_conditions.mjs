@@ -14,7 +14,7 @@ import { chooseConditions } from '../js/condition-selection.js';
 import { plausibleSeasonTotal } from '../js/season-snowfall.js';
 import { zonedTimestamp } from './source-time.mjs';
 import {
-  parseAltaPayload, parseMtnfeedPayload, parsePowdrPayload, parseReportPalPayload, parseMcTerrain,
+  parseAltaPayload, parseMtnfeedPayload, parsePowdrPayload, parsePowdrLifts, parseReportPalPayload, parseMcTerrain,
   parseAbasinTerrain, parseKillingtonTerrain, parseJacksonHoleTerrain, parseRevelstokeTerrain, htmlText, visibleHtml,
   parseSugarBowlConditions, parseSugarBowlTerrain, parseBanffSunshineConditions, parseBanffSunshineTerrain, parseSierraConditions
 } from './resort-parsers.mjs';
@@ -207,8 +207,9 @@ export function summarizeVailTerrain(terrainFeed, html = '') {
   const runsTotal = parseNumber(total?.[1] ?? textCounts?.[2]) || (trails.length || null);
   const runsOpen = parseNumber(open?.[1] ?? textCounts?.[1]) ?? (trails.length ? trails.filter((trail) => trail.IsOpen === true).length : null);
   const liftCircle=visibleHtml(html).match(/<div\s+class="terrain_summary__tab_main"\s+data-terrain-status-id="lifts">\s*<div\s+class="terrain_summary__circle"([^>]+)>/i);
-  const liftOpen=parseNumber(liftCircle?.[1].match(/data-open="(\d+)"/i)?.[1]);
-  const liftTotal=parseNumber(liftCircle?.[1].match(/data-total="(\d+)"/i)?.[1]);
+  const liftTextCounts = visibleHtml(html).match(/<div\s+class="terrain_summary__tab_main"\s+data-terrain-status-id="lifts">\s*<div\s+class="terrain_summary__tab_main__text"[^>]*>\s*<div>\s*<span\s+class="c118__number1--v1">\s*(\d+)\s*<\/span>\s*<span\s+class="c118__number2--v1">\s*\/\s*(\d+)\s*<\/span>/i);
+  const liftOpen=parseNumber(liftCircle?.[1].match(/data-open="(\d+)"/i)?.[1] ?? liftTextCounts?.[1]);
+  const liftTotal=parseNumber(liftCircle?.[1].match(/data-total="(\d+)"/i)?.[1] ?? liftTextCounts?.[2]);
   const validLifts=trails.length>0&&Number.isInteger(liftOpen)&&Number.isInteger(liftTotal)&&liftTotal>0&&liftOpen>=0&&liftOpen<=liftTotal;
   return {
     runsTotal, runsOpen, ...(validLifts?{liftsOpen:liftOpen,liftsTotal:liftTotal}:{}),
@@ -335,13 +336,15 @@ async function parsePowdr(entry) {
   // A weather endpoint failing must not discard a healthy independent terrain endpoint.
   const snowUrl = `${entry.apiBase}/drupal/snow-reports?sort=date&direction=desc`;
   const trailsUrl = `${entry.apiBase}/drupal/trails`;
-  const responses = await Promise.allSettled([fetchJson(snowUrl), fetchJson(trailsUrl)]);
+  const liftsUrl = `${entry.apiBase}/drupal/lifts`;
+  const responses = await Promise.allSettled([fetchJson(snowUrl), fetchJson(trailsUrl), fetchJson(liftsUrl)]);
   const snow = responses[0].status === 'fulfilled' ? responses[0].value : [];
   const trails = responses[1].status === 'fulfilled' ? responses[1].value : [];
   if (!snow.length && !trails.length) throw new Error(responses.map(r => r.reason?.message).filter(Boolean).join('; ') || 'No snow or terrain records.');
   const parsed = parsePowdrPayload(snow.length ? snow : [{ unit_of_measurement: 'in', computed: {} }], trails, entry.timezone);
+  if(parsed.metrics.runsTotal>0&&responses[2].status==='fulfilled')Object.assign(parsed.metrics,parsePowdrLifts(responses[2].value));
   parsed.issues = responses.filter(r => r.status === 'rejected').map(r => r.reason.message);
-  return { ...parsed, sources: { conditions: entry.reportUrl, terrain: entry.terrainUrl || entry.reportUrl, snowReport: snowUrl, trails: trailsUrl } };
+  return { ...parsed, sources: { conditions: entry.reportUrl, terrain: entry.terrainUrl || entry.reportUrl, snowReport: snowUrl, trails: trailsUrl, lifts: liftsUrl } };
 }
 
 async function parseKillington(entry) {
@@ -359,8 +362,9 @@ async function parseTelluride(entry) {
   const text = htmlText(await fetchText(entry.reportUrl));
   const runs = text.match(/Trail Status\s+(\d+)\s*\/\s*(\d+)\s*trails open/i);
   if (!runs) throw new Error('Official report has no trail summary.');
+  const lifts=text.match(/Lifts Status\s+(\d+)\s*\/\s*(\d+)\s*lifts open/i);
   return { snowStatus: 'unverified', terrainReportedAt: new Date().toISOString(), terrainTimestampKind: 'checked',
-    metrics: { runsOpen: parseNumber(runs[1]), runsTotal: parseNumber(runs[2]), groomedRuns: Number(runs[1]) === 0 ? 0 : null },
+    metrics: { runsOpen: parseNumber(runs[1]), runsTotal: parseNumber(runs[2]), groomedRuns: Number(runs[1]) === 0 ? 0 : null, ...(lifts&&Number(lifts[2])>0&&Number(lifts[1])<=Number(lifts[2])?{liftsOpen:Number(lifts[1]),liftsTotal:Number(lifts[2])}:{}) },
     note: 'Snow values withheld: the page refresh clock does not establish a snow observation date. Terrain uses the current visible trail summary.',
     sources: { conditions: entry.reportUrl, terrain: entry.reportUrl } };
 }

@@ -83,3 +83,15 @@ test('all 14 phase-one canonical destinations are configured in the app collecto
  const keys=['aspen snowmass','tremblant','lake louise','sun peaks','panorama','red','grand targhee','marmot basin','windham mountain','whiteface','bromont','le massif de charlevoix','taos','skibig3'];
  for(const key of keys){assert.ok(entries.has(key),key);assert.notEqual(entries.get(key).adapter,'open-meteo',key);}
 });
+
+test('official lift totals retained, Norquay excludes tube park and SkiBig3 requires complete pairs',()=>{
+ const names=['North American Chair','Spirit Chair','Sundance Carpet','Cascade Chair','Mystic Chair','Rundle Carpet'];
+ const rows=names.map((name,i)=>`<div class="jet-toggle__label-text">${name} <span class="lift-status is-${i===0?'closed':'open'}">${i===0?'Closed':'Open'}</span></div>`).join('');
+ const n=p.parseNorquayTerrain(head('Lift and Run Status Runs Open: 44 of 80 Status Legend'+rows+'<div class="jet-toggle__label-text">Tube Park <span class="lift-status is-open">Open</span></div>'),now);
+ assert.equal(n.metrics.liftsOpen,5);assert.equal(n.metrics.liftsTotal,6);
+ assert.equal(p.parseNorquayTerrain(head('Lift and Run Status Runs Open: 44 of 80 Status Legend'+rows.replace('Rundle Carpet','Mystic Chair')),now).metrics.liftsTotal,undefined);
+ const lake=p.parseLakeLouiseTerrain(louise()+'<p>All 13 lifts and 108 runs open</p>','America/Edmonton');
+ assert.equal(lake.metrics.liftsTotal,13);assert.equal(p.parseLakeLouiseTerrain(louise(),'America/Edmonton').metrics.liftsTotal,undefined);
+ const members=[{name:'Lake Louise',result:lake},{name:'Banff Sunshine',result:{terrainReportedAt:new Date(now).toISOString(),terrainTimestampKind:'checked',metrics:{runsOpen:103,runsTotal:139,liftsOpen:12,liftsTotal:12}}},{name:'Mount Norquay',result:n}];
+ const combined=p.parseSkiBig3Terrain(members,now);assert.equal(combined.metrics.liftsTotal,31);assert.equal(combined.metrics.liftsOpen,30);
+});

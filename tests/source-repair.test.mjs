@@ -75,7 +75,7 @@ test('Sun Valley reads both winter counts through access alerts and rejects an i
 test('Killington uses the dedicated winter summary and excludes sidebar counts, parks, and uphill trails', () => {
   const html = '<aside>Open Trails 99/99</aside><h2 id="mountain-status">Mountain Status</h2>'
     + '<p>Open Lifts 2/19 Open Trails 3/155 Groomed 3/3 Open Terrain Parks 1/7 Open Uphill Trails 0/5</p><h2>All Lifts</h2>';
-  assert.deepEqual(parseKillingtonTerrain(html), { runsOpen: 3, runsTotal: 155, liftsOpen: 2, groomedRuns: 3 });
+  assert.deepEqual(parseKillingtonTerrain(html), { runsOpen: 3, runsTotal: 155, liftsOpen: 2, liftsTotal: 19, groomedRuns: 3 });
   assert.equal(parseKillingtonTerrain(html.replace('Groomed 3/3', 'Groomed 3/155')).groomedRuns, null);
   assert.throws(() => parseKillingtonTerrain(html.replace('Open Trails 3/155', 'Open Bike Trails 3/155')), /no open trail summary/i);
 });
@@ -95,13 +95,13 @@ test('Kirkwood accepts the text-based run summary when the dated feed has no tra
 test('Jackson Hole reconciles grooming with open ski rows and ages terrain from last modification', async t => {
   const payload = {
     lastModified: new Date(Date.now() - 25 * 3600000).toISOString(), respTimestamp: new Date().toISOString(),
-    trailStatus: { totalTrails: 130, openTrails: 1, groomedTrails: 30 }, liftStatus: { openLifts: 1 },
+    trailStatus: { totalTrails: 130, openTrails: 1, groomedTrails: 30 }, liftStatus: { openLifts: 1, totalLifts: 13 },
     trails: {
       open: { trailType: 'DOWNHILL_SKIING', openingStatus: 'OPEN', groomingStatus: 'Groomed AM' },
       closed: { trailType: 'DOWNHILL_SKIING', openingStatus: 'CLOSED', groomingStatus: 'Groomed PM' }
     }
   };
-  assert.deepEqual(parseJacksonHoleTerrain(payload), { runsOpen: 1, runsTotal: 130, groomedRuns: 1, liftsOpen: 1 });
+  assert.deepEqual(parseJacksonHoleTerrain(payload), { runsOpen: 1, runsTotal: 130, groomedRuns: 1, liftsOpen: 1, liftsTotal: 13 });
   t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify(payload)));
   const entry = { name: 'Jackson Hole', adapter: 'jacksonhole', feedUrl: 'https://example.com/terrain.json' };
   const stale = await collectEntry(entry);
@@ -131,7 +131,7 @@ test('Revelstoke counts unique open runs independently of lifts and preserves th
 
 test('A-Basin associates counts with following labels, not the next lift count; commented old HTML is ignored', () => {
   const html = '<p>0 /147 Open Runs 0 /9 Open Lifts</p><!-- 24/57 Open Runs -->';
-  assert.deepEqual(parseAbasinTerrain(html), { runsOpen: 0, runsTotal: 147, groomedRuns: null, liftsOpen: 0 });
+  assert.deepEqual(parseAbasinTerrain(html), { runsOpen: 0, runsTotal: 147, groomedRuns: null, liftsOpen: 0, liftsTotal: 9 });
   assert.equal(visibleHtml('<!-- archived 36 inch base --><p>Current</p>'), '<p>Current</p>');
 });
 
@@ -299,7 +299,7 @@ const sierraPage = (clock) => `<p>24 Hour Snowfall</p><p>Summit</p><p>Base</p>
 test('Sierra-at-Tahoe reports the summit column with its dated report clock', () => {
   const parsed = parseSierraConditions(sierraPage('Thu Dec 24, 2026 7:00 AM'), 'America/Los_Angeles');
   assert.equal(parsed.snowReportedAt, '2026-12-24T15:00:00.000Z');
-  assert.deepEqual(parsed.metrics, { snow24h: 6, snow48h: 9, baseDepth: 37, tempF: 27, liftsOpen: 7, runsOpen: 41, runsTotal: 50, groomedRuns: 23 });
+  assert.deepEqual(parsed.metrics, { snow24h: 6, snow48h: 9, baseDepth: 37, tempF: 27, liftsOpen: 7, liftsTotal: 14, runsOpen: 41, runsTotal: 50, groomedRuns: 23 });
   assert.equal(parsed.seasonTotalInches, 79);
   assert.throws(() => parseSierraConditions(sierraPage(''), 'America/Los_Angeles'), /no valid report timestamp/);
   assert.throws(() => parseSierraConditions('<p>Closed for the season</p>', 'America/Los_Angeles'), /no snowfall table/);
@@ -337,7 +337,7 @@ test('Sugar Bowl uses dated visible mountain summary, not snow-only fields or gr
   const terrain = `<div id="mountain_summary_01_03"><div class="headline_02 b2"><span data-update-id="conditions_number_openruns">49</span><span>/105</span></div><div>Trails Open</div></div>`;
   const page = sugarBowlPage('12/31/2026 10:50 AM') + '<!-- 99/105 Trails Open -->' + '<p>7 /11 Lifts Open</p>' + terrain;
   const result = parseSugarBowlTerrain(page, 'America/Los_Angeles');
-  assert.deepEqual(result.metrics, { runsOpen: 49, runsTotal: 105, liftsOpen: 7 });
+  assert.deepEqual(result.metrics, { runsOpen: 49, runsTotal: 105, liftsOpen: 7, liftsTotal: 11 });
   assert.equal(result.terrainReportedAt, '2026-12-31T18:50:00.000Z');
   assert.equal(parseSugarBowlTerrain(page.replace('Trails Open</div>', 'Summer Trails</div>'), 'America/Los_Angeles').terrainStatus, 'unavailable');
   assert.equal(parseSugarBowlTerrain(page.replace('>49</span>', '>106</span>'), 'America/Los_Angeles').terrainStatus, 'unavailable');
@@ -348,7 +348,7 @@ test('Sunshine extracts only visible current winter status rings and keeps terra
   const now = Date.parse('2026-12-31T19:00:00Z');
   const page = `<!-- ${ring(999, 999, 'trails')} -->` + ring(12, 12, 'lifts') + ring(103, 139, 'trails');
   const result = parseBanffSunshineTerrain(page, now);
-  assert.deepEqual(result.metrics, { runsOpen: 103, runsTotal: 139, liftsOpen: 12 });
+  assert.deepEqual(result.metrics, { runsOpen: 103, runsTotal: 139, liftsOpen: 12, liftsTotal: 12 });
   assert.equal(result.terrainTimestampKind, 'checked');
   assert.equal(parseBanffSunshineTerrain(ring(140, 139, 'trails'), now).terrainStatus, 'unavailable');
   assert.equal(parseBanffSunshineTerrain(ring(1, 2, 'biking trails'), now).terrainStatus, 'unavailable');
@@ -358,4 +358,26 @@ test('Sunshine extracts only visible current winter status rings and keeps terra
   assert.equal(report.terrainStatus, 'ready');
   assert.equal(report.metrics.runsOpen, 103);
   assert.equal(report.snowStatus, 'error');
+});
+
+test('lift percentage coverage rejects missing, malformed, impossible or stale pairs',async()=>{
+ const {hasLiftPercentage}=await import('../scripts/resort-parsers.mjs');
+ const r=(o,t,status='ready')=>({terrainStatus:status,metrics:{liftsOpen:o,liftsTotal:t}});
+ assert.ok(hasLiftPercentage(r(0,10)));assert.ok(hasLiftPercentage(r(7,10)));
+ for(const a of [r(null,10),r(0,null),r(0,0),r(-1,10),r(11,10),r(1.2,10),r(1,10,'stale'),r(0,10,'seasonally-unavailable')])assert.equal(hasLiftPercentage(a),false);
+});
+test('Killington actual area/card reconciliation never substitutes scheduled lift counts',()=>{
+ const card=st=>`<div class="item lift-card lift-row" data-lift-status="${st}"></div>`;
+ const html='<h2 id="mountain-status">Mountain Status</h2>Scheduled Lifts 2/3 Open Trails 10/15<h2>Areas</h2><span class="meta-pill">Lifts 1/2</span><span class="meta-pill">Lifts 0/1</span>'+card('open')+card('expected')+card('closed');
+ assert.equal(parseKillingtonTerrain(html).liftsOpen,1);assert.equal(parseKillingtonTerrain(html).liftsTotal,3);
+ assert.equal(parseKillingtonTerrain(html.replace('data-lift-status="open"','data-lift-status="unknown"')).liftsOpen,null);
+});
+
+test('POWDR full public lift roster excludes summer and tube lifts; expected is not running',async()=>{
+ const {parsePowdrLifts}=await import('../scripts/resort-parsers.mjs');const now=Date.now();
+ const row=(id,status,season='winter',name=id)=>({id,name,status,season,type:'quad',updated:Math.floor(now/1000)});
+ const rows=[row('chair','open'),row('tram','expected','all'),row('bike','open','summer'),row('tube','open','winter','Tubing Hill')];
+ assert.deepEqual(parsePowdrLifts(rows,now),{liftsOpen:1,liftsTotal:2});
+ assert.deepEqual(parsePowdrLifts([...rows,rows[0]],now),{});
+ assert.deepEqual(parsePowdrLifts(rows.map(r=>({...r,updated:r.updated-2*86400})),now),{});
 });

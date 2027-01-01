@@ -12,6 +12,9 @@ const isOpen = value => String(value || '').toLowerCase() === 'open';
 export const visibleHtml = html => String(html).replace(/<!--[\s\S]*?-->/g, '').replace(/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
 export const htmlText = html => visibleHtml(html).replace(/<[^>]+>/g, ' ').replace(/&#8221;|&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&#176;/g, '°').replace(/\s+/g, ' ').trim();
 
+// Coverage requires a current, complete, physically possible open/total pair.
+export const hasLiftPercentage = r => r?.terrainStatus==='ready' && Number.isInteger(r.metrics?.liftsOpen) && Number.isInteger(r.metrics?.liftsTotal) && r.metrics.liftsOpen>=0 && r.metrics.liftsTotal>0 && r.metrics.liftsOpen<=r.metrics.liftsTotal;
+
 export function parseAltaPayload(payload, timezone) {
   const c = payload.conditions || {};
   return {
@@ -19,7 +22,7 @@ export function parseAltaPayload(payload, timezone) {
     // Operations are the site's current state, independent of its snowfall observation clock.
     terrainReportedAt: new Date().toISOString(), terrainTimestampKind: 'checked',
     metrics: { snow24h: number(c.last24), baseDepth: number(c.base_depth), tempF: number(c.base_temp),
-      runsOpen: number(payload.operations?.runs?.open), runsTotal: number(payload.operations?.runs?.total), groomedRuns: null },
+      liftsOpen: number(payload.operations?.lifts?.open), liftsTotal: number(payload.operations?.lifts?.total), runsOpen: number(payload.operations?.runs?.open), runsTotal: number(payload.operations?.runs?.total), groomedRuns: null },
     seasonTotalInches: number(c.year_to_date),
     note: c.sky_cover || null
   };
@@ -50,19 +53,21 @@ export function parseMtnfeedPayload(feed, { parseTime, parseDepth, expectedCount
     runsTotal: sumComplete(snow.map(s => number(s.TotalTrails))),
     groomedRuns: sumComplete(resorts.map(openGroomed))
   };
-  // A resort's independently reported lift summary is usable only when all
-  // member lift rosters reconcile with their explicit totals and recent state.
+  // Current actual lift rows can differ from the daily headline (often expected
+  // operations). Require complete roster size matching the official denominator,
+  // a fresh feed and recent lift-state evidence; never count expected/scheduled.
+  // Mid-station operation counts as running; ski-school-only does not count public access.
   const liftReports=resorts.map(r=>{
     const open=number(r.SnowReport.TotalOpenLifts),total=number(r.SnowReport.TotalLifts);
     const rows=(r.MountainAreas || []).flatMap(a=>a.Lifts || []);
+    const actualOpen=rows.filter(l=>/^(open|open_to_mid_station_only)$/i.test(l.StatusEnglish||'')).length;
     const ids=new Set(rows.map(l=>l.Id));
     if(!Number.isInteger(open)||!Number.isInteger(total)||total<=0||open<0||open>total||
-        rows.length!==total||ids.size!==total||rows.some(l=>l.Id==null||!l.Name||! /^(open|closed|hold|on hold|scheduled|standby|delayed)$/i.test(l.StatusEnglish||''))||
-        rows.filter(l=>isOpen(l.StatusEnglish)).length!==open||
+        rows.length!==total||ids.size!==total||rows.some(l=>l.Id==null||!l.Name||! /^(open|closed|hold|on hold|scheduled|standby|delayed|closed_opens_tomorrow|open_to_mid_station_only|open_ski_ride_school_only)$/i.test(l.StatusEnglish||''))||
         !isFresh(parseTime(r.LastUpdate),SNAPSHOT_MAX_AGE_MS,now)||
         !isFresh(parseTime(r.SnowReport.LastUpdate),REPORT_MAX_AGE_MS,now)||
         !rows.some(l=>isFresh(parseTime(l.UpdateDate),REPORT_MAX_AGE_MS,now)))return null;
-    return {open,total};
+    return {open:actualOpen,total};
   });
   if(winter&&liftReports.every(Boolean)){
     metrics.liftsOpen=sumComplete(liftReports.map(r=>r.open));
@@ -106,6 +111,14 @@ export function parseMtnfeedPayload(feed, { parseTime, parseDepth, expectedCount
     componentReports: resorts.map(r => ({ name: r.Name, snowReportedAt: parseTime(r.SnowReport.LastUpdate), terrainReportedAt: evidence[resorts.indexOf(r)].terrainAt, runsOpen: number(r.SnowReport.TotalOpenTrails), runsTotal: number(r.SnowReport.TotalTrails) })),
     note: resorts.length > 1 ? `Terrain totals combine ${resorts.map(r => r.Name).join(', ')}. Snow values are reported only when all component reports agree.` : snow[0].BaseConditions
   };
+}
+
+// Public POWDR lift endpoint uses the same winter/all-season filters as its
+// trail data. Explicit tubing-only services are not ski access.
+export function parsePowdrLifts(lifts,now=Date.now()){
+ const rows=Array.isArray(lifts)?lifts.filter(l=>(l.season==='winter'||l.season==='all')&&l.include!==false&&!/tubing|tube park/i.test(l.name||'')):[];
+ if(!rows.length||new Set(rows.map(l=>l.id)).size!==rows.length||rows.some(l=>!l.id||!l.name||!l.type||!/^(open|closed|expected|scheduled|hold|on_hold|delayed)$/i.test(l.status||''))||!rows.some(l=>Number.isFinite(l.updated)&&isFresh(new Date(l.updated*1000).toISOString(),REPORT_MAX_AGE_MS,now)))return {};
+ return {liftsOpen:rows.filter(l=>isOpen(l.status)).length,liftsTotal:rows.length};
 }
 
 export function parsePowdrPayload(snowReports, trails, timezone) {
@@ -162,7 +175,9 @@ export function parseMcTerrain(html, expectedMountains) {
   const runsTotal = summaries.reduce((sum, m) => sum + Number(m[2]), 0);
   const rows = [...visibleHtml(html).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(m => m[1]);
   const open = rows.filter(row => /<span\b[^>]*class="sr-only"[^>]*>Trail Open<\/span>/i.test(row));
-  return { runsTotal: runsTotal || null, runsOpen, groomedRuns: runsOpen === 0 ? 0 : open.length === runsOpen ? open.filter(row => /mc__icon-groomed/.test(row)).length : null };
+  const liftSummaries=[...visibleHtml(html).matchAll(/<span class="mc-lifts__graph-value">\s*(\d+)\s*\/\s*(\d+)\s*<\/span>\s*Lifts Open/gi)];
+  const validLifts=liftSummaries.length===(expectedMountains??1)&&liftSummaries.every(m=>Number(m[2])>0&&Number(m[1])<=Number(m[2]));
+  return { runsTotal: runsTotal || null, runsOpen, ...(validLifts?{liftsOpen:liftSummaries.reduce((n,m)=>n+Number(m[1]),0),liftsTotal:liftSummaries.reduce((n,m)=>n+Number(m[2]),0)}:{}), groomedRuns: runsOpen === 0 ? 0 : open.length === runsOpen ? open.filter(row => /mc__icon-groomed/.test(row)).length : null };
 }
 
 export function parseKillingtonTerrain(html) {
@@ -171,10 +186,15 @@ export function parseKillingtonTerrain(html) {
   const trails = summary.match(/\bOpen Trails\s+(\d+)\s*\/\s*(\d+)/i);
   if (!trails) throw new Error('Official winter mountain status has no open trail summary.');
   const lifts = summary.match(/\bOpen Lifts\s+(\d+)\s*\/\s*(\d+)/i);
+  const areas=[...visibleHtml(html).matchAll(/<span class="meta-pill">Lifts\s+(\d+)\s*\/\s*(\d+)\s*<\/span>/gi)];
+  const cards=[...visibleHtml(html).matchAll(/class="item lift-card lift-row" data-lift-status="([^"]+)"/gi)];
+  const expectedTotal=number(summary.match(/\bScheduled Lifts\s+\d+\s*\/\s*(\d+)/i)?.[1]);
+  const actualTotal=areas.reduce((n,m)=>n+Number(m[2]),0),actualOpen=areas.reduce((n,m)=>n+Number(m[1]),0);
+  const validActual=expectedTotal>0&&actualTotal===expectedTotal&&cards.length===actualTotal&&cards.every(m=>/^(open|closed|expected|on-hold|hold)$/i.test(m[1]))&&cards.filter(m=>/^open$/i.test(m[1])).length===actualOpen;
   const groomed = summary.match(/\bGroomed\s+(\d+)\s*\/\s*(\d+)/i);
   const runsOpen = Number(trails[1]);
   return {
-    runsOpen, runsTotal: Number(trails[2]), liftsOpen: number(lifts?.[1]),
+    runsOpen, runsTotal: Number(trails[2]), liftsOpen: validActual?actualOpen:number(lifts?.[1]), liftsTotal: validActual?actualTotal:number(lifts?.[2]),
     groomedRuns: runsOpen === 0 ? 0 : number(groomed?.[2]) === runsOpen ? number(groomed[1]) : null
   };
 }
@@ -189,7 +209,7 @@ export function parseJacksonHoleTerrain(payload) {
   // The provider's headline grooming count includes closed trails.
   const groomedRuns = runsOpen === 0 ? 0 : open.length === runsOpen && open.every(trail => /^(?:Groomed (?:AM|PM))?$/i.test(trail.groomingStatus))
     ? open.filter(trail => /^Groomed (?:AM|PM)$/i.test(trail.groomingStatus)).length : null;
-  return { runsOpen, runsTotal, groomedRuns, liftsOpen: number(payload.liftStatus?.openLifts) };
+  return { runsOpen, runsTotal, groomedRuns, liftsOpen: number(payload.liftStatus?.openLifts), liftsTotal: number(payload.liftStatus?.totalLifts) };
 }
 
 export function parseRevelstokeTerrain(html, timezone) {
@@ -217,7 +237,7 @@ export function parseAbasinTerrain(html) {
   const runs = text.match(/(\d+)\s*\/\s*(\d+)\s*Open Runs\b/i);
   const lifts = text.match(/(\d+)\s*\/\s*(\d+)\s*Open Lifts\b/i);
   if (!runs) throw new Error('Official page has no run-status summary.');
-  return { runsOpen: number(runs[1]), runsTotal: number(runs[2]), groomedRuns: null, liftsOpen: number(lifts?.[1]) };
+  return { runsOpen: number(runs[1]), runsTotal: number(runs[2]), groomedRuns: null, liftsOpen: number(lifts?.[1]), liftsTotal: number(lifts?.[2]) };
 }
 
 // Wall-clock parts -> 'YYYY-MM-DD HH:MM' for zonedTimestamp. Returns null on any mismatch.
@@ -267,7 +287,7 @@ export function parseSugarBowlTerrain(html, timezone) {
   const runs = trails?.label.toLowerCase() === 'trails open' ? trails.text.match(/^(\d+)\s*\/\s*(\d+)$/) : null;
   const lifts = text.match(/(\d+)\s*\/\s*(\d+)\s+Lifts Open\b/i);
   if (!runs || !terrainReportedAt || Number(runs[2]) <= 0 || Number(runs[1]) > Number(runs[2])) return { terrainStatus: 'unavailable', metrics: {} };
-  return { terrainReportedAt, metrics: { runsOpen: number(runs[1]), runsTotal: number(runs[2]), liftsOpen: lifts && Number(lifts[1]) <= Number(lifts[2]) ? number(lifts[1]) : null } };
+  return { terrainReportedAt, metrics: { runsOpen: number(runs[1]), runsTotal: number(runs[2]), liftsOpen: lifts && Number(lifts[1]) <= Number(lifts[2]) ? number(lifts[1]) : null, liftsTotal: lifts && Number(lifts[1]) <= Number(lifts[2]) ? number(lifts[2]) : null } };
 }
 
 // Sunshine's winter lifts/trails report presents explicit current status rings, not a
@@ -282,7 +302,7 @@ export function parseBanffSunshineTerrain(html, now = Date.now()) {
   };
   const runs = read('trails'), lifts = read('lifts');
   if (!runs) return { terrainStatus: 'unavailable', metrics: {} };
-  return { terrainReportedAt: new Date(now).toISOString(), terrainTimestampKind: 'checked', metrics: { runsOpen: runs[0], runsTotal: runs[1], liftsOpen: lifts?.[0] ?? null } };
+  return { terrainReportedAt: new Date(now).toISOString(), terrainTimestampKind: 'checked', metrics: { runsOpen: runs[0], runsTotal: runs[1], liftsOpen: lifts?.[0] ?? null, liftsTotal: lifts?.[1] ?? null } };
 }
 
 // Sierra-at-Tahoe renders its report as labelled text with one dated clock. Columns are Summit then Base.
@@ -309,7 +329,7 @@ export function parseSierraConditions(html, timezone) {
   return {
     snowReportedAt, terrainReportedAt: snowReportedAt, sourceUpdatedText: clock[0].replace(/\s+Snow Reporter$/i, ''),
     metrics: { snow24h: summit('24 Hour'), snow48h: summit('48 Hour'), baseDepth: summit('Depth'),
-      tempF: number(temperature), liftsOpen: count('Lifts Open')[0], runsOpen, runsTotal, groomedRuns: count('Runs Groomed')[0] },
+      tempF: number(temperature), liftsOpen: count('Lifts Open')[0], liftsTotal: count('Lifts Open')[1], runsOpen, runsTotal, groomedRuns: count('Runs Groomed')[0] },
     seasonTotalInches: summit('YTD'),
     note: 'Summit values from the official Sierra-at-Tahoe weather and snow report.'
   };

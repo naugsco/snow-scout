@@ -2,7 +2,7 @@ import { currentSnowfall } from './season-snowfall.js?v=20261121-season-reports'
 
 import { isQualityMetric, qualityAssessment } from './snow-quality.js?v=20261109-preservation';
 
-import { isFresh } from './condition-data.js?v=20270101-southern-operations';
+import { isFresh } from './condition-data.js?v=20270101-lift-percentage';
 import { preservationCredit } from './snow-preservation.js?v=20261109-preservation';
 import { forecastIsCurrent } from './weather-data.js?v=20261109-powder-alert';
 
@@ -17,7 +17,8 @@ export const HEATMAP_METRICS = [
   { id: 'score', label: 'Snow potential', period: 'Snow + forecast', icon: 'sparkles', caption: 'potential score', description: 'Preserved snow + 72-hour forecast' },
   { id: 'bestToday', label: 'Best today', period: 'Verified open', icon: 'snowflake', caption: 'points · experimental', description: 'Weather-adjusted snow · Verified open terrain' },
   { id: 'powderAlert', label: 'Powder Alert', period: 'Snow + arrival', icon: 'snowflake', caption: 'Powder Alert score', description: '6″+ forecast days · Sooner snow ranks higher' },
-  { id: 'runsOpen', label: 'Runs open', period: '% of runs', icon: 'mountain', caption: 'runs open', description: 'Percentage of ski runs reported open' }
+  { id: 'runsOpen', label: 'Runs open', period: '% of runs', icon: 'mountain', caption: 'runs open', description: 'Percentage of ski runs reported open' },
+  { id: 'liftsOpen', label: 'Lifts open', period: '% of lifts', icon: 'cable-car', caption: 'lifts open', description: 'Ski lifts reported open · 0–100% of the resort’s lift inventory' }
 ];
 
 export function snowScore(metrics, preservation) {
@@ -26,7 +27,28 @@ export function snowScore(metrics, preservation) {
   return metrics.forecast72h * 1.1 + credit * 1.35;
 }
 
+// A percentage requires both current official winter counts, from the same inventory.
+export function liftPercentage(resort) {
+  const { liftsOpen, liftsTotal } = resort?.metrics || {};
+  return resort?.liveTerrainStatus === 'ready' && Number.isInteger(liftsOpen) && liftsOpen >= 0 &&
+    Number.isInteger(liftsTotal) && liftsTotal > 0 && liftsOpen <= liftsTotal
+    ? liftsOpen / liftsTotal * 100 : null;
+}
+
+export function liftTileStatus(resort) {
+  const percent = liftPercentage(resort);
+  if (percent !== null) return `${resort.metrics.liftsOpen} of ${resort.metrics.liftsTotal} lifts`;
+  return 'No information found';
+}
+
+// Use the same absolute palette for any set of filtered resorts, so 0% and 100%
+// never swap colors or look neutral simply because all visible reports match.
+export function metricColorRange(metric, values) {
+  return metric === 'liftsOpen' ? [0, 100] : [Math.min(...values), Math.max(...values)];
+}
+
 export function metricValue(resort, metric, catalog = null) {
+  if (metric === 'liftsOpen') return liftPercentage(resort);
   if (metric === 'runsOpen') {
     const { runsOpen, runsTotal } = resort.metrics;
     return Number.isFinite(runsOpen) && runsOpen >= 0 && Number.isFinite(runsTotal) && runsTotal > 0 && runsOpen <= runsTotal

@@ -35,7 +35,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .heatmap-select option { background: #152331; color: #eef4ff; }
 .select-chevron { position: absolute; right: 10px; pointer-events: none; }
 .select-chevron .ui-icon { width: 14px; height: 14px; }
-.metric-filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.metric-filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
 .metric-button { display: flex; align-items: center; justify-content: flex-start; gap: 17px; text-align: left; min-height: 72px; padding: 12px 22px; background: #ffffff03; border: 1px solid var(--heat-line); border-radius: 5px; transition: background .15s, border-color .15s; }
 .metric-content { display: flex; align-items: center; gap: inherit; }
 .metric-content > .ui-icon { width: 30px; height: 30px; }
@@ -72,6 +72,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .heat-tile.compact .heat-period { font-size: 10px; }
 .heat-name, .heat-value, .heat-period { flex-shrink: 0; }
 .heat-tile.is-missing::before { background: #263342; }
+.heat-tile.is-lift-metric .heat-period { text-align: center; max-width: 100%; overflow-wrap: anywhere; }
+.heat-tile.is-lift-metric.is-missing .heat-period { line-height: 1.25; font-weight: 600; }
 .heat-tile.snow-demo-white::before { background: var(--tile-bg); }
 .heatmap-empty { min-height: 430px; display: grid; place-items: center; text-align: center; max-width: 600px; margin: auto; color: #b5c6db; line-height: 1.8; }
 .heatmap-footer { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 18px 5px 10px; }
@@ -157,15 +159,11 @@ body.map-open .heatmap-app { pointer-events: none; }
   .heatmap-nav button { font-size: 13px; gap: 6px; }
   .header-history, #theme-toggle { display: none; }
   .heatmap-search { flex: 1; width: auto; }
-  .metric-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .metric-button[data-metric="score"] { order: 0; }
-  .metric-button[data-metric="snow24h"] { order: 1; }
-  .metric-button[data-metric="snow48h"] { order: 2; }
-  .metric-button[data-metric="forecast72h"] { order: 3; }
-  .metric-button[data-metric="season"] { order: 4; }
-  .metric-button[data-metric="runsOpen"] { order: 5; }
-  .metric-button { min-height: 62px; }
-  .metric-button strong { font-size: 14px; }
+  .metric-filters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .metric-button { min-height: 62px; padding: 8px; gap: 6px; }
+  .metric-button strong { font-size: 12px; }
+  .metric-content > .ui-icon { width:20px; height:20px; }
+  .metric-button small { font-size:11px; }
 }
 @media (max-width: 600px) {
   .heatmap-header { height: auto; min-height: 64px; flex-wrap: wrap; gap: 0 4px; padding: 10px 12px 0; }
@@ -206,14 +204,14 @@ body.map-open .heatmap-app { pointer-events: none; }
 }
 
 /* Metrics wrap without shrinking their labels. */
-.metric-filters { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.metric-filters { grid-template-columns:repeat(5,minmax(0,1fr)); }
 .ranking-method { color:var(--muted); }
 .ranking-method[open] { flex-basis:100%; }
 .ranking-method summary { width:max-content; max-width:100%; cursor:pointer; color:var(--text); }
 .ranking-method p { max-width:1000px; margin:8px 0; }
 .preview-quality, .preview-weather, .preview-preservation { font-size:12px; line-height:1.6; color:var(--text); }
-@media(min-width:1900px) { .metric-filters { grid-template-columns:repeat(8,minmax(0,1fr)); } }
-@media(max-width:900px) { .metric-filters { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(min-width:2250px) { .metric-filters { grid-template-columns:repeat(10,minmax(0,1fr)); } }
+@media(max-width:900px) { .metric-filters { grid-template-columns:repeat(5,minmax(0,1fr)); } }
 @media (max-width:767px) {
   .heatmap-controls { gap:10px; }
   .heatmap-context { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:3px 10px; font-size:11px; }

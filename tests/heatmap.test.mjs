@@ -93,3 +93,43 @@ test('runs open ranks by percentage and requires valid open and total counts', (
     [['Small', 90], ['Large', 40], ['Closed', 0]]);
   assert.ok(rows.slice(3).every(row => row.value === null));
 });
+
+test('lifts open heatmap requires both current official counts, not a raw count or an inferred zero', async () => {
+  const { liftPercentage, liftTileStatus, metricColorRange, HEATMAP_METRICS } = await import('../js/heatmap-metrics.js');
+  const resort=(name,liftsOpen,liftsTotal,liveTerrainStatus='ready')=>({name,liveTerrainStatus,metrics:{liftsOpen,liftsTotal}});
+  const positive=resort('Large',40,80);
+  const all=resort('All',6,6);
+  const zero=resort('Closed now',0,8);
+  const missing=[
+    resort('Missing denominator',7,null),resort('Missing numerator',null,15),resort('Zero denominator',0,0),
+    resort('Invalid numerator',9,8),resort('Negative',-1,5),resort('Fractional',1.5,5),
+    resort('Stale',4,5,'stale'),resort('Summer',0,6,'seasonally-unavailable'),resort('Failed',0,6,'error')
+  ];
+  assert.equal(liftPercentage(positive),50);
+  assert.equal(liftPercentage(all),100);
+  assert.equal(liftPercentage(zero),0);
+  assert.equal(liftTileStatus(positive),'40 of 80 lifts');
+  assert.equal(liftTileStatus(zero),'0 of 8 lifts');
+  for(const r of missing){assert.equal(liftPercentage(r),null,r.name);assert.equal(liftTileStatus(r),'No information found',r.name);}
+  const ranked=rankResorts([...missing,positive,zero,all],'liftsOpen');
+  assert.deepEqual(ranked.slice(0,3).map(r=>r.value),[100,50,0]);
+  assert.ok(ranked.slice(3).every(r=>r.value===null));
+  assert.deepEqual(metricColorRange('liftsOpen',[50,100]),[0,100]);
+  assert.deepEqual(metricColorRange('liftsOpen',[]),[0,100]);
+  assert.notEqual(heatColor(0,...metricColorRange('liftsOpen',[0])).background,heatColor(null,0,100).background);
+  assert.equal(HEATMAP_METRICS.findIndex(m=>m.id==='liftsOpen'),HEATMAP_METRICS.findIndex(m=>m.id==='runsOpen')+1);
+});
+
+test('legacy lift-filter links select the replacement metric without filtering away resorts', async()=>{
+  const previous=globalThis.location;
+  try{
+    globalThis.location={hash:'#sort=powderAlert&lifts=open&region=north-america'};
+    const {parseHash}=await import('../js/router.js');
+    const parsed=parseHash([]);
+    assert.equal(parsed.sortMode,'liftsOpen');
+    assert.equal(parsed.regionFilter,'north-america');
+    assert.equal('liftFilter' in parsed,false);
+    globalThis.location={hash:'#sort=liftsOpen'};
+    assert.equal(parseHash([]).sortMode,'liftsOpen');
+  }finally{globalThis.location=previous;}
+});

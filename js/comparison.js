@@ -1,5 +1,5 @@
-import { openTripComparison } from './trip-comparison.js?v=20270101-southern-operations';
-import { resorts } from './resorts.js?v=20270101-southern-operations';
+import { openTripComparison } from './trip-comparison.js?v=20270101-lift-percentage';
+import { resorts } from './resorts.js?v=20270101-lift-percentage';
 import { formatInches, formatRunAccess, formatPassLabel, getPassTone, formatTemperature } from './utils.js?v=20261106-mountain-weather';
 import { createSnowfallChart } from './snowfall-chart.js?v=20261109-selectable-bars';
 

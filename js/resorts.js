@@ -4,7 +4,7 @@ import {
   getRegion, getRegionLabel, inferStatus, getStatusText
 } from './utils.js?v=20261106-mountain-weather';
 
-import { emptyMetrics } from './condition-data.js?v=20270101-southern-operations';
+import { emptyMetrics } from './condition-data.js?v=20270101-lift-percentage';
 
 export function enrichResort(resort, index) {
   const region = getRegion(resort.lat, resort.lon);

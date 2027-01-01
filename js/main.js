@@ -1,26 +1,26 @@
 import { bindTVMode } from './tv-mode.js?v=20261107-resort-view';
 import { bindOutboundClicks } from './outbound-clicks.js?v=20261121-clicks';
-import { openTripComparison, refreshTripComparison } from './trip-comparison.js?v=20270101-southern-operations';
+import { openTripComparison, refreshTripComparison } from './trip-comparison.js?v=20270101-lift-percentage';
 import { DEFAULT_WEBCAM_PAGES } from './constants.js?v=20261225-sierra';
-import { state, setUseMetric, setTheme } from './state.js?v=20270101-southern-operations';
+import { state, setUseMetric, setTheme } from './state.js?v=20270101-lift-percentage';
 import { normalizeResortName, getSourceKeyForResort, webcamPages } from './utils.js?v=20261106-mountain-weather';
-import { resorts } from './resorts.js?v=20270101-southern-operations';
+import { resorts } from './resorts.js?v=20270101-lift-percentage';
 import {
   viewer, createMarkerEntity, updateMarkerVisibility, updateMarkerStyles,
   syncHoverCardToEntity, screenSpaceHandler, resortForScreenPosition,
   updateZoomReadout, setAutoRotate, preparePaintedGlobe
 } from './cesium-map.js?v=20261203-tile-orientation';
-import { loadOptionalSourceData, loadLiveForecastForResort, expireStaleWeather } from './data-loader.js?v=20270101-southern-operations';
+import { loadOptionalSourceData, loadLiveForecastForResort, expireStaleWeather } from './data-loader.js?v=20270101-lift-percentage';
 import {
   renderDashboard, renderFilters, renderUpdatedAt, filteredResorts,
   ensureSelectionVisible, toggleFavorite, setOnResortClick,
   setOnCompareToggle, loadHeatmapSeason, hideHeatmapPreview, refreshHeatmapPreview, reportPreviewForecastError, refreshCurrentSnow, refreshPowderAlerts
-} from './dashboard.js?v=20270101-southern-operations';
-import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20261227-runs-percent';
+} from './dashboard.js?v=20270101-lift-percentage';
+import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20270101-lift-percentage';
 import { icon, hydrateIcons } from './ui-icons.js?v=20261021-sources-verified';
-import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-southern-operations';
-import { parseHash, updateHash, initRouter } from './router.js?v=20270101-southern-operations';
-import { toggleCompareResort, refreshComparison } from './comparison.js?v=20270101-southern-operations';
+import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-lift-percentage';
+import { parseHash, updateHash, initRouter } from './router.js?v=20270101-lift-percentage';
+import { toggleCompareResort, refreshComparison } from './comparison.js?v=20270101-lift-percentage';
 import { createWeatherLayers } from './weather-layers.js?v=20261204-buffered-weather';
 import { bindWeatherControls } from './weather-controls.js?v=20261204-buffered-weather';
 import { mountainUrl } from './mountain-config.js?v=20261021-sources-verified';
@@ -92,7 +92,7 @@ function onDataReady() {
 function applyFilters() {
   ensureSelectionVisible();
   hideHeatmapPreview();
-  renderFilters(selectPassFilter, selectRegionFilter, selectLiftFilter);
+  renderFilters(selectPassFilter, selectRegionFilter);
   renderDashboard();
   updateMarkerVisibility(visibleIds());
   updateMarkerStyles();
@@ -101,7 +101,6 @@ function applyFilters() {
 }
 function selectPassFilter(id) { usage.count('pass', id); state.passFilter = id; state.showAllResorts = false; applyFilters(); }
 function selectRegionFilter(id) { usage.count('region', id); state.regionFilter = id; state.showAllResorts = false; applyFilters(); }
-function selectLiftFilter(id) { state.liftFilter = id; state.showAllResorts = false; applyFilters(); }
 bindTVMode({ render: renderDashboard, hidePreview: hideHeatmapPreview });
 bindOutboundClicks();
 setOnResortClick(focusResort);
@@ -109,7 +108,7 @@ setOnCompareToggle(toggleCompareResort);
 
 const metricRoot = document.getElementById('metric-filters');
 const mobileMetrics = matchMedia('(max-width: 767px)');
-const mobileMetricOrder = ['season', 'baseDepth', 'snow48h', 'snow24h', 'powderAlert', 'bestToday', 'forecast72h', 'score', 'runsOpen'];
+const mobileMetricOrder = ['season', 'baseDepth', 'snow48h', 'snow24h', 'powderAlert', 'bestToday', 'forecast72h', 'score', 'runsOpen', 'liftsOpen'];
 let metricSettleTimer;
 let metricTouching = false;
 let metricViewportWidth;
@@ -167,6 +166,7 @@ const metricButtons = new Map(HEATMAP_METRICS.map((metric) => {
   button.innerHTML = `<span class="metric-content">${icon(metric.icon)}<span><strong>${metric.label}</strong><small>${metric.period}</small></span></span>`;
   if (metric.id === 'score') button.title = 'Experimental snow potential: 1.1 × 72h forecast + 1.35 × weather-preserved snow credit from 14 days of hourly history. Opening status is not checked. See How snow rankings work.';
   if (metric.id === 'powderAlert') button.title = 'Highest qualifying day score: snowfall inches × 10 × 0.5^(days away ÷ 3). Minimum 6 inches. Today counts remaining forecast snowfall only. Opening status is not checked.';
+  if (metric.id === 'liftsOpen') button.title = 'Percentage of reported open ski lifts, with verified open and total counts. Missing, stale and out-of-season reports stay gray.';
   if (metric.id === 'bestToday') button.title = 'Experimental weather-adjusted snow points. Requires verified open ski runs and complete current weather data. See How snow rankings work.';
   button.addEventListener('click', () => { selectMetric(metric.id); centerActiveMetric(); });
   return [metric.id, button];
@@ -350,7 +350,7 @@ document.addEventListener('keydown', (event) => {
 const hashState = parseHash(resorts);
 Object.assign(state, hashState);
 if (!hashState.sortMode) state.sortMode = mobileMetrics.matches ? 'powderAlert' : 'forecast72h';
-renderFilters(selectPassFilter, selectRegionFilter, selectLiftFilter);
+renderFilters(selectPassFilter, selectRegionFilter);
 renderDashboard();
 centerActiveMetric();
 updateMarkerVisibility(visibleIds());

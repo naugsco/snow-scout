@@ -1,4 +1,4 @@
-import { isFresh } from './condition-data.js?v=20270101-southern-operations';
+import { isFresh } from './condition-data.js?v=20270101-lift-percentage';
 
 export const PRESERVATION_HOURS = 14 * 24;
 const HOUR = 3600;

@@ -18,7 +18,8 @@ export function parseHash(resorts) {
   if (params.has('pass')) result.passFilter = params.get('pass');
   if (params.has('region')) result.regionFilter = params.get('region');
   if (params.has('sort')) result.sortMode = params.get('sort') === 'bestUpcoming' ? 'forecast72h' : params.get('sort');
-  if (['all','open','none','unknown'].includes(params.get('lifts'))) result.liftFilter = params.get('lifts');
+  // Legacy lift-filter bookmarks open the replacement heatmap, never a hidden filter.
+  if (['open','none','unknown'].includes(params.get('lifts'))) result.sortMode = 'liftsOpen';
   if (params.has('status')) result.statusFilter = params.get('status');
   if (params.has('tab')) result.currentTab = params.get('tab');
 
@@ -46,7 +47,6 @@ export function updateHash(state, resorts) {
   if (state.passFilter !== 'all') params.set('pass', state.passFilter);
   if (state.regionFilter !== 'all') params.set('region', state.regionFilter);
   params.set('sort', state.sortMode);
-  if (state.liftFilter && state.liftFilter !== 'all') params.set('lifts',state.liftFilter);
   if (state.statusFilter !== 'all') params.set('status', state.statusFilter);
   if (state.currentTab !== 'overview') params.set('tab', state.currentTab);
 

@@ -1,4 +1,4 @@
-import { isFresh, REPORT_MAX_AGE_MS, SNAPSHOT_MAX_AGE_MS } from './condition-data.js?v=20270101-southern-operations';
+import { isFresh, REPORT_MAX_AGE_MS, SNAPSHOT_MAX_AGE_MS } from './condition-data.js?v=20270101-lift-percentage';
 import { forecastIsCurrent } from './weather-data.js?v=20261109-powder-alert';
 
 export const isQualityMetric = id => ['bestToday', 'bestUpcoming'].includes(id);

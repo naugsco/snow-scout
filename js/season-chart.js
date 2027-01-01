@@ -1,4 +1,4 @@
-import { resorts } from './resorts.js?v=20270101-southern-operations';
+import { resorts } from './resorts.js?v=20270101-lift-percentage';
 import { formatInches } from './utils.js?v=20261106-mountain-weather';
 import { rankedSnowfall, fetchSnowfallCatalog, seasonSourceText } from './season-snowfall.js?v=20261121-season-reports';
 

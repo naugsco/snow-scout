@@ -1,6 +1,6 @@
 import { webcamCatalogState } from './webcams.js?v=20261109-audit';
-import { state } from './state.js?v=20270101-southern-operations';
-import { resorts } from './resorts.js?v=20270101-southern-operations';
+import { state } from './state.js?v=20270101-lift-percentage';
+import { resorts } from './resorts.js?v=20270101-lift-percentage';
 import {
   getSourceKeyForResort, inferStatus, getStatusText,
   conditionPages, webcamPages, webcamStreams, forecastCache, forecastRequests,
@@ -8,8 +8,8 @@ import {
 } from './utils.js?v=20261106-mountain-weather';
 import { DEFAULT_CONDITION_PAGES } from './constants.js?v=20261225-sierra';
 
-import { CONDITION_KEYS, isFresh } from './condition-data.js?v=20270101-southern-operations';
-import { chooseConditions } from './condition-selection.js?v=20270101-southern-operations';
+import { CONDITION_KEYS, isFresh } from './condition-data.js?v=20270101-lift-percentage';
+import { chooseConditions } from './condition-selection.js?v=20270101-lift-percentage';
 import { parseWeather, forecastIsCurrent, forecastMatchesLocation, weatherUrl } from './weather-data.js?v=20261109-powder-alert';
 
 // Initialize conditionPages with defaults

@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://snowscout.ski/">
   <link href="https://cesium.com/downloads/cesiumjs/releases/1.138/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20270101-japan-operations">
-  <link rel="stylesheet" href="heatmap.css?v=20270101-southern-operations">
+  <link rel="stylesheet" href="heatmap.css?v=20270101-lift-percentage">
   <link rel="stylesheet" href="resort-view.css?v=20261119-resort-controls">
   <link rel="stylesheet" href="travel.css?v=20261106-all-travel-guides">
 </head>
@@ -29,7 +29,7 @@
     </header>
     <main id="dashboard" class="dashboard-area" aria-label="Resort rankings">
       <header class="heatmap-controls">
-        <div class="heatmap-search-filters"><label class="heatmap-search"><span data-icon="search"></span><input id="search-input" type="search" placeholder="Search resorts…" aria-label="Search resorts" autocomplete="off"></label><label class="heatmap-select"><span data-icon="globe"></span><select id="region-select" aria-label="Region"></select><span data-icon="chevron-down" class="select-chevron"></span></label><label class="heatmap-select"><span data-icon="ticket"></span><select id="pass-select" aria-label="Ski pass"></select><span data-icon="chevron-down" class="select-chevron"></span></label><label class="heatmap-select" title="Reported lift availability, not live motor telemetry"><span data-icon="mountain"></span><select id="lift-select" aria-label="Reported lift availability"><option value="all">All lift statuses</option><option value="open">Lifts reported open</option><option value="none">Zero lifts reported open</option><option value="unknown">Lift report unavailable</option></select><span data-icon="chevron-down" class="select-chevron"></span></label></div>
+        <div class="heatmap-search-filters"><label class="heatmap-search"><span data-icon="search"></span><input id="search-input" type="search" placeholder="Search resorts…" aria-label="Search resorts" autocomplete="off"></label><label class="heatmap-select"><span data-icon="globe"></span><select id="region-select" aria-label="Region"></select><span data-icon="chevron-down" class="select-chevron"></span></label><label class="heatmap-select"><span data-icon="ticket"></span><select id="pass-select" aria-label="Ski pass"></select><span data-icon="chevron-down" class="select-chevron"></span></label></div>
         <div class="metric-picker">
           <div id="metric-filters" class="metric-filters" role="group" aria-label="Heatmap metric"></div>
         </div>
@@ -47,7 +47,7 @@
         </div>
       </header>
       <div id="resort-list" class="heatmap-canvas" role="group" aria-label="Resorts ranked by the selected metric"></div>
-      <footer class="heatmap-footer"><div class="heatmap-legend"><div class="heatmap-color-scale" aria-hidden="true"></div><div class="heatmap-legend-labels"><span id="legend-high">Higher forecast</span><span>Middle</span><span id="legend-low">Lower forecast</span></div></div><p><span data-icon="info"></span><span>Hover to preview · Click for full resort details · <a href="resorts/">All resort forecasts</a></span></p></footer>
+      <footer class="heatmap-footer"><div class="heatmap-legend"><div class="heatmap-color-scale" aria-hidden="true"></div><div class="heatmap-legend-labels"><span id="legend-high">Higher forecast</span><span id="legend-mid">Middle</span><span id="legend-low">Lower forecast</span></div></div><p><span data-icon="info"></span><span>Hover to preview · Click for full resort details · <a href="resorts/">All resort forecasts</a></span></p></footer>
       <p id="updated-at" class="heatmap-data-note">Conditions loading…</p>
       <p class="heatmap-data-note">Forecasts and labeled recent conditions are weather-model estimates. Gray tiles indicate unavailable data. <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather by Open-Meteo</a></p>
     </main>
@@ -98,7 +98,7 @@
 
   <script src="https://cesium.com/downloads/cesiumjs/releases/1.138/Build/Cesium/Cesium.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
-  <script type="module" src="js/main.js?v=20270101-southern-operations"></script>
+  <script type="module" src="js/main.js?v=20270101-lift-percentage"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4d1c2398ed95451baef2883f23227184"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { assessConditions, normalizeConditionMetrics, SNOW_KEYS, isFresh } from './condition-data.js?v=20270101-southern-operations';
+import { assessConditions, normalizeConditionMetrics, SNOW_KEYS, isFresh } from './condition-data.js?v=20270101-lift-percentage';
 import { forecastIsCurrent } from './weather-data.js?v=20261109-powder-alert';
 
 // Pick a whole recent-weather report, so observed and modeled cumulative periods are never mixed.

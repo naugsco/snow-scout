@@ -1,26 +1,26 @@
 import { bindTVMode } from './tv-mode.js?v=20261107-resort-view';
 import { bindOutboundClicks } from './outbound-clicks.js?v=20261121-clicks';
-import { openTripComparison, refreshTripComparison } from './trip-comparison.js?v=20270101-europe-operations';
+import { openTripComparison, refreshTripComparison } from './trip-comparison.js?v=20270101-southern-operations';
 import { DEFAULT_WEBCAM_PAGES } from './constants.js?v=20261225-sierra';
-import { state, setUseMetric, setTheme } from './state.js?v=20270101-europe-operations';
+import { state, setUseMetric, setTheme } from './state.js?v=20270101-southern-operations';
 import { normalizeResortName, getSourceKeyForResort, webcamPages } from './utils.js?v=20261106-mountain-weather';
-import { resorts } from './resorts.js?v=20270101-europe-operations';
+import { resorts } from './resorts.js?v=20270101-southern-operations';
 import {
   viewer, createMarkerEntity, updateMarkerVisibility, updateMarkerStyles,
   syncHoverCardToEntity, screenSpaceHandler, resortForScreenPosition,
   updateZoomReadout, setAutoRotate, preparePaintedGlobe
 } from './cesium-map.js?v=20261203-tile-orientation';
-import { loadOptionalSourceData, loadLiveForecastForResort, expireStaleWeather } from './data-loader.js?v=20270101-europe-operations';
+import { loadOptionalSourceData, loadLiveForecastForResort, expireStaleWeather } from './data-loader.js?v=20270101-southern-operations';
 import {
   renderDashboard, renderFilters, renderUpdatedAt, filteredResorts,
   ensureSelectionVisible, toggleFavorite, setOnResortClick,
   setOnCompareToggle, loadHeatmapSeason, hideHeatmapPreview, refreshHeatmapPreview, reportPreviewForecastError, refreshCurrentSnow, refreshPowderAlerts
-} from './dashboard.js?v=20270101-europe-operations';
+} from './dashboard.js?v=20270101-southern-operations';
 import { HEATMAP_METRICS } from './heatmap-metrics.js?v=20261227-runs-percent';
 import { icon, hydrateIcons } from './ui-icons.js?v=20261021-sources-verified';
-import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-europe-operations';
-import { parseHash, updateHash, initRouter } from './router.js?v=20270101-europe-operations';
-import { toggleCompareResort, refreshComparison } from './comparison.js?v=20270101-europe-operations';
+import { renderDetailPanel, setActiveTab } from './detail-panel.js?v=20270101-southern-operations';
+import { parseHash, updateHash, initRouter } from './router.js?v=20270101-southern-operations';
+import { toggleCompareResort, refreshComparison } from './comparison.js?v=20270101-southern-operations';
 import { createWeatherLayers } from './weather-layers.js?v=20261204-buffered-weather';
 import { bindWeatherControls } from './weather-controls.js?v=20261204-buffered-weather';
 import { mountainUrl } from './mountain-config.js?v=20261021-sources-verified';

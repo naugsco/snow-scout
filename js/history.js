@@ -1,5 +1,5 @@
-import { resorts } from './resorts.js?v=20270101-europe-operations';
-import { state, setUseMetric, setTheme } from './state.js?v=20270101-europe-operations';
+import { resorts } from './resorts.js?v=20270101-southern-operations';
+import { state, setUseMetric, setTheme } from './state.js?v=20270101-southern-operations';
 import { formatInches, formatPassLabel } from './utils.js?v=20261106-mountain-weather';
 import { historyRecords, fetchSnowfallCatalog } from './season-snowfall.js?v=20261121-season-reports';
 

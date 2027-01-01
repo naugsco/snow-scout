@@ -31,6 +31,8 @@ const count = predicate => records.filter(predicate).length;
 const coverage = { resorts: records.length, officialConfigured: count(r=>r.officialConfigured),
   reportedSnow: count(r=>r.snowStatus==='ready'&&r.snowKind==='reported'), modeledSnow: count(r=>r.snowStatus==='ready'&&r.snowKind==='model'),
   terrain: count(r=>r.terrainStatus==='ready'),
+  seasonallyUnavailable: count(r=>r.terrainStatus==='seasonally-unavailable'),
+  unconfigured: count(r=>!r.officialConfigured),
   runReports: count(r=>r.terrainStatus==='ready'&&Number.isFinite(r.metrics.runsOpen)),
   liftOnly: count(r=>r.terrainStatus==='ready'&&!Number.isFinite(r.metrics.runsOpen)&&!Number.isFinite(r.metrics.pisteKmOpen)&&Number.isFinite(r.metrics.liftsOpen)),
   pisteKmReports: count(r=>r.terrainStatus==='ready'&&Number.isFinite(r.metrics.pisteKmOpen)),
@@ -38,10 +40,11 @@ const coverage = { resorts: records.length, officialConfigured: count(r=>r.offic
   fields: Object.fromEntries(fields.map(field=>[field,count(r=>Number.isFinite(r.metrics[field]))])) };
 const byAdapter = {};
 for(const record of records) {
-  const bucket=byAdapter[record.adapter]||={resorts:0,snowReported:0,snowModeled:0,terrain:0,primaryErrors:0};
+  const bucket=byAdapter[record.adapter]||={resorts:0,snowReported:0,snowModeled:0,terrain:0,seasonallyUnavailable:0,primaryErrors:0};
   bucket.resorts++;
   if(record.snowStatus==='ready')bucket[record.snowKind==='model'?'snowModeled':'snowReported']++;
   if(record.terrainStatus==='ready')bucket.terrain++;
+  if(record.terrainStatus==='seasonally-unavailable')bucket.seasonallyUnavailable++;
   if(record.primarySnowStatus==='error')bucket.primaryErrors++;
 }
 const result={schemaVersion:1,generatedAt:new Date(now).toISOString(),conditionsGeneratedAt:conditions.generatedAt,forecastsGeneratedAt:forecasts.generatedAt,coverage,byAdapter,resorts:Object.fromEntries(records.map(r=>[r.key,r]))};
@@ -56,6 +59,8 @@ const lines=['# Resort source repair and reliability report','',`Checked ${resul
  `| Current resort-reported recent conditions | ${coverage.reportedSnow}/106 |`,
  `| Explicit model alternatives for recent conditions | ${coverage.modeledSnow}/106 |`,
  `| Current official winter terrain snapshots | ${coverage.terrain}/106 |`,
+ `| Officially seasonally unavailable | ${coverage.seasonallyUnavailable}/106 |`,
+ `| Official operation sources not configured | ${coverage.unconfigured}/106 |`,
  `| Current official run counts | ${coverage.runReports}/106 |`,
  `| Lift-only reports (no run count or piste km) | ${coverage.liftOnly}/106 |`,
  `| Piste kilometre reports | ${coverage.pisteKmReports}/106 |`,
@@ -63,6 +68,7 @@ const lines=['# Resort source repair and reliability report','',`Checked ${resul
  `| Current model forecasts | ${coverage.forecast}/106 |`,'',
  '| Field | Available destinations |','| --- | --- |',...fields.map(field=>`| ${field} | ${coverage.fields[field]}/106 |`),'',
  '## Diagnoses and repairs','',
+ '- Phase Four southern winter: eight configured operator sources, seasonal closures classified separately; warm-season hiking, bike and sightseeing operations do not count as winter skiing. Current winter metrics require a fresh dated operation source and winter scope.',
  '- Phase Three Alps: official operator and local tourism winter reports; piste kilometres and lift totals are separate typed metrics. Forecast, hold and preparation states are not counted as open. Separate member sectors or composite inventories are required.',
  '- Phase Two Japan: Rusutsu reconciles the 37 named alpine runs (50 separately reported sections) and 18 lifts. Hakuba and Niseko aggregate all member lift services only; do not present lift-only reports as verified run counts. Arai uses the official dated 14-course and five-lift API lists; separate freeriding zones excluded.',
  '- Phase One North America: direct Aspen four-mountain, RED dispatch, dated official winter reports, and scoped current alpine tables add operations independently of snow. SkiBig3 requires all three member reports, with a missing denominator withheld; candidate Tremblant and Whiteface sources fail closed on access challenges.',

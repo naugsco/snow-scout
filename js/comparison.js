@@ -1,5 +1,5 @@
-import { openTripComparison } from './trip-comparison.js?v=20270101-europe-operations';
-import { resorts } from './resorts.js?v=20270101-europe-operations';
+import { openTripComparison } from './trip-comparison.js?v=20270101-southern-operations';
+import { resorts } from './resorts.js?v=20270101-southern-operations';
 import { formatInches, formatRunAccess, formatPassLabel, getPassTone, formatTemperature } from './utils.js?v=20261106-mountain-weather';
 import { createSnowfallChart } from './snowfall-chart.js?v=20261109-selectable-bars';
 
@@ -118,7 +118,7 @@ function renderCompareOverlay() {
     col.appendChild(header);
     const source = document.createElement('p');
     source.className = 'detail-note';
-    source.textContent = `${resort.liveConditionsKind === 'model' ? 'Modeled recent conditions' : 'Resort report'} · Snow: ${resort.liveSnowStatus || 'unavailable'} · Terrain: ${resort.liveTerrainStatus === 'ready' && !Number.isFinite(resort.metrics.runsOpen) && Number.isFinite(resort.metrics.pisteKmOpen) ? 'piste km' : resort.liveTerrainStatus === 'ready' && !Number.isFinite(resort.metrics.runsOpen) && Number.isFinite(resort.metrics.liftsOpen) ? 'lift-only' : resort.liveTerrainStatus || 'unavailable'} · Forecast: ${resort.liveForecastStatus === 'ready' ? 'model' : 'unavailable'}`;
+    source.textContent = `${resort.liveConditionsKind === 'model' ? 'Modeled recent conditions' : 'Resort report'} · Snow: ${resort.liveSnowStatus || 'unavailable'} · Terrain: ${resort.liveTerrainStatus === 'ready' && !Number.isFinite(resort.metrics.runsOpen) && Number.isFinite(resort.metrics.pisteKmOpen) ? 'piste km' : resort.liveTerrainStatus === 'ready' && !Number.isFinite(resort.metrics.runsOpen) && Number.isFinite(resort.metrics.liftsOpen) ? 'lift-only' : resort.liveTerrainStatus === 'seasonally-unavailable' ? 'out of ski season' : resort.liveTerrainStatus || 'unavailable'} · Forecast: ${resort.liveForecastStatus === 'ready' ? 'model' : 'unavailable'}`;
     col.appendChild(source);
 
 

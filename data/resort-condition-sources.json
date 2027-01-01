@@ -970,5 +970,84 @@
     "reportUrl": "https://www.megeve-tourisme.fr/en/informations-pratiques/infos-live/",
     "feedUrl": "https://bulletinv3.lumiplan.pro/bulletin.php?isSoir=false&lang=en&station=megeve",
     "terrainScope": "megeve"
+  },
+  {
+    "key": "perisher",
+    "name": "Perisher",
+    "adapter": "southern-terrain",
+    "terrainProvider": "perisher",
+    "timezone": "Australia/Sydney",
+    "reportUrl": "https://www.perisher.com.au/reports-cams/reports/snow-report",
+    "terrainUrl": "https://www.perisher.com.au/reports-cams/reports/trail-status-grooming-report",
+    "liftUrl": "https://www.perisher.com.au/reports-cams/reports/lift-report"
+  },
+  {
+    "key": "falls creek",
+    "name": "Falls Creek",
+    "adapter": "southern-terrain",
+    "terrainProvider": "falls",
+    "timezone": "Australia/Melbourne",
+    "reportUrl": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/snow-weather-report",
+    "terrainUrl": "https://www.skifalls.com.au/discover-falls-creek/conditions-maps/lifts-terrain"
+  },
+  {
+    "key": "hotham",
+    "name": "Hotham",
+    "adapter": "southern-terrain",
+    "terrainProvider": "hotham",
+    "timezone": "Australia/Melbourne",
+    "reportUrl": "https://www.mthotham.com.au/mountain/conditions/snow-reports",
+    "terrainUrl": "https://www.mthotham.com.au/mountain/conditions/lifts-terrain"
+  },
+  {
+    "key": "thredbo",
+    "name": "Thredbo",
+    "adapter": "southern-terrain",
+    "terrainProvider": "thredbo",
+    "timezone": "Australia/Sydney",
+    "reportUrl": "https://www.thredbo.com.au/winter/",
+    "terrainUrl": "https://www.thredbo.com.au/weather/lifts-trails/"
+  },
+  {
+    "key": "mt buller",
+    "name": "Mt Buller",
+    "adapter": "southern-terrain",
+    "terrainProvider": "buller",
+    "timezone": "Australia/Melbourne",
+    "reportUrl": "https://www.mtbuller.com.au/Winter/snow-weather/snow-report",
+    "terrainUrl": "https://www.mtbuller.com.au/winter/trails",
+    "liftUrl": "https://www.mtbuller.com.au/winter/lifts",
+    "trailFeedUrl": "https://api.mtbuller.com.au/api/trails",
+    "liftFeedUrl": "https://api.mtbuller.com.au/api/lifts",
+    "widgetUrl": "https://api.mtbuller.com.au/api/weather/widget"
+  },
+  {
+    "key": "coronet peak",
+    "name": "Coronet Peak",
+    "adapter": "southern-terrain",
+    "terrainProvider": "coronet",
+    "timezone": "Pacific/Auckland",
+    "reportUrl": "https://www.coronetpeak.co.nz/weather-report",
+    "terrainUrl": "https://www.coronetpeak.co.nz/weather-report",
+    "feedUrl": "https://webcams-awb2e0ceg7cccsba.a02.azurefd.net/coronet-peak-winter-data.json"
+  },
+  {
+    "key": "the remarkables",
+    "name": "The Remarkables",
+    "adapter": "southern-terrain",
+    "terrainProvider": "remarkables",
+    "timezone": "Pacific/Auckland",
+    "reportUrl": "https://www.theremarkables.co.nz/weather-report",
+    "terrainUrl": "https://www.theremarkables.co.nz/weather-report",
+    "feedUrl": "https://webcams-awb2e0ceg7cccsba.a02.azurefd.net/the-remarkables-data.json"
+  },
+  {
+    "key": "valle nevado",
+    "name": "Valle Nevado",
+    "adapter": "southern-terrain",
+    "terrainProvider": "valle",
+    "timezone": "America/Santiago",
+    "reportUrl": "https://www.vallenevado.com/en/mountain-report/",
+    "terrainUrl": "https://www.vallenevado.com/es/pistas/"
   }
 ]

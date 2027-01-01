@@ -29,6 +29,7 @@ import {
 import { HAKUBA_MEMBERS, NISEKO_FEEDS, parseHakubaTerrain, parseRusutsuTerrain, parseNisekoTerrain, parseNisekoFeed, parseAraiTerrain } from './japan-terrain.mjs';
 
 import * as europe from './europe-terrain.mjs';
+import * as southern from './southern-terrain.mjs';
 
 const USER_AGENT = 'SnowScoutConditionFetcher/1.0 (+https://local.snowscout)';
 
@@ -542,6 +543,28 @@ async function parseNiseko(entry) {
     return {...parsed,sources:{...sources,terrain:entry.alternateUrl}};
   }
 }
+async function parseSouthern(entry) {
+  const sources={conditions:entry.reportUrl,terrain:entry.terrainUrl};
+  if(entry.liftUrl)sources.lifts=entry.liftUrl;
+  if(entry.feedUrl){
+    sources.feed=entry.feedUrl;
+    return {...southern.parseNZSki(await fetchJson(entry.feedUrl),entry.terrainProvider),sources};
+  }
+  const [report,terrain,lifts]=await Promise.all([fetchText(entry.reportUrl),fetchText(entry.terrainUrl),entry.liftUrl?fetchText(entry.liftUrl):null]);
+  if(entry.terrainProvider==='buller'){
+    const preliminary=southern.parseBuller(report,terrain,lifts);
+    if(preliminary.terrainStatus==='seasonally-unavailable')return {...preliminary,sources};
+    try{
+      const [trailRows,liftRows,widget]=await Promise.all([fetchJson(entry.trailFeedUrl),fetchJson(entry.liftFeedUrl),fetchJson(entry.widgetUrl)]);
+      return {...southern.parseBullerApi(report,lifts,trailRows,liftRows,widget),sources:{...sources,trailFeed:entry.trailFeedUrl,liftFeed:entry.liftFeedUrl,widget:entry.widgetUrl}};
+    }catch(error){return {...preliminary,sources,issues:[...preliminary.issues,error.message]};}
+  }
+  const parsers={perisher:southern.parsePerisher,falls:southern.parseFalls,hotham:southern.parseHotham,thredbo:southern.parseThredbo,buller:southern.parseBuller,valle:southern.parseValle};
+  const parser=parsers[entry.terrainProvider];
+  if(!parser)throw new Error('Unknown southern winter operations adapter.');
+  const parsed=['perisher','buller'].includes(entry.terrainProvider)?parser(report,terrain,lifts):parser(report,terrain);
+  return {...parsed,sources};
+}
 async function parseEntry(entry) {
   switch (entry.adapter) {
     case 'terrain-html': return parseTerrainHtml(entry);
@@ -549,6 +572,7 @@ async function parseEntry(entry) {
     case 'rusutsu': return parseRusutsu(entry);
     case 'arai': return parseArai(entry);
     case 'europe-terrain': return parseEurope(entry);
+    case 'southern-terrain': return parseSouthern(entry);
     case 'niseko': return parseNiseko(entry);
     case 'aspen': return parseAspen(entry);
     case 'red-dispatch': return parseRed(entry);

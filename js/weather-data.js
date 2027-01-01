@@ -1,4 +1,4 @@
-import { finiteNumber, isFresh, SNAPSHOT_MAX_AGE_MS } from './condition-data.js?v=20270101-europe-operations';
+import { finiteNumber, isFresh, SNAPSHOT_MAX_AGE_MS } from './condition-data.js?v=20270101-southern-operations';
 import { weatherLocation } from './weather-location.js?v=20261106-mountain-weather';
 
 import { calculatePreservation } from './snow-preservation.js?v=20261109-preservation';

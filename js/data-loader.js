@@ -1,6 +1,6 @@
 import { webcamCatalogState } from './webcams.js?v=20261109-audit';
-import { state } from './state.js?v=20270101-europe-operations';
-import { resorts } from './resorts.js?v=20270101-europe-operations';
+import { state } from './state.js?v=20270101-southern-operations';
+import { resorts } from './resorts.js?v=20270101-southern-operations';
 import {
   getSourceKeyForResort, inferStatus, getStatusText,
   conditionPages, webcamPages, webcamStreams, forecastCache, forecastRequests,
@@ -8,8 +8,8 @@ import {
 } from './utils.js?v=20261106-mountain-weather';
 import { DEFAULT_CONDITION_PAGES } from './constants.js?v=20261225-sierra';
 
-import { CONDITION_KEYS, isFresh } from './condition-data.js?v=20270101-europe-operations';
-import { chooseConditions } from './condition-selection.js?v=20270101-europe-operations';
+import { CONDITION_KEYS, isFresh } from './condition-data.js?v=20270101-southern-operations';
+import { chooseConditions } from './condition-selection.js?v=20270101-southern-operations';
 import { parseWeather, forecastIsCurrent, forecastMatchesLocation, weatherUrl } from './weather-data.js?v=20261109-powder-alert';
 
 // Initialize conditionPages with defaults
@@ -41,7 +41,7 @@ export function applyLiveConditions(conditionCatalog, snapshotAt, now = Date.now
     resort.liveCheckedAt = live?.checkedAt || null;
     resort.liveNote = [...new Set([
       assessment.snowStatus === 'ready' ? live?.note : `Current snow report ${assessment.snowStatus}.`,
-      assessment.terrainStatus !== 'ready' ? `Terrain status ${assessment.terrainStatus}.` : null,
+      assessment.terrainStatus === 'seasonally-unavailable' ? 'Winter ski operations are closed for the season.' : assessment.terrainStatus !== 'ready' ? `Terrain status ${assessment.terrainStatus}.` : null,
       ...(assessment.terrainStatus === 'ready' && !Number.isFinite(resort.metrics.runsOpen) ? [Number.isFinite(resort.metrics.pisteKmOpen) ? 'Piste-distance report; current run count unavailable.' : Number.isFinite(resort.metrics.liftsOpen) ? 'Lift-service status only; current run count unavailable.' : 'Current run count unavailable.'] : []),
       ...assessment.issues
     ].filter(Boolean))].join(' ');

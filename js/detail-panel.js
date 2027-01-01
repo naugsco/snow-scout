@@ -2,13 +2,13 @@ import { selectWebcams, attachCameraError, webcamCatalogState } from './webcams.
 import { potentialPowderDays } from './forecast-planning.js?v=20261109-16day';
 import { preservationExplanation } from './snow-preservation.js?v=20261109-preservation';
 import './detail-card.js?v=20261109-selectable-bars';
-import { state } from './state.js?v=20270101-europe-operations';
+import { state } from './state.js?v=20270101-southern-operations';
 import {
   formatInches, formatTemperature, formatRunAccess, formatPassLabel,
   getPassTone, getSourceKeyForResort, getConditionsPageForResort, getWebcamPageForResort,
   withCacheBust, webcamStreams
 } from './utils.js?v=20261106-mountain-weather';
-import { resorts } from './resorts.js?v=20270101-europe-operations';
+import { resorts } from './resorts.js?v=20270101-southern-operations';
 import { weatherLocation, weatherLocationLabel } from './weather-location.js?v=20261106-mountain-weather';
 import { createSnowfallChart, DETAIL_SNOWFALL_PLOT_HEIGHT, snowfallBarHeight } from './snowfall-chart.js?v=20261119-resort-controls';
 import { TRAIL_MAP_VIEWPORTS } from './trail-map-viewports.js?v=20261021-sources-verified';

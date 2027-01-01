@@ -1,11 +1,11 @@
-import { liftReportMatches } from './condition-data.js?v=20270101-europe-operations';
+import { liftReportMatches } from './condition-data.js?v=20270101-southern-operations';
 import { powderAlert } from './powder-alert.js?v=20261109-powder-alert';
 import { preservationExplanation } from './snow-preservation.js?v=20261109-preservation';
 import { isQualityMetric, qualityAssessment, qualityExplanation, forecastTradeoffs } from './snow-quality.js?v=20261109-preservation';
 import { RESORT_AREAS, availableSubregions, regionMatches } from './resort-regions.js?v=20261225-sierra';
 import { PASS_FILTERS, REGION_FILTERS } from './constants.js?v=20261225-sierra';
-import { state, saveFavorites } from './state.js?v=20270101-europe-operations';
-import { resorts } from './resorts.js?v=20270101-europe-operations';
+import { state, saveFavorites } from './state.js?v=20270101-southern-operations';
+import { resorts } from './resorts.js?v=20270101-southern-operations';
 import { formatInches, formatRunAccess, formatPassLabel } from './utils.js?v=20261106-mountain-weather';
 import { fetchSnowfallCatalog, currentSnowfall, seasonSourceText } from './season-snowfall.js?v=20261121-season-reports';
 import { HEATMAP_METRICS, rankResorts, heatColor, layoutHeatmap, isMutedRow, MUTED_TILE_COLOR } from './heatmap-metrics.js?v=20261227-runs-percent';
@@ -175,7 +175,7 @@ function provenance(resort, id = metric().id) {
   }
   if (id === 'forecast72h') return resort.liveForecastStatus === 'ready' ? 'Model forecast' : `Forecast ${resort.liveForecastStatus || 'unavailable'}`;
   const status = id === 'runsOpen' ? resort.liveTerrainStatus : resort.liveSnowStatus;
-  if (status !== 'ready') return status === 'stale' ? 'Stale report withheld' : `Report ${status || 'unavailable'}`;
+  if (status !== 'ready') return status === 'seasonally-unavailable' ? 'Winter ski season closed' : status === 'stale' ? 'Stale report withheld' : `Report ${status || 'unavailable'}`;
   if (id === 'runsOpen') return 'Resort report';
   return resort.liveConditionsKind === 'model' ? 'Model estimate' : 'Resort report';
 }
@@ -433,9 +433,10 @@ export function renderUpdatedAt() {
     return;
   }
   const date = new Date(state.conditionsGeneratedAt);
-  const runUnavailable = resorts.filter(r => !r.liveRunsReported).length;
+  const seasonal = resorts.filter(r => r.liveTerrainStatus === 'seasonally-unavailable').length;
+  const runUnavailable = resorts.filter(r => !r.liveRunsReported && r.liveTerrainStatus !== 'seasonally-unavailable').length;
   const liftOnly = resorts.filter(r => r.liveTerrainStatus === 'ready' && !r.liveRunsReported && !Number.isFinite(r.metrics.pisteKmOpen) && Number.isFinite(r.metrics.liftsOpen)).length;
   const kmOnly = resorts.filter(r => r.liveTerrainStatus === 'ready' && !r.liveRunsReported && Number.isFinite(r.metrics.pisteKmOpen)).length;
   const liftReports = resorts.filter(r => r.liveTerrainStatus === 'ready' && Number.isFinite(r.metrics.liftsOpen)).length;
-  element.textContent = `${state.conditionsLoadStatus === 'stale' ? 'Resort snapshot stale · check source times' : 'Sources checked ' + date.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${resorts.some(r => r.liveConditionsKind === 'model') ? ` · ${resorts.filter(r => r.liveSnowStatus === 'ready' && r.liveConditionsKind === 'model').length} model estimates` : ''}${runUnavailable ? ` · ${runUnavailable} run reports unavailable` : ''}${liftOnly ? ` (${liftOnly} lift-only)` : ''}${kmOnly ? ` · ${kmOnly} piste km reports` : ''} · ${liftReports}/${resorts.length} lift reports`;
+  element.textContent = `${state.conditionsLoadStatus === 'stale' ? 'Resort snapshot stale · check source times' : 'Sources checked ' + date.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}${resorts.some(r => r.liveConditionsKind === 'model') ? ` · ${resorts.filter(r => r.liveSnowStatus === 'ready' && r.liveConditionsKind === 'model').length} model estimates` : ''}${seasonal ? ` · ${seasonal} out of ski season` : ''}${runUnavailable ? ` · ${runUnavailable} run reports unavailable` : ''}${liftOnly ? ` (${liftOnly} lift-only)` : ''}${kmOnly ? ` · ${kmOnly} piste km reports` : ''} · ${liftReports}/${resorts.length} lift reports`;
 }
